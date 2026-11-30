@@ -1,85 +1,70 @@
-<svg viewBox="0 0 1000 415" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Featured Projects">
+<svg viewBox="0 0 1000 910" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eight projects by Uday Sharma">
   <style>
-    
-  .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-  .draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.3s cubic-bezier(.6,0,.2,1) forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .rise { opacity: 0; animation: rise .85s cubic-bezier(.2,.7,.2,1) forwards; }
-  @keyframes rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-  .fade { opacity: 0; animation: fade .7s ease forwards; }
-  @keyframes fade { to { opacity: 1; } }
-  .pulse { animation: pulse 2.2s ease-in-out infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
-  .a1{animation-delay:.15s} .a2{animation-delay:.35s} .a3{animation-delay:.6s} .a4{animation-delay:.85s} .a5{animation-delay:1.1s}
-  .rot { opacity:0; animation: rot 12s linear infinite; }
-  .r1{animation-delay:0s} .r2{animation-delay:4s} .r3{animation-delay:8s}
-  @keyframes rot { 0%{opacity:0} 3%{opacity:1} 30%{opacity:1} 33%{opacity:0} 100%{opacity:0} }
-  @media (prefers-reduced-motion: reduce) {
-    .draw,.rise,.fade,.pulse,.rot { animation: none; }
-    .draw{stroke-dashoffset:0} .rise,.fade{opacity:1} .rot{opacity:0} .rot.r1{opacity:1}
-  }
-
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .row { opacity: 0; animation: reveal .55s cubic-bezier(.2,.7,.2,1) forwards; }
+    .rule { stroke: #C0C0C0; stroke-width: 1; }
+    .title { fill: #000000; font-size: 17px; font-weight: 700; letter-spacing: .8px; }
+    .copy { fill: #333333; font-size: 12px; }
+    .meta { fill: #777777; font-size: 11px; letter-spacing: .4px; }
+    @keyframes reveal { from { opacity:0; } to { opacity:1; } }
+    @media (prefers-reduced-motion:reduce) { .row { animation: none; opacity: 1; } }
   </style>
-  <g class="fade a1">
-    <g transform="translate(48, 10)">
-        <rect x="0" y="0" width="442" height="118" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <text class="mono" x="20" y="30" font-size="11" fill="#8C959F">01</text>
-        <text class="mono" x="44" y="30" font-size="16" font-weight="700" fill="#1F2328">DentSAM</text>
-        <text class="mono" x="422" y="29" font-size="10" fill="#0969DA" text-anchor="end" letter-spacing="1.5">AI / MEDICAL</text>
-        <text class="mono" x="20" y="56" font-size="12" fill="#656D76">YOLO11 dental X-Ray &amp; OPG anomaly</text>
-        <text class="mono" x="20" y="74" font-size="12" fill="#656D76">detection with automated PDF reports.</text>
-        <line x1="20" y1="88" x2="422" y2="88" stroke="#D0D7DE" stroke-width="0.8"/>
-        <text class="mono" x="20" y="105" font-size="10.5" fill="#424A53">React · TypeScript · FastAPI · PyTorch · Docker</text>
-      </g>
-<g transform="translate(510, 10)">
-        <rect x="0" y="0" width="442" height="118" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <text class="mono" x="20" y="30" font-size="11" fill="#8C959F">02</text>
-        <text class="mono" x="44" y="30" font-size="16" font-weight="700" fill="#1F2328">MediBook</text>
-        <text class="mono" x="422" y="29" font-size="10" fill="#0969DA" text-anchor="end" letter-spacing="1.5">HEALTHCARE SAAS</text>
-        <text class="mono" x="20" y="56" font-size="12" fill="#656D76">Multi-role doctor, patient &amp; clinic</text>
-        <text class="mono" x="20" y="74" font-size="12" fill="#656D76">scheduling platform with admin control.</text>
-        <line x1="20" y1="88" x2="422" y2="88" stroke="#D0D7DE" stroke-width="0.8"/>
-        <text class="mono" x="20" y="105" font-size="10.5" fill="#424A53">Next.js · TypeScript · PostgreSQL · Drizzle</text>
-      </g>
-<g transform="translate(48, 144)">
-        <rect x="0" y="0" width="442" height="118" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <text class="mono" x="20" y="30" font-size="11" fill="#8C959F">03</text>
-        <text class="mono" x="44" y="30" font-size="16" font-weight="700" fill="#1F2328">Converso</text>
-        <text class="mono" x="422" y="29" font-size="10" fill="#0969DA" text-anchor="end" letter-spacing="1.5">VOICE AI SAAS</text>
-        <text class="mono" x="20" y="56" font-size="12" fill="#656D76">Adaptive AI companion builder with</text>
-        <text class="mono" x="20" y="74" font-size="12" fill="#656D76">real-time voice &amp; text interactions.</text>
-        <line x1="20" y1="88" x2="422" y2="88" stroke="#D0D7DE" stroke-width="0.8"/>
-        <text class="mono" x="20" y="105" font-size="10.5" fill="#424A53">Next.js · Supabase · Clerk · Tailwind · Vapi</text>
-      </g>
-<g transform="translate(510, 144)">
-        <rect x="0" y="0" width="442" height="118" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <text class="mono" x="20" y="30" font-size="11" fill="#8C959F">04</text>
-        <text class="mono" x="44" y="30" font-size="16" font-weight="700" fill="#1F2328">3D Portfolio</text>
-        <text class="mono" x="422" y="29" font-size="10" fill="#0969DA" text-anchor="end" letter-spacing="1.5">THREE.JS / WEBGL</text>
-        <text class="mono" x="20" y="56" font-size="12" fill="#656D76">Playable supercar night highway &amp;</text>
-        <text class="mono" x="20" y="74" font-size="12" fill="#656D76">live GitHub activity heatmap API.</text>
-        <line x1="20" y1="88" x2="422" y2="88" stroke="#D0D7DE" stroke-width="0.8"/>
-        <text class="mono" x="20" y="105" font-size="10.5" fill="#424A53">React · Three.js · Vite · Framer Motion</text>
-      </g>
-<g transform="translate(48, 278)">
-        <rect x="0" y="0" width="442" height="118" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <text class="mono" x="20" y="30" font-size="11" fill="#8C959F">05</text>
-        <text class="mono" x="44" y="30" font-size="16" font-weight="700" fill="#1F2328">Resumind</text>
-        <text class="mono" x="422" y="29" font-size="10" fill="#0969DA" text-anchor="end" letter-spacing="1.5">AI ATS TOOL</text>
-        <text class="mono" x="20" y="56" font-size="12" fill="#656D76">Resume ATS compatibility scorer &amp;</text>
-        <text class="mono" x="20" y="74" font-size="12" fill="#656D76">keyword optimization history tracker.</text>
-        <line x1="20" y1="88" x2="422" y2="88" stroke="#D0D7DE" stroke-width="0.8"/>
-        <text class="mono" x="20" y="105" font-size="10.5" fill="#424A53">React · Zustand · Tailwind · JavaScript</text>
-      </g>
-<g transform="translate(510, 278)">
-        <rect x="0" y="0" width="442" height="118" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <text class="mono" x="20" y="30" font-size="11" fill="#8C959F">06</text>
-        <text class="mono" x="44" y="30" font-size="16" font-weight="700" fill="#1F2328">Echo AI</text>
-        <text class="mono" x="422" y="29" font-size="10" fill="#0969DA" text-anchor="end" letter-spacing="1.5">GEMINI ASSISTANT</text>
-        <text class="mono" x="20" y="56" font-size="12" fill="#656D76">Anonymous &amp; authenticated streaming</text>
-        <text class="mono" x="20" y="74" font-size="12" fill="#656D76">Gemini 1.5 chatbot with Supabase DB.</text>
-        <line x1="20" y1="88" x2="422" y2="88" stroke="#D0D7DE" stroke-width="0.8"/>
-        <text class="mono" x="20" y="105" font-size="10.5" fill="#424A53">Next.js · Gemini · Supabase · Clerk</text>
-      </g>
+  <g class="mono">
+    <g class="row" style="animation-delay:0.05s" transform="translate(0 20)">
+      <text class="title" x="48" y="24">01 / DENTSAM</text>
+      <text class="copy" x="48" y="49">Deep-learning dental radiography assistant detecting caries, periapical lesions, and jaw pathologies</text>
+      <text class="copy" x="48" y="68">using YOLO11 models with FastAPI inference pipelines and automated downloadable diagnostic PDF reports.</text>
+      <text class="meta" x="48" y="87">REACT · TYPESCRIPT · FASTAPI · PYTORCH · YOLO11 · DOCKER</text>
+      <line class="rule" x1="48" y1="104" x2="952" y2="104"/>
+    </g>
+    <g class="row" style="animation-delay:0.10s" transform="translate(0 130)">
+      <text class="title" x="48" y="24">02 / MEDIBOOK</text>
+      <text class="copy" x="48" y="49">Full-stack clinical appointment and practice SaaS supporting patient onboarding, doctor schedules,</text>
+      <text class="copy" x="48" y="68">real-time booking status workflows, and unified administrative control backed by PostgreSQL.</text>
+      <text class="meta" x="48" y="87">NEXT.JS · TYPESCRIPT · POSTGRESQL · DRIZZLE ORM · TAILWIND</text>
+      <line class="rule" x1="48" y1="104" x2="952" y2="104"/>
+    </g>
+    <g class="row" style="animation-delay:0.15s" transform="translate(0 240)">
+      <text class="title" x="48" y="24">03 / CONVERSO</text>
+      <text class="copy" x="48" y="49">Adaptive AI learning companion platform where users configure custom voice tutors and conduct</text>
+      <text class="copy" x="48" y="68">low-latency bidirectional audio conversations with persistent session transcripts and billing.</text>
+      <text class="meta" x="48" y="87">NEXT.JS · SUPABASE · CLERK · VAPI VOICE · TAILWIND</text>
+      <line class="rule" x1="48" y1="104" x2="952" y2="104"/>
+    </g>
+    <g class="row" style="animation-delay:0.20s" transform="translate(0 350)">
+      <text class="title" x="48" y="24">04 / MEDICARE</text>
+      <text class="copy" x="48" y="49">Cross-platform mobile healthcare companion built for booking consultations, managing prescriptions,</text>
+      <text class="copy" x="48" y="68">and syncing doctor-patient updates cleanly on iOS and Android via Expo and Appwrite.</text>
+      <text class="meta" x="48" y="87">REACT NATIVE · EXPO · TYPESCRIPT · APPWRITE · NATIVEWIND</text>
+      <line class="rule" x1="48" y1="104" x2="952" y2="104"/>
+    </g>
+    <g class="row" style="animation-delay:0.25s" transform="translate(0 460)">
+      <text class="title" x="48" y="24">05 / 3D INTERACTIVE PORTFOLIO</text>
+      <text class="copy" x="48" y="49">Interactive WebGL experience featuring a playable night-highway supercar with steering physics,</text>
+      <text class="copy" x="48" y="68">smooth camera transitions, and a custom serverless Vercel API for live GitHub activity heatmaps.</text>
+      <text class="meta" x="48" y="87">REACT · THREE.JS · VITE · VERCEL FUNCTIONS · FRAMER MOTION</text>
+      <line class="rule" x1="48" y1="104" x2="952" y2="104"/>
+    </g>
+    <g class="row" style="animation-delay:0.30s" transform="translate(0 570)">
+      <text class="title" x="48" y="24">06 / RESUMIND</text>
+      <text class="copy" x="48" y="49">AI-powered ATS compatibility analyzer that parses resumes against target role descriptions,</text>
+      <text class="copy" x="48" y="68">scores keyword coverage, highlights structural gaps, and tracks iterations in client state.</text>
+      <text class="meta" x="48" y="87">REACT · ZUSTAND · TAILWIND · JAVASCRIPT · ATS SCORING</text>
+      <line class="rule" x1="48" y1="104" x2="952" y2="104"/>
+    </g>
+    <g class="row" style="animation-delay:0.35s" transform="translate(0 680)">
+      <text class="title" x="48" y="24">07 / ECHO AI</text>
+      <text class="copy" x="48" y="49">Streaming conversational assistant powered by Gemini 1.5 supporting anonymous trial threads,</text>
+      <text class="copy" x="48" y="68">Clerk authentication, markdown code rendering, and persistent Supabase conversation history.</text>
+      <text class="meta" x="48" y="87">NEXT.JS · GEMINI API · SUPABASE · CLERK · STREAMING</text>
+      <line class="rule" x1="48" y1="104" x2="952" y2="104"/>
+    </g>
+    <g class="row" style="animation-delay:0.40s" transform="translate(0 790)">
+      <text class="title" x="48" y="24">08 / U-CAB</text>
+      <text class="copy" x="48" y="49">End-to-end ride booking and dispatch web application implementing live route distance lookup,</text>
+      <text class="copy" x="48" y="68">captain/rider workflows, real-time ride confirmation, and modular REST backend services.</text>
+      <text class="meta" x="48" y="87">REACT · NODE.JS · EXPRESS · MONGODB · GOOGLE MAPS</text>
+      <line class="rule" x1="48" y1="104" x2="952" y2="104"/>
+    </g>
   </g>
 </svg>

@@ -1,0 +1,38 @@
+<svg viewBox="0 0 1000 370" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Credentials and Engineering Journey">
+  <style>
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .rise { opacity: 0; animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .a1{animation-delay:.15s} .a2{animation-delay:.35s} .a3{animation-delay:.55s} .a4{animation-delay:.75s}
+    @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; } }
+  </style>
+
+  <line x1="120" y1="10" x2="120" y2="360" stroke="#C0C0C0" stroke-width="1" opacity=".4"/>
+
+  <g class="rise a1">
+    <text class="mono" x="48" y="42"  font-size="12" fill="#555555" letter-spacing="2">2026</text>
+    <text class="mono" x="136" y="42"  font-size="15" fill="#333333">Amazon Web Services &#183; Machine Learning Engineer &amp; CloudOps Associate</text>
+    <text class="mono" x="136" y="68"  font-size="14" fill="#777777">validated SageMaker, Bedrock &amp; MLOps pipelines alongside CloudWatch observability &amp; IAM security</text>
+    <text class="mono" x="136" y="90"  font-size="14" fill="#777777">4x AWS Certified (MLA &#183; CloudOps &#183; AI Practitioner &#183; Cloud Practitioner)</text>
+  </g>
+
+  <g class="rise a2">
+    <text class="mono" x="48" y="138" font-size="12" fill="#555555" letter-spacing="2">2025&#8211;26</text>
+    <text class="mono" x="136" y="138" font-size="15" fill="#333333">Full Stack &amp; AI Systems Builder &#183; 15+ Production &amp; Open-Source Projects</text>
+    <text class="mono" x="136" y="164" font-size="14" fill="#777777">shipped DentSAM (YOLO11 FastAPI diagnostics) &#183; MediBook (Drizzle Postgres clinic SaaS)</text>
+    <text class="mono" x="136" y="186" font-size="14" fill="#777777">built Converso Voice AI &#183; MediCare React Native mobile &#183; Echo AI Gemini assistant</text>
+  </g>
+
+  <g class="rise a3">
+    <text class="mono" x="48" y="234" font-size="12" fill="#555555" letter-spacing="2">2025</text>
+    <text class="mono" x="136" y="234" font-size="15" fill="#333333">FutureSkills / NASSCOM &#183; Cloud Computing Engineering Certificate</text>
+    <text class="mono" x="136" y="260" font-size="14" fill="#777777">credential ID 161138285 &#8212; distributed compute architecture, Linux automation &amp; CI/CD workflows</text>
+    <text class="mono" x="136" y="282" font-size="14" fill="#777777">built live serverless Vercel endpoints &amp; Dockerized inference containers</text>
+  </g>
+
+  <g class="rise a4">
+    <text class="mono" x="48" y="330" font-size="12" fill="#555555" letter-spacing="2">B.TECH</text>
+    <text class="mono" x="136" y="330" font-size="15" fill="#333333">KIET Group of Institutions &#183; Computer Science &amp; Engineering</text>
+    <text class="mono" x="136" y="356" font-size="14" fill="#777777">algorithms &#183; operating systems &#183; distributed systems &#183; applied deep learning</text>
+  </g>
+</svg>

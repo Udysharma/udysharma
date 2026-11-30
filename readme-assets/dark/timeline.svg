@@ -1,0 +1,68 @@
+<svg viewBox="0 0 1200 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline: KIET CSE foundation, full-stack platforms, medical AI systems, 4x AWS certifications, now shipping">
+  <style>
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .axis { stroke: #444444; stroke-width: 1; stroke-dasharray: 1110; stroke-dashoffset: 1110; animation: draw 2.4s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .m { opacity: 0; animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .m1{animation-delay:.4s}.m2{animation-delay:.9s}.m3{animation-delay:1.4s}.m4{animation-delay:1.7s}.m5{animation-delay:2.0s}.m6{animation-delay:2.3s}.m7{animation-delay:2.6s}
+    .pulse { animation: pulse 2.6s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+    .ring { animation: ring 2.6s ease-out infinite; transform-origin: 1030px 125px; }
+    @keyframes ring { 0%{transform:scale(.4);opacity:.8} 80%,100%{transform:scale(3);opacity:0} }
+    @media (prefers-reduced-motion: reduce) {
+      .axis,.m,.pulse,.ring { animation: none; } .axis{stroke-dashoffset:0} .m{opacity:1} .ring{opacity:0}
+    }
+  </style>
+
+  <line class="axis" x1="48" y1="125" x2="1152" y2="125"/>
+
+  <g class="m m1">
+    <circle cx="88" cy="125" r="4" fill="#DDDDDD"/>
+    <line x1="88" y1="121" x2="88" y2="96" stroke="#444444"/>
+    <text fill="#AAAAAA" class="mono" x="88" y="74" font-size="11" letter-spacing="2" text-anchor="middle">B.TECH</text>
+    <text fill="#DDDDDD" class="mono" x="88" y="90" font-size="10.5" letter-spacing="1" text-anchor="middle">KIET CSE &#183; core CS</text>
+  </g>
+
+  <g class="m m2">
+    <circle cx="290" cy="125" r="4" fill="#DDDDDD"/>
+    <line x1="290" y1="129" x2="290" y2="154" stroke="#444444"/>
+    <text fill="#AAAAAA" class="mono" x="290" y="172" font-size="11" letter-spacing="2" text-anchor="middle">2024</text>
+    <text fill="#DDDDDD" class="mono" x="290" y="188" font-size="10.5" letter-spacing="1" text-anchor="middle">Full-Stack Web &#183; U-Cab</text>
+  </g>
+
+  <g class="m m3">
+    <circle cx="515" cy="125" r="4" fill="#DDDDDD"/>
+    <line x1="515" y1="121" x2="515" y2="96" stroke="#444444"/>
+    <text fill="#AAAAAA" class="mono" x="515" y="74" font-size="11" letter-spacing="2" text-anchor="middle">2025</text>
+    <text fill="#DDDDDD" class="mono" x="515" y="90" font-size="10.5" letter-spacing="1" text-anchor="middle">DentSAM &#183; MediBook &#183; Converso</text>
+  </g>
+
+  <g class="m m4">
+    <circle cx="725" cy="125" r="4" fill="#DDDDDD"/>
+    <line x1="725" y1="129" x2="725" y2="154" stroke="#444444"/>
+    <text fill="#AAAAAA" class="mono" x="725" y="172" font-size="11" letter-spacing="2" text-anchor="middle">2025 &#8211; 26</text>
+    <text fill="#DDDDDD" class="mono" x="725" y="188" font-size="10.5" letter-spacing="1" text-anchor="middle">NASSCOM + Cloud Practitioner</text>
+  </g>
+
+  <g class="m m5">
+    <circle cx="885" cy="125" r="4" fill="#DDDDDD"/>
+    <line x1="885" y1="121" x2="885" y2="96" stroke="#444444"/>
+    <text fill="#AAAAAA" class="mono" x="885" y="74" font-size="11" letter-spacing="2" text-anchor="middle">2026</text>
+    <text fill="#DDDDDD" class="mono" x="885" y="90" font-size="10.5" letter-spacing="1" text-anchor="middle">AWS ML Eng &amp; CloudOps Assoc.</text>
+  </g>
+
+  <g class="m m6">
+    <circle class="ring" cx="1030" cy="125" r="4" stroke="#AAAAAA" fill="none"/>
+    <circle class="pulse" cx="1030" cy="125" r="4.5" fill="#AAAAAA"/>
+    <line x1="1030" y1="129" x2="1030" y2="154" stroke="#444444"/>
+    <text fill="#AAAAAA" class="mono" x="1030" y="172" font-size="11" letter-spacing="2" text-anchor="middle">NOW</text>
+    <text fill="#DDDDDD" class="mono" x="1030" y="188" font-size="10.5" letter-spacing="1" text-anchor="middle">open to SDE &amp; AI/ML</text>
+  </g>
+
+  <g class="m m7">
+    <circle cx="1152" cy="125" r="3" fill="#666666"/>
+    <text fill="#666666" class="mono" x="1152" y="105" font-size="10" letter-spacing="2" text-anchor="end">NEXT &#8594;</text>
+    <text fill="#666666" class="mono" x="1152" y="150" font-size="13" text-anchor="end">building at scale</text>
+  </g>
+</svg>

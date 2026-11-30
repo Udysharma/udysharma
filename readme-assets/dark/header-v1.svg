@@ -1,55 +1,47 @@
-<svg viewBox="0 0 1000 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Uday Sharma — Full Stack Engineer and AI Developer">
+<svg viewBox="0 0 1000 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Uday Sharma &#8212; Full Stack and AI Developer">
   <style>
-    
-  .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-  .draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.3s cubic-bezier(.6,0,.2,1) forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .rise { opacity: 0; animation: rise .85s cubic-bezier(.2,.7,.2,1) forwards; }
-  @keyframes rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-  .fade { opacity: 0; animation: fade .7s ease forwards; }
-  @keyframes fade { to { opacity: 1; } }
-  .pulse { animation: pulse 2.2s ease-in-out infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
-  .a1{animation-delay:.15s} .a2{animation-delay:.35s} .a3{animation-delay:.6s} .a4{animation-delay:.85s} .a5{animation-delay:1.1s}
-  .rot { opacity:0; animation: rot 12s linear infinite; }
-  .r1{animation-delay:0s} .r2{animation-delay:4s} .r3{animation-delay:8s}
-  @keyframes rot { 0%{opacity:0} 3%{opacity:1} 30%{opacity:1} 33%{opacity:0} 100%{opacity:0} }
-  @media (prefers-reduced-motion: reduce) {
-    .draw,.rise,.fade,.pulse,.rot { animation: none; }
-    .draw{stroke-dashoffset:0} .rise,.fade{opacity:1} .rot{opacity:0} .rot.r1{opacity:1}
-  }
-
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.4s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .rise { opacity: 0; animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    .fade { opacity: 0; animation: fade .7s ease forwards; }
+    @keyframes fade { to { opacity: 1; } }
+    .a1{animation-delay:.2s} .a2{animation-delay:.5s} .a3{animation-delay:.9s} .a4{animation-delay:1.2s} .a5{animation-delay:1.4s} .a6{animation-delay:1.7s}
+    @media (prefers-reduced-motion: reduce) {
+      .draw,.rise,.fade { animation: none; }
+      .draw{stroke-dashoffset:0} .rise,.fade{opacity:1}
+    }
   </style>
 
-  <line class="draw a1" x1="48" y1="54" x2="952" y2="54" stroke="#30363D" stroke-width="1"/>
+  <line class="draw a1" x1="48" y1="58" x2="952" y2="58" stroke="#444444" stroke-width="1"/>
   <g class="fade a1">
-    <text class="mono" fill="#7D8590" x="48" y="40" font-size="11" letter-spacing="3.5">PORTFOLIO — INDEX N° 001</text>
-    <text class="mono" fill="#7D8590" x="952" y="40" font-size="11" letter-spacing="3.5" text-anchor="end">INDIA (IST) — 28.67° N &amp; 77.45° E</text>
+    <text class="mono" fill="#777777" x="48" y="44" font-size="11" letter-spacing="3.5">PORTFOLIO &#8212; INDEX N&#176; 001</text>
+    <text class="mono" fill="#777777" x="952" y="44" font-size="11" letter-spacing="3.5" text-anchor="end">INDIA (IST) &#8212; 28.67&#176; N</text>
   </g>
 
   <g class="rise a2">
-    <text fill="#E6EDF3" class="mono" x="46" y="164" font-size="70" font-weight="700" letter-spacing="-2">Uday Sharma</text>
+    <text fill="#DDDDDD" class="mono" x="46" y="176" font-size="72" letter-spacing="-2">Uday Sharma</text>
   </g>
   <g class="fade a3">
-    <text fill="#7D8590" class="mono" x="48" y="204" font-size="18.5">Full Stack Engineer &amp; AI Systems Builder — KIET Group of Institutions.</text>
+    <text fill="#777777" class="mono" x="48" y="214" font-size="19">Full-Stack &amp; AI Systems Builder &#8212; India.</text>
   </g>
 
   <g class="fade a4">
-    <text fill="#545D68" class="mono" x="48" y="258" font-size="12.5" letter-spacing="1">Focus    ▸</text>
-    <text fill="#B0BAC5" class="mono" x="142" y="258" font-size="12.5" letter-spacing="0.6">Full-Stack Web Platforms · Deep Learning &amp; Medical AI · AWS Cloud</text>
+    <text fill="#666666" class="mono" x="48" y="274" font-size="12.5" letter-spacing="1">focus  &#9656;</text>
+    <text fill="#AAAAAA" class="mono" x="128" y="274" font-size="12.5" letter-spacing="1">full-stack web &#183; medical AI &amp; computer vision &#183; AWS cloud systems</text>
   </g>
   <g class="fade a5">
-    <text fill="#545D68" class="mono" x="48" y="284" font-size="12.5" letter-spacing="1">Open to  ▸</text>
-    <text fill="#B0BAC5" class="mono" x="142" y="284" font-size="12.5" letter-spacing="0.6">Full-Time SDE · AI / ML Engineering · Freelance · Remote Worldwide</text>
+    <text fill="#666666" class="mono" x="48" y="300" font-size="12.5" letter-spacing="1">open to SDE roles &#183; AI/ML engineering &#183; freelance &#183; collaboration</text>
   </g>
 
-  <line class="draw a5" x1="48" y1="322" x2="952" y2="322" stroke="#30363D" stroke-width="1"/>
-
-  <g class="fade a5">
-    <circle class="pulse" cx="54" cy="346" r="4" fill="#10B981"/>
-    <text class="mono rot r1" fill="#7D8590" x="68" y="350" font-size="11.5" letter-spacing="1.2">SHIPPING: DentSAM (YOLO11) · MediBook SaaS · Converso Voice AI</text>
-    <text class="mono rot r2" fill="#7D8590" x="68" y="350" font-size="11.5" letter-spacing="1.2">CREDENTIALS: 4x AWS Certified (ML Engineer &amp; CloudOps Associate)</text>
-    <text class="mono rot r3" fill="#7D8590" x="68" y="350" font-size="11.5" letter-spacing="1.2">LIVE SITE: https://udaysharma.me — Interactive 3D Portfolio</text>
-    <text class="mono" fill="#3B82F6" x="952" y="350" font-size="11.5" letter-spacing="1.5" text-anchor="end">STATUS: ONLINE</text>
+  <line class="draw a5" x1="48" y1="342" x2="952" y2="342" stroke="#444444" stroke-width="1"/>
+  <g class="fade a6">
+    <text fill="#777777" class="mono" x="48" y="374" font-size="11.5" letter-spacing="3">FULL-STACK SYSTEMS</text>
+    <text fill="#AAAAAA" class="mono" x="268" y="374" font-size="11.5">&#183;</text>
+    <text fill="#777777" class="mono" x="294" y="374" font-size="11.5" letter-spacing="3">AI &amp; DEEP LEARNING</text>
+    <text fill="#AAAAAA" class="mono" x="514" y="374" font-size="11.5">&#183;</text>
+    <text fill="#777777" class="mono" x="540" y="374" font-size="11.5" letter-spacing="3">4x AWS CERTIFIED</text>
+    <text fill="#777777" class="mono" x="952" y="374" font-size="11.5" letter-spacing="3" text-anchor="end">KIET &#8212; B.TECH CSE</text>
   </g>
 </svg>
