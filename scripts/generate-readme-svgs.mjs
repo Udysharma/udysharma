@@ -1,9 +1,85 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const ROOT = path.resolve("D:/Projects/udysharma");
+const ROOT = path.resolve(import.meta.dirname, "..");
 const DARK_DIR = path.join(ROOT, "readme-assets", "dark");
 const LIGHT_DIR = path.join(ROOT, "readme-assets", "light");
+
+const DEFAULT_STATS = {
+  repos: 18,
+  contributions: 547,
+  publicCommits: 93,
+  languages: [
+    { name: "JavaScript", pct: 38 },
+    { name: "TypeScript", pct: 31 },
+    { name: "Java", pct: 15 },
+    { name: "Python", pct: 8 },
+    { name: "HTML / CSS", pct: 8 },
+  ],
+};
+
+async function fetchLiveStats() {
+  const token = process.env.GITHUB_TOKEN;
+  const login = process.env.GITHUB_REPOSITORY_OWNER || "Udysharma";
+  if (!token) return DEFAULT_STATS;
+
+  const query = `query($login: String!) {
+    user(login: $login) {
+      contributionsCollection {
+        totalCommitContributions
+        contributionCalendar { totalContributions }
+      }
+      repositories(first: 100, ownerAffiliations: OWNER) {
+        totalCount
+        nodes { primaryLanguage { name } }
+      }
+    }
+  }`;
+
+  try {
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        "User-Agent": "udysharma-profile-generator",
+      },
+      body: JSON.stringify({ query, variables: { login } }),
+    });
+    if (!res.ok) return DEFAULT_STATS;
+    const json = await res.json();
+    const user = json?.data?.user;
+    if (!user) return DEFAULT_STATS;
+
+    const counts = new Map();
+    for (const repo of user.repositories?.nodes || []) {
+      const lang = repo?.primaryLanguage?.name;
+      if (lang) counts.set(lang, (counts.get(lang) || 0) + 1);
+    }
+    const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const totalLangRepos = sorted.reduce((acc, [, n]) => acc + n, 0) || 1;
+    const languages =
+      sorted.length > 0
+        ? sorted.map(([name, n]) => ({
+            name: name === "HTML" ? "HTML / CSS" : name,
+            pct: Math.max(1, Math.round((n / totalLangRepos) * 100)),
+          }))
+        : DEFAULT_STATS.languages;
+
+    return {
+      repos: user.repositories?.totalCount ?? DEFAULT_STATS.repos,
+      contributions:
+        user.contributionsCollection?.contributionCalendar?.totalContributions ??
+        DEFAULT_STATS.contributions,
+      publicCommits:
+        user.contributionsCollection?.totalCommitContributions ??
+        DEFAULT_STATS.publicCommits,
+      languages,
+    };
+  } catch {
+    return DEFAULT_STATS;
+  }
+}
 
 fs.mkdirSync(DARK_DIR, { recursive: true });
 fs.mkdirSync(LIGHT_DIR, { recursive: true });
@@ -339,7 +415,18 @@ function projectsSvg(t) {
 </svg>`;
 }
 
-function telemetrySvg(t) {
+function telemetrySvg(t, stats) {
+  const langs = stats.languages.slice(0, 5);
+  const maxPct = Math.max(...langs.map((l) => l.pct), 1);
+  const langRows = langs
+    .map((l, i) => {
+      const y = 114 + i * 42;
+      const barW = Math.max(24, Math.round((l.pct / maxPct) * 228));
+      const fill = i === 0 ? t.accent : t.bone;
+      return `<text fill="${t.bone}" x="48" y="${y}">${esc(l.name.toLowerCase())}</text> <rect class="bar g${i + 1}" x="48" y="${y + 8}" width="${barW}" height="6" fill="${fill}"/><text fill="${t.muted}" x="${58 + barW}" y="${y + 15}" font-size="10">${l.pct}%</text>`;
+    })
+    .join("\n    ");
+
   return `<svg viewBox="0 0 1000 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated development telemetry">
   <style>
     .mono { font-family: ${MONO}; }
@@ -370,11 +457,7 @@ function telemetrySvg(t) {
 
   <text fill="${t.dim}" class="mono" x="48" y="78" font-size="10" letter-spacing="2.5">LANGUAGE DISTRIBUTION &#183; REPOS</text>
   <g class="mono" font-size="11">
-    <text fill="${t.bone}" x="48" y="114">javascript</text> <rect class="bar g1" x="48" y="122" width="228" height="6" fill="${t.accent}"/><text fill="${t.muted}" x="286" y="129" font-size="10">38%</text>
-    <text fill="${t.bone}" x="48" y="156">typescript</text> <rect class="bar g2" x="48" y="164" width="186" height="6" fill="${t.bone}"/><text fill="${t.muted}" x="244" y="171" font-size="10">31%</text>
-    <text fill="${t.bone}" x="48" y="198">java</text>       <rect class="bar g3" x="48" y="206" width="90"  height="6" fill="${t.bone}"/><text fill="${t.muted}" x="148" y="213" font-size="10">15%</text>
-    <text fill="${t.bone}" x="48" y="240">python</text>     <rect class="bar g4" x="48" y="248" width="52"  height="6" fill="${t.bone}"/><text fill="${t.muted}" x="110" y="255" font-size="10">8%</text>
-    <text fill="${t.bone}" x="48" y="282">html / css</text> <rect class="bar g5" x="48" y="290" width="48"  height="6" fill="${t.bone}"/><text fill="${t.muted}" x="106" y="297" font-size="10">8%</text>
+    ${langRows}
   </g>
 
   <text fill="${t.dim}" class="mono" x="392" y="78" font-size="10" letter-spacing="2.5">SHIPPING VELOCITY &#183; 2024 &#8211; 2026</text>
@@ -394,15 +477,25 @@ function telemetrySvg(t) {
   </g>
 
   <g>
-    <g class="rise n1"><text fill="${t.bone}" class="mono" x="714" y="118" font-size="38">18</text><text fill="${t.muted}" class="mono" x="794" y="112" font-size="10" letter-spacing="2.2">REPOSITORIES</text></g>
+    <g class="rise n1"><text fill="${t.bone}" class="mono" x="714" y="118" font-size="38">${stats.repos}</text><text fill="${t.muted}" class="mono" x="794" y="112" font-size="10" letter-spacing="2.2">REPOSITORIES</text></g>
     <g class="rise n2"><text fill="${t.bone}" class="mono" x="714" y="178" font-size="38">15+</text><text fill="${t.muted}" class="mono" x="794" y="172" font-size="10" letter-spacing="2.2">PROJECTS SHIPPED</text></g>
     <g class="rise n3"><text fill="${t.bone}" class="mono" x="714" y="238" font-size="38">4x</text><text fill="${t.muted}" class="mono" x="794" y="232" font-size="10" letter-spacing="2.2">AWS CERTIFIED</text></g>
-    <g class="rise n4"><text fill="${t.accent}" class="mono" x="712" y="298" font-size="38">547</text><text fill="${t.muted}" class="mono" x="794" y="292" font-size="10" letter-spacing="2.2">YEAR CONTRIBUTIONS</text></g>
+    <g class="rise n4"><text fill="${t.accent}" class="mono" x="712" y="298" font-size="38">${stats.contributions}</text><text fill="${t.muted}" class="mono" x="794" y="292" font-size="10" letter-spacing="2.2">YEAR CONTRIBUTIONS</text></g>
   </g>
 </svg>`;
 }
 
-function githubStatsSvg(t) {
+function githubStatsSvg(t, stats) {
+  const langs = stats.languages.slice(0, 5);
+  const langBars = langs
+    .map((l, i) => {
+      const y = 105 + i * 36;
+      const w = Math.max(24, Math.round((l.pct / 55) * 270));
+      const growCls = i === 0 ? "fill grow" : `fill grow g${i + 1}`;
+      return `<text x="548" y="${y}" font-size="10" fill="${t.bone}">${esc(l.name.toUpperCase())}</text><rect class="bar" x="660" y="${y - 11}" width="270" height="12"/><rect class="${growCls}" x="660" y="${y - 11}" width="${Math.min(270, w)}" height="12"/>`;
+    })
+    .join("\n    ");
+
   return `<svg viewBox="0 0 1000 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub statistics and repository languages">
   <style>
     .mono { font-family: ${MONO}; fill: ${t.ink}; }
@@ -419,19 +512,15 @@ function githubStatsSvg(t) {
   <g class="mono">
     <text x="52" y="58" font-size="15" font-weight="700" letter-spacing="2">GITHUB STATS</text>
     <line class="rule" x1="52" y1="72" x2="452" y2="72"/>
-    <text x="52" y="110" font-size="11" letter-spacing="1" fill="${t.bone}">PUBLIC REPOSITORIES</text><text x="436" y="110" font-size="13" text-anchor="end">18</text>
-    <text x="52" y="146" font-size="11" letter-spacing="1" fill="${t.bone}">YEAR CONTRIBUTIONS</text><text x="436" y="146" font-size="13" text-anchor="end">547</text>
-    <text x="52" y="182" font-size="11" letter-spacing="1" fill="${t.bone}">PUBLIC COMMITS</text><text x="436" y="182" font-size="13" text-anchor="end">93</text>
+    <text x="52" y="110" font-size="11" letter-spacing="1" fill="${t.bone}">PUBLIC REPOSITORIES</text><text x="436" y="110" font-size="13" text-anchor="end">${stats.repos}</text>
+    <text x="52" y="146" font-size="11" letter-spacing="1" fill="${t.bone}">YEAR CONTRIBUTIONS</text><text x="436" y="146" font-size="13" text-anchor="end">${stats.contributions}</text>
+    <text x="52" y="182" font-size="11" letter-spacing="1" fill="${t.bone}">PUBLIC COMMITS</text><text x="436" y="182" font-size="13" text-anchor="end">${stats.publicCommits}</text>
     <text x="52" y="218" font-size="11" letter-spacing="1" fill="${t.bone}">AWS CERTIFICATIONS</text><text x="436" y="218" font-size="13" text-anchor="end">4</text>
     <text x="52" y="254" font-size="11" letter-spacing="1" fill="${t.bone}">PROJECTS SHIPPED</text><text x="436" y="254" font-size="13" text-anchor="end">15+</text>
 
     <text x="548" y="58" font-size="15" font-weight="700" letter-spacing="2">LANGUAGES BY REPOSITORY</text>
     <line class="rule" x1="548" y1="72" x2="948" y2="72"/>
-    <text x="548" y="105" font-size="10" fill="${t.bone}">JAVASCRIPT</text><rect class="bar" x="660" y="94" width="270" height="12"/><rect class="fill grow" x="660" y="94" width="185" height="12"/>
-    <text x="548" y="141" font-size="10" fill="${t.bone}">TYPESCRIPT</text><rect class="bar" x="660" y="130" width="270" height="12"/><rect class="fill grow g2" x="660" y="130" width="150" height="12"/>
-    <text x="548" y="177" font-size="10" fill="${t.bone}">JAVA</text><rect class="bar" x="660" y="166" width="270" height="12"/><rect class="fill grow g3" x="660" y="166" width="75" height="12"/>
-    <text x="548" y="213" font-size="10" fill="${t.bone}">PYTHON</text><rect class="bar" x="660" y="202" width="270" height="12"/><rect class="fill grow g4" x="660" y="202" width="42" height="12"/>
-    <text x="548" y="249" font-size="10" fill="${t.bone}">HTML / CSS</text><rect class="bar" x="660" y="238" width="270" height="12"/><rect class="fill grow g5" x="660" y="238" width="38" height="12"/>
+    ${langBars}
   </g>
 </svg>`;
 }
@@ -604,30 +693,38 @@ function footerSvg(t) {
 </svg>`;
 }
 
-for (const [mode, theme] of Object.entries(THEMES)) {
-  const dir = mode === "dark" ? DARK_DIR : LIGHT_DIR;
-  const files = {
-    "header-v1.svg": headerSvg(theme),
-    "s01.svg": sectionDivider("01", "WHOAMI", "~/01-whoami", theme),
-    "whoami.svg": whoamiSvg(theme),
-    "s02.svg": sectionDivider("02", "SYSTEM MAP", "~/02-system-map", theme),
-    "ecosystem.svg": ecosystemSvg(theme),
-    "s03.svg": sectionDivider("03", "PROJECTS", "~/03-projects", theme),
-    "projects.svg": projectsSvg(theme),
-    "s04.svg": sectionDivider("04", "TELEMETRY", "~/04-telemetry", theme),
-    "telemetry.svg": telemetrySvg(theme),
-    "github-stats.svg": githubStatsSvg(theme),
-    "s05.svg": sectionDivider("05", "THE ROUTE", "~/05-the-route", theme),
-    "timeline.svg": timelineSvg(theme),
-    "experience.svg": experienceSvg(theme),
-    "s06.svg": sectionDivider("06", "STACK", "~/06-stack", theme),
-    "stack.svg": stackSvg(theme),
-    "footer.svg": footerSvg(theme),
-  };
+async function main() {
+  const stats = await fetchLiveStats();
 
-  for (const [name, content] of Object.entries(files)) {
-    fs.writeFileSync(path.join(dir, name), content, "utf8");
+  for (const [mode, theme] of Object.entries(THEMES)) {
+    const dir = mode === "dark" ? DARK_DIR : LIGHT_DIR;
+    const files = {
+      "header-v1.svg": headerSvg(theme),
+      "s01.svg": sectionDivider("01", "WHOAMI", "~/01-whoami", theme),
+      "whoami.svg": whoamiSvg(theme),
+      "s02.svg": sectionDivider("02", "SYSTEM MAP", "~/02-system-map", theme),
+      "ecosystem.svg": ecosystemSvg(theme),
+      "s03.svg": sectionDivider("03", "PROJECTS", "~/03-projects", theme),
+      "projects.svg": projectsSvg(theme),
+      "s04.svg": sectionDivider("04", "TELEMETRY", "~/04-telemetry", theme),
+      "telemetry.svg": telemetrySvg(theme, stats),
+      "github-stats.svg": githubStatsSvg(theme, stats),
+      "s05.svg": sectionDivider("05", "THE ROUTE", "~/05-the-route", theme),
+      "timeline.svg": timelineSvg(theme),
+      "experience.svg": experienceSvg(theme),
+      "s06.svg": sectionDivider("06", "STACK", "~/06-stack", theme),
+      "stack.svg": stackSvg(theme),
+      "footer.svg": footerSvg(theme),
+    };
+
+    for (const [name, content] of Object.entries(files)) {
+      fs.writeFileSync(path.join(dir, name), content, "utf8");
+    }
   }
+
+  console.log(
+    `Generated monochrome dark/light SVGs (32 files) — repos=${stats.repos}, contributions=${stats.contributions}.`
+  );
 }
 
-console.log("Generated Sharann-del style dark and light SVG sets cleanly (16 x 2 = 32 files).");
+main();
