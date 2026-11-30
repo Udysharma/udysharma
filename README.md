@@ -1,294 +1,119 @@
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&height=260&color=0:0F172A,50:1E3A8A,100:0F172A&text=Uday%20Sharma&fontColor=ffffff&fontSize=54&animation=fadeIn&fontAlignY=38&desc=AI%20Engineer%20%7C%20Full%20Stack%20Developer%20%7C%20DevOps%20Learner&descAlignY=60&descSize=16"/>
-</p>
+<div align="center">
 
-<h1 align="center">Hi 👋, I'm Uday Sharma</h1>
-<h3 align="center">
-💻 Computer Science Student • 🤖 AI Enthusiast • 🚀 Full Stack Developer • ☁️ DevOps Learner
-</h3>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:050814,50:1E3A8A,100:050814&text=Uday%20Sharma&fontColor=ffffff&fontSize=56&animation=fadeIn&fontAlignY=38&desc=Full%20Stack%20Engineer%20%E2%80%A2%20AI%20%26%20ML%20Developer%20%E2%80%A2%204x%20AWS%20Certified&descAlignY=62&descSize=16" alt="Uday Sharma Banner"/>
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3500&pause=1000&color=3B82F6&center=true&vCenter=true&width=900&lines=Welcome+to+My+GitHub!;AI+%7C+Machine+Learning+Enthusiast;Spring+Boot+Developer;MERN+Stack+Developer;Linux+%7C+Docker+%7C+AWS;Cyber+Security+Learner;Open+Source+Contributor;Always+Building+Something+Awesome!"/>
-</p>
+<br/>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Udysharma&label=Profile%20Views&style=for-the-badge&color=1E3A8A"/>
-  <img src="https://img.shields.io/github/followers/Udysharma?style=for-the-badge&logo=github&logoColor=white&color=1E3A8A&labelColor=0F172A"/>
-</p>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&width=860&lines=Full+Stack+Engineer+%7C+React+%E2%80%A2+Next.js+%E2%80%A2+TypeScript;AI+%26+ML+Developer+%7C+Python+%E2%80%A2+FastAPI+%E2%80%A2+PyTorch;4x+AWS+Certified+%7C+CloudOps+%26+ML+Engineer;Building+Scalable+Web+Apps+%26+Intelligent+Systems" alt="Typing animation"/>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring&logoColor=white"/>
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white"/>
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white"/>
-</p>
+<br/><br/>
+
+<a href="https://udaysharma.me">
+  <img src="https://img.shields.io/badge/Portfolio-udaysharma.me-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/>
+</a>
+<a href="https://www.linkedin.com/in/udayxharma/">
+  <img src="https://img.shields.io/badge/LinkedIn-udayxharma-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+</a>
+<a href="https://leetcode.com/u/udaysharma0707/">
+  <img src="https://img.shields.io/badge/LeetCode-udaysharma0707-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/>
+</a>
+<a href="mailto:udysharma@outlook.com">
+  <img src="https://img.shields.io/badge/Email-udysharma%40outlook.com-0F172A?style=for-the-badge&logo=microsoftoutlook&logoColor=38BDF8" alt="Email"/>
+</a>
+
+<br/>
+
+<img src="https://komarev.com/ghpvc/?username=Udysharma&label=Profile%20Views&style=flat-square&color=1E3A8A" alt="Profile Views"/>
+<img src="https://img.shields.io/github/followers/Udysharma?style=flat-square&logo=github&logoColor=white&color=1E3A8A&labelColor=0F172A" alt="GitHub Followers"/>
+
+</div>
 
 ---
 
-# 🚀 About Me
+## 👨‍💻 About Me
 
 ```yaml
-Name: Uday Sharma
-Education: B.Tech Computer Science
-College: KIET Group of Institutions
-Focus:
-  - Artificial Intelligence
-  - Full Stack Development
-  - Spring Boot
-  - MERN Stack
-  - DevOps
-  - Cyber Security
-Currently Building:
-  - 🦷 Dental AI Detection System
-  - 🌐 Full Stack Applications
-  - ☁️ Cloud-Based Projects
-Mission:
-  Build scalable software that solves real-world problems.
+name: Uday Sharma
+role: Full Stack Engineer & AI Developer
+education: B.Tech in Computer Science — KIET Group of Institutions
+location: India (IST) • Open to Remote Worldwide
+portfolio: https://udaysharma.me
+focus:
+  - Production Full Stack Web Apps (TypeScript, React, Next.js, Node.js)
+  - Applied AI & Deep Learning Systems (Python, FastAPI, PyTorch, YOLO11, Gemini)
+  - Cloud Architecture & MLOps (AWS, Docker, Kubernetes, PostgreSQL)
 ```
 
 ---
 
-# ⚡ Developer Matrix
+## 🚀 Featured Projects
 
-```text
-🧠 Problem Solving      ██████████ 100%
-💻 Backend              █████████░ 90%
-🤖 AI & ML              █████████░ 90%
-☁️ DevOps               ███████░░░ 70%
-🐧 Linux                ██████████ 95%
-🔐 Cyber Security       ███████░░░ 70%
-🚀 Learning             ██████████ 100%
-```
+| Project | What It Does | Tech Stack | Links |
+| :--- | :--- | :--- | :--- |
+| **🦷 DentSAM** | AI dental X-Ray & OPG diagnostic platform detecting 6 dental anomalies with YOLO11 & automated PDF clinical reports | `React` `TypeScript` `Node.js` `FastAPI` `PyTorch` `Docker` | [Live](https://dent-sam-two.vercel.app/) • [Code](https://github.com/Udysharma/DentSAM) |
+| **🏥 MediBook** | Multi-role healthcare appointment & clinic management SaaS for patients, doctors, and admins | `Next.js` `TypeScript` `PostgreSQL` `Drizzle` `Neon` `Auth.js` | [Live](https://medibook23.vercel.app) • [Code](https://github.com/Udysharma/medibook) |
+| **🧠 Converso** | Adaptive AI companion SaaS with customizable personas and real-time voice & text chat | `Next.js` `Supabase` `Clerk` `Tailwind` `Vapi` | [Live](https://converso23.vercel.app) • [Code](https://github.com/Udysharma/saas-app) |
+| **📄 Resumind** | AI resume analyzer calculating ATS compatibility scores with actionable optimization feedback | `React` `Zustand` `Tailwind` `JavaScript` | [Live](https://resumind23.vercel.app) • [Code](https://github.com/Udysharma/resume-analyzer-ai) |
+| **🤖 Echo AI** | Guest & authenticated AI chatbot powered by Google Gemini 1.5 and persistent Supabase threads | `Next.js` `Gemini` `Supabase` `Clerk` `Tailwind` | [Live](https://echo23.vercel.app) • [Code](https://github.com/Udysharma/echo-ai-chatbot) |
+| **📱 MediCare** | Cross-platform iOS & Android mobile healthcare appointment scheduling app | `React Native` `Expo` `TypeScript` `Tailwind` | [Code](https://github.com/Udysharma/medicare) |
+| **🏎️ 3D Portfolio** | Interactive Three.js supercar highway experience, live GitHub activity graph & project showcase | `React` `Vite` `Three.js` `Framer Motion` `Tailwind` | [Live](https://udaysharma.me) • [Code](https://github.com/Udysharma/portfolio-final) |
 
 ---
 
-# 💻 Tech Stack
+## 🛠 Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Languages** | TypeScript, JavaScript, Python, Java, SQL, C++ |
+| **Frontend & Mobile** | React, Next.js, Vue.js, React Native (Expo), Tailwind CSS, Shadcn UI, Zustand |
+| **Backend & AI** | Node.js, Express.js, FastAPI, Spring Boot, PyTorch, Vercel AI SDK, Clerk, Auth.js |
+| **Databases & ORMs** | PostgreSQL, MongoDB, Supabase, Neon DB, Firebase, Drizzle ORM, Prisma |
+| **Cloud & DevOps** | AWS, Docker, Kubernetes, Linux, Jenkins, Git & GitHub Actions |
 
 <p align="center">
-<img src="https://skillicons.dev/icons?i=java,spring,python,javascript,c,cpp,react,nextjs,nodejs,express,mongodb,postgres,mysql,docker,kubernetes,aws,linux,bash,git,github,vscode,idea,postman"/>
+  <img src="https://skillicons.dev/icons?i=ts,js,py,java,react,nextjs,tailwind,nodejs,express,fastapi,pytorch,postgres,mongodb,supabase,prisma,aws,docker,kubernetes,linux,git,github,vscode" alt="Tech Stack Icons"/>
 </p>
 
 ---
 
-# 📚 Currently Learning
+## 🏅 Certifications & Credentials
+
+| Credential | Issuer | Level | Verify |
+| :--- | :--- | :--- | :--- |
+| **AWS Certified Machine Learning Engineer – Associate** | Amazon Web Services | Associate | [Verify](https://cp.certmetrics.com/amazon/en/public/verify/credential/b7ed1bc86eef43c781399109a93d7bc3) |
+| **AWS Certified CloudOps Engineer – Associate** | Amazon Web Services | Associate | [Verify](https://cp.certmetrics.com/amazon/en/public/verify/credential/4018073d662b4881a5d29239008b8331) |
+| **AWS Certified AI Practitioner** | Amazon Web Services | Foundational | [Verify](https://cp.certmetrics.com/amazon/en/public/verify/credential/872b179ff5d54b5d92bb789fd4fcb181) |
+| **AWS Certified Cloud Practitioner** | Amazon Web Services | Foundational | [Verify](https://cp.certmetrics.com/amazon/en/public/verify/credential/e8cb676f89cc476282ad6177e62a38f1) |
+| **Cloud Computing Engineering Certificate** | NASSCOM / FutureSkills | Professional | `NASSCOM-161138285` |
+
+---
+
+## 📊 GitHub Analytics
 
 <p align="center">
-<img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring&logoColor=white"/>
-<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
-<img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white"/>
-<img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900"/>
-<img src="https://img.shields.io/badge/Cyber_Security-1E3A8A?style=for-the-badge&logoColor=white"/>
+  <img src="./readme-assets/cards/profile-details.svg" width="100%" alt="GitHub Profile Details"/>
+</p>
+
+<p align="center">
+  <img src="./readme-assets/cards/stats.svg" width="49%" alt="GitHub Stats"/>
+  <img src="./readme-assets/cards/languages.svg" width="49%" alt="Top Languages"/>
+</p>
+
+<p align="center">
+  <img src="./readme-assets/streak.svg" alt="GitHub Streak"/>
+</p>
+
+<p align="center">
+  <img src="./readme-assets/snake-dark.svg" width="100%" alt="Contribution Snake"/>
+</p>
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Udysharma&hide_border=true&area=true&bg_color=0D1117&color=94A3B8&line=3B82F6&point=38BDF8" width="100%" alt="GitHub Activity Graph"/>
 </p>
 
 ---
 
-# 🚀 Mission Control
-
-```yaml
-Status: 🟢 Online
-Current Mission:
-  ✓ Build AI Applications
-  ✓ Master Spring Boot
-  ✓ Learn Kubernetes
-  ✓ Explore AWS
-  ✓ Contribute to Open Source
-Target:
-  Software Engineer 🚀
-```
-
----
-
-# 🚀 Featured Projects
-
-| 🚀 Project | 📄 Description |
-|------------|----------------|
-| 🦷 Dental AI Detection | AI-powered panoramic dental X-ray diagnosis using Deep Learning |
-| 🌐 Spring Boot APIs | RESTful backend applications |
-| 💻 MERN Applications | Modern full-stack web applications |
-| ☁️ Cloud Projects | Docker, Kubernetes & AWS deployments |
-
----
-
-# 📊 GitHub Summary
-
-<p align="center">
-<img src="https://raw.githubusercontent.com/Udysharma/udysharma/main/readme-assets/cards/profile-details.svg" width="100%"/>
-</p>
-
-<p align="center">
-<img src="https://raw.githubusercontent.com/Udysharma/udysharma/main/readme-assets/cards/stats.svg" width="60%"/>
-</p>
-
----
-
-# 💻 Programming Languages
-
-<p align="center">
-<img src="https://raw.githubusercontent.com/Udysharma/udysharma/main/readme-assets/cards/languages.svg" width="60%"/>
-</p>
-
----
-
-# 🔥 GitHub Streak
-
-<p align="center">
-<img src="https://raw.githubusercontent.com/Udysharma/udysharma/main/readme-assets/streak.svg"/>
-</p>
-
----
-
-# 📈 GitHub Contributions
-
-<p align="center">
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Udysharma&hide_border=true&area=true&bg_color=0D1117&color=94A3B8&line=3B82F6&point=3B82F6" width="100%"/>
-</p>
-
-<p align="center">
-<img src="https://raw.githubusercontent.com/Udysharma/udysharma/main/readme-assets/snake-dark.svg" width="100%"/>
-</p>
-
-> Note: the snake animation, streak card, and summary/language cards above are all generated by one scheduled GitHub Action (`.github/workflows/profile-readme.yml`) and committed as static files — see setup steps below.
-
----
-
-# 🏅 Certifications
-
-- ☁️ AWS Certified Cloud Practitioner
-- 🤖 AWS Certified AI Practitioner
-- ⚙️ AWS Certified CloudOps Engineer – Associate
-- 🧠 AWS Certified Machine Learning Engineer – Associate
-
----
-
-# 🌟 Interests
-
-- 🤖 Artificial Intelligence
-- 🦷 Medical AI
-- ☁️ Cloud Computing
-- 🐳 Docker & Kubernetes
-- 🌐 Backend Development
-- 🔐 Cyber Security
-- 🐧 Linux
-- 🚀 Open Source
-
----
-
-# 🧰 Development Environment
-
-<p align="center">
-<img src="https://skillicons.dev/icons?i=windows,linux,vscode,idea,git,github,bash,postman,docker"/>
-</p>
-
----
-
-# 💡 Daily Workflow
-
-```text
-💻 Code
-     │
-     ▼
-🧪 Test
-     │
-     ▼
-🐛 Debug
-     │
-     ▼
-🚀 Deploy
-     │
-     ▼
-📚 Learn
-     │
-     └──────────────► Repeat 🔁
-```
-
----
-
-# 📊 Current Goals
-
-- 🎯 Master Spring Boot
-- 🎯 Build scalable MERN applications
-- 🎯 Learn Kubernetes
-- 🎯 Deploy AI projects on AWS
-- 🎯 Contribute to Open Source
-- 🎯 Improve Cyber Security skills
-
----
-
-# 📚 Favorite Technologies
-
-<p align="center">
-<img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
-<img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring&logoColor=white"/>
-<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=white"/>
-<img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white"/>
-<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white"/>
-<img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white"/>
-<img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white"/>
-<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
-<img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white"/>
-<img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white"/>
-<img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black"/>
-</p>
-
----
-
-# 🌐 Connect With Me
-
-<p align="center">
-<a href="https://github.com/Udysharma">
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
-<a href="https://www.linkedin.com/in/udysharma/">
-<img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
-</a>
-<a href="mailto:udaysharma6x@gmail.com">
-<img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/>
-</a>
-</p>
-
----
-
-# 👀 Visitor Counter
-
-<p align="center">
-<img src="https://komarev.com/ghpvc/?username=Udysharma&label=Visitors&style=for-the-badge&color=1E3A8A"/>
-</p>
-
----
-
-# ⚙️ Setup: Making the Cards Self-Updating
-
-The GitHub Summary, Programming Languages, Streak, and Snake sections above are all generated by **one GitHub Action** and committed straight into this repo as static SVGs — no live API calls when someone views your profile, so nothing can go down or hit a rate limit.
-
-**One-time setup:**
-1. In this repo, go to **Settings → Actions → General → Workflow permissions**, select **"Read and write permissions"**, and save.
-2. Add the file `.github/workflows/profile-readme.yml` (provided separately) to this repository.
-3. Go to the **Actions** tab → select **"Update Profile README Assets"** → click **"Run workflow"** to trigger it the first time.
-4. After it finishes (~1–2 minutes), the images above will resolve to files under `readme-assets/` in this repo and render correctly.
-
-It will then re-run automatically every day at 03:00 UTC to keep everything fresh.
-
----
-
-# ❤️ Support My Work
-
-<p align="center">
-⭐ Star my repositories if you find them useful.
-🍴 Fork projects that interest you.
-🤝 Feel free to connect and collaborate.
-</p>
-
----
-
-<p align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,100:1E3A8A&height=120&section=footer"/>
-</p>
-
-<h2 align="center">
-⭐ Thanks for Visiting My Profile ⭐
-</h2>
-
-<p align="center">
-<i>"Code • Learn • Build • Repeat 🚀"</i>
-</p>
+<div align="center">
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:050814,50:1E3A8A,100:050814&height=110&section=footer" alt="Footer Banner"/>
+  <p><b><a href="https://udaysharma.me">udaysharma.me</a></b> • <i>Code • Ship • Scale • Repeat</i></p>
+</div>
