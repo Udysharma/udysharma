@@ -1,119 +1,144 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:050814,50:1E3A8A,100:050814&text=Uday%20Sharma&fontColor=ffffff&fontSize=56&animation=fadeIn&fontAlignY=38&desc=Full%20Stack%20Engineer%20%E2%80%A2%20AI%20%26%20ML%20Developer%20%E2%80%A2%204x%20AWS%20Certified&descAlignY=62&descSize=16" alt="Uday Sharma Banner"/>
+  <a href="https://udaysharma.me">
+    <img src="./readme-assets/hero-banner.svg" width="100%" alt="Uday Sharma — Full Stack Engineer & AI Systems Builder"/>
+  </a>
 
-<br/>
+  <br/><br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=3200&pause=1000&color=38BDF8&center=true&vCenter=true&width=860&lines=Full+Stack+Engineer+%7C+React+%E2%80%A2+Next.js+%E2%80%A2+TypeScript;AI+%26+ML+Developer+%7C+Python+%E2%80%A2+FastAPI+%E2%80%A2+PyTorch;4x+AWS+Certified+%7C+CloudOps+%26+ML+Engineer;Building+Scalable+Web+Apps+%26+Intelligent+Systems" alt="Typing animation"/>
-
-<br/><br/>
-
-<a href="https://udaysharma.me">
-  <img src="https://img.shields.io/badge/Portfolio-udaysharma.me-2563EB?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/>
-</a>
-<a href="https://www.linkedin.com/in/udayxharma/">
-  <img src="https://img.shields.io/badge/LinkedIn-udayxharma-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-</a>
-<a href="https://leetcode.com/u/udaysharma0707/">
-  <img src="https://img.shields.io/badge/LeetCode-udaysharma0707-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode"/>
-</a>
-<a href="mailto:udysharma@outlook.com">
-  <img src="https://img.shields.io/badge/Email-udysharma%40outlook.com-0F172A?style=for-the-badge&logo=microsoftoutlook&logoColor=38BDF8" alt="Email"/>
-</a>
-
-<br/>
-
-<img src="https://komarev.com/ghpvc/?username=Udysharma&label=Profile%20Views&style=flat-square&color=1E3A8A" alt="Profile Views"/>
-<img src="https://img.shields.io/github/followers/Udysharma?style=flat-square&logo=github&logoColor=white&color=1E3A8A&labelColor=0F172A" alt="GitHub Followers"/>
+  <a href="https://udaysharma.me">
+    <img src="https://img.shields.io/badge/Portfolio-udaysharma.me-2563EB?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio"/>
+  </a>
+  <a href="https://www.linkedin.com/in/udayxharma/">
+    <img src="https://img.shields.io/badge/LinkedIn-udayxharma-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+  </a>
+  <a href="https://leetcode.com/u/udaysharma0707/">
+    <img src="https://img.shields.io/badge/LeetCode-udaysharma0707-FFA116?style=flat-square&logo=leetcode&logoColor=black" alt="LeetCode"/>
+  </a>
+  <a href="mailto:udysharma@outlook.com">
+    <img src="https://img.shields.io/badge/Email-udysharma%40outlook.com-0F172A?style=flat-square&logo=microsoftoutlook&logoColor=38BDF8" alt="Email"/>
+  </a>
+  <img src="https://komarev.com/ghpvc/?username=Udysharma&label=Views&style=flat-square&color=1E3A8A" alt="Profile Views"/>
 
 </div>
 
 ---
 
-## 👨‍💻 About Me
+### `01` Bento Overview
 
-```yaml
-name: Uday Sharma
-role: Full Stack Engineer & AI Developer
-education: B.Tech in Computer Science — KIET Group of Institutions
-location: India (IST) • Open to Remote Worldwide
-portfolio: https://udaysharma.me
-focus:
-  - Production Full Stack Web Apps (TypeScript, React, Next.js, Node.js)
-  - Applied AI & Deep Learning Systems (Python, FastAPI, PyTorch, YOLO11, Gemini)
-  - Cloud Architecture & MLOps (AWS, Docker, Kubernetes, PostgreSQL)
-```
-
----
-
-## 🚀 Featured Projects
-
-| Project | What It Does | Tech Stack | Links |
-| :--- | :--- | :--- | :--- |
-| **🦷 DentSAM** | AI dental X-Ray & OPG diagnostic platform detecting 6 dental anomalies with YOLO11 & automated PDF clinical reports | `React` `TypeScript` `Node.js` `FastAPI` `PyTorch` `Docker` | [Live](https://dent-sam-two.vercel.app/) • [Code](https://github.com/Udysharma/DentSAM) |
-| **🏥 MediBook** | Multi-role healthcare appointment & clinic management SaaS for patients, doctors, and admins | `Next.js` `TypeScript` `PostgreSQL` `Drizzle` `Neon` `Auth.js` | [Live](https://medibook23.vercel.app) • [Code](https://github.com/Udysharma/medibook) |
-| **🧠 Converso** | Adaptive AI companion SaaS with customizable personas and real-time voice & text chat | `Next.js` `Supabase` `Clerk` `Tailwind` `Vapi` | [Live](https://converso23.vercel.app) • [Code](https://github.com/Udysharma/saas-app) |
-| **📄 Resumind** | AI resume analyzer calculating ATS compatibility scores with actionable optimization feedback | `React` `Zustand` `Tailwind` `JavaScript` | [Live](https://resumind23.vercel.app) • [Code](https://github.com/Udysharma/resume-analyzer-ai) |
-| **🤖 Echo AI** | Guest & authenticated AI chatbot powered by Google Gemini 1.5 and persistent Supabase threads | `Next.js` `Gemini` `Supabase` `Clerk` `Tailwind` | [Live](https://echo23.vercel.app) • [Code](https://github.com/Udysharma/echo-ai-chatbot) |
-| **📱 MediCare** | Cross-platform iOS & Android mobile healthcare appointment scheduling app | `React Native` `Expo` `TypeScript` `Tailwind` | [Code](https://github.com/Udysharma/medicare) |
-| **🏎️ 3D Portfolio** | Interactive Three.js supercar highway experience, live GitHub activity graph & project showcase | `React` `Vite` `Three.js` `Framer Motion` `Tailwind` | [Live](https://udaysharma.me) • [Code](https://github.com/Udysharma/portfolio-final) |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🧠 Engineering Focus</h4>
+      <p>Computer Science undergrad at <b>KIET Group of Institutions</b> building end-to-end products — from YOLO11 medical imaging pipelines to real-time voice SaaS and Three.js web experiences.</p>
+      <ul>
+        <li><b>Frontend:</b> React, Next.js, TypeScript, Tailwind, Framer Motion</li>
+        <li><b>Backend &amp; AI:</b> FastAPI, Node.js, PyTorch, Gemini, Docker</li>
+        <li><b>Data &amp; Cloud:</b> PostgreSQL, Drizzle, Supabase, AWS</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top" align="center">
+      <h4>⚙️ Core Daily Stack</h4>
+      <br/>
+      <img src="https://skillicons.dev/icons?i=ts,py,react,nextjs,nodejs,fastapi,pytorch,postgres,mongodb,supabase,docker,aws,linux,git&perline=7" alt="Core Tech Stack"/>
+      <br/><br/>
+      <sub>India (IST) • Open to Full-Time SWE / AI Roles &amp; Remote Collaborations</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 🛠 Tech Stack
+### `02` Selected Shipped Work
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Languages** | TypeScript, JavaScript, Python, Java, SQL, C++ |
-| **Frontend & Mobile** | React, Next.js, Vue.js, React Native (Expo), Tailwind CSS, Shadcn UI, Zustand |
-| **Backend & AI** | Node.js, Express.js, FastAPI, Spring Boot, PyTorch, Vercel AI SDK, Clerk, Auth.js |
-| **Databases & ORMs** | PostgreSQL, MongoDB, Supabase, Neon DB, Firebase, Drizzle ORM, Prisma |
-| **Cloud & DevOps** | AWS, Docker, Kubernetes, Linux, Jenkins, Git & GitHub Actions |
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,py,java,react,nextjs,tailwind,nodejs,express,fastapi,pytorch,postgres,mongodb,supabase,prisma,aws,docker,kubernetes,linux,git,github,vscode" alt="Tech Stack Icons"/>
-</p>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🦷 <a href="https://github.com/Udysharma/DentSAM">DentSAM</a> &nbsp;·&nbsp; <a href="https://dent-sam-two.vercel.app/">Live ↗</a></h4>
+      <p>AI dental X-Ray &amp; OPG diagnostic platform detecting 6 dental anomalies using YOLO11 with automated clinical PDF reports.</p>
+      <code>React</code> · <code>TypeScript</code> · <code>FastAPI</code> · <code>PyTorch</code> · <code>Docker</code>
+    </td>
+    <td width="50%" valign="top">
+      <h4>🏥 <a href="https://github.com/Udysharma/medibook">MediBook</a> &nbsp;·&nbsp; <a href="https://medibook23.vercel.app">Live ↗</a></h4>
+      <p>Multi-role healthcare appointment &amp; clinic management SaaS connecting patients, doctors, and administrators in real time.</p>
+      <code>Next.js</code> · <code>TypeScript</code> · <code>PostgreSQL</code> · <code>Drizzle</code> · <code>Neon</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🧠 <a href="https://github.com/Udysharma/saas-app">Converso</a> &nbsp;·&nbsp; <a href="https://converso23.vercel.app">Live ↗</a></h4>
+      <p>Adaptive AI persona &amp; voice companion SaaS with customizable knowledge bases and low-latency streaming conversations.</p>
+      <code>Next.js</code> · <code>Supabase</code> · <code>Clerk</code> · <code>Tailwind</code> · <code>Vapi</code>
+    </td>
+    <td width="50%" valign="top">
+      <h4>🏎️ <a href="https://github.com/Udysharma/portfolio-final">3D Interactive Portfolio</a> &nbsp;·&nbsp; <a href="https://udaysharma.me">Live ↗</a></h4>
+      <p>Playable Three.js night-highway supercar experience, live GitHub activity heatmap API, and project showcase.</p>
+      <code>React</code> · <code>Three.js</code> · <code>Vite</code> · <code>Framer Motion</code> · <code>Vercel</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>📄 <a href="https://github.com/Udysharma/resume-analyzer-ai">Resumind</a> &nbsp;·&nbsp; <a href="https://resumind23.vercel.app">Live ↗</a></h4>
+      <p>AI ATS resume analyzer scoring keyword fit, tracking history with Zustand, and surfacing actionable improvements.</p>
+      <code>React</code> · <code>Zustand</code> · <code>Tailwind</code> · <code>JavaScript</code>
+    </td>
+    <td width="50%" valign="top">
+      <h4>🤖 <a href="https://github.com/Udysharma/echo-ai-chatbot">Echo AI</a> &nbsp;·&nbsp; <a href="https://echo23.vercel.app">Live ↗</a></h4>
+      <p>Dual-mode anonymous &amp; authenticated Google Gemini 1.5 chatbot with persistent threads stored in Supabase.</p>
+      <code>Next.js</code> · <code>Gemini</code> · <code>Supabase</code> · <code>Clerk</code>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 🏅 Certifications & Credentials
+### `03` Verified Cloud & AI Credentials
 
-| Credential | Issuer | Level | Verify |
-| :--- | :--- | :--- | :--- |
-| **AWS Certified Machine Learning Engineer – Associate** | Amazon Web Services | Associate | [Verify](https://cp.certmetrics.com/amazon/en/public/verify/credential/b7ed1bc86eef43c781399109a93d7bc3) |
-| **AWS Certified CloudOps Engineer – Associate** | Amazon Web Services | Associate | [Verify](https://cp.certmetrics.com/amazon/en/public/verify/credential/4018073d662b4881a5d29239008b8331) |
-| **AWS Certified AI Practitioner** | Amazon Web Services | Foundational | [Verify](https://cp.certmetrics.com/amazon/en/public/verify/credential/872b179ff5d54b5d92bb789fd4fcb181) |
-| **AWS Certified Cloud Practitioner** | Amazon Web Services | Foundational | [Verify](https://cp.certmetrics.com/amazon/en/public/verify/credential/e8cb676f89cc476282ad6177e62a38f1) |
-| **Cloud Computing Engineering Certificate** | NASSCOM / FutureSkills | Professional | `NASSCOM-161138285` |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <ul>
+        <li>🧠 <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/b7ed1bc86eef43c781399109a93d7bc3"><b>AWS Certified Machine Learning Engineer – Associate</b></a></li>
+        <li>⚙️ <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/4018073d662b4881a5d29239008b8331"><b>AWS Certified CloudOps Engineer – Associate</b></a></li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <ul>
+        <li>🤖 <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/872b179ff5d54b5d92bb789fd4fcb181"><b>AWS Certified AI Practitioner</b></a></li>
+        <li>☁️ <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/e8cb676f89cc476282ad6177e62a38f1"><b>AWS Certified Cloud Practitioner</b></a></li>
+        <li>🏛️ <b>NASSCOM Cloud Computing Engineering</b> (<code>NASSCOM-161138285</code>)</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 📊 GitHub Analytics
+### `04` Telemetry & Contribution Graph
 
-<p align="center">
+<div align="center">
   <img src="./readme-assets/cards/profile-details.svg" width="100%" alt="GitHub Profile Details"/>
-</p>
+</div>
 
-<p align="center">
-  <img src="./readme-assets/cards/stats.svg" width="49%" alt="GitHub Stats"/>
-  <img src="./readme-assets/cards/languages.svg" width="49%" alt="Top Languages"/>
-</p>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./readme-assets/cards/stats.svg" width="100%" alt="GitHub Stats"/>
+    </td>
+    <td width="50%" align="center">
+      <img src="./readme-assets/cards/languages.svg" width="100%" alt="Top Languages"/>
+    </td>
+  </tr>
+</table>
 
-<p align="center">
+<div align="center">
   <img src="./readme-assets/streak.svg" alt="GitHub Streak"/>
-</p>
-
-<p align="center">
+  <br/><br/>
   <img src="./readme-assets/snake-dark.svg" width="100%" alt="Contribution Snake"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Udysharma&hide_border=true&area=true&bg_color=0D1117&color=94A3B8&line=3B82F6&point=38BDF8" width="100%" alt="GitHub Activity Graph"/>
-</p>
+</div>
 
 ---
 
 <div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:050814,50:1E3A8A,100:050814&height=110&section=footer" alt="Footer Banner"/>
-  <p><b><a href="https://udaysharma.me">udaysharma.me</a></b> • <i>Code • Ship • Scale • Repeat</i></p>
+  <sub>Built with craft · <a href="https://udaysharma.me">udaysharma.me</a> · <a href="mailto:udysharma@outlook.com">udysharma@outlook.com</a></sub>
 </div>
