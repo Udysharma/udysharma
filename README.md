@@ -1,68 +1,122 @@
-# Hi there, I'm Uday Sharma 👋
+<div align="center">
 
-**Full Stack Engineer & AI Developer** · B.Tech Computer Science at **KIET Group of Institutions**  
-Building scalable web applications, applied AI platforms, and AWS cloud infrastructure.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/header-v1.svg"/>
+  <img src="./readme-assets/light/header-v1.svg" width="100%" alt="Uday Sharma — Full Stack Engineer & AI Systems Builder"/>
+</picture>
 
-🌐 **[udaysharma.me](https://udaysharma.me)** · 💼 **[LinkedIn](https://www.linkedin.com/in/udayxharma/)** · 🧠 **[LeetCode](https://leetcode.com/u/udaysharma0707/)** · ✉️ **[udysharma@outlook.com](mailto:udysharma@outlook.com)**
+<a href="https://udaysharma.me">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/PORTFOLIO-0d1117?style=flat-square&logo=vercel&logoColor=ffffff"/>
+    <img src="https://img.shields.io/badge/PORTFOLIO-ffffff?style=flat-square&logo=vercel&logoColor=000000" alt="Portfolio"/>
+  </picture>
+</a>
+<a href="https://github.com/Udysharma/portfolio-final/blob/main/uday-final.pdf">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/%F0%9F%93%84%20RESUME-0d1117?style=flat-square"/>
+    <img src="https://img.shields.io/badge/%F0%9F%93%84%20RESUME-ffffff?style=flat-square" alt="Resume"/>
+  </picture>
+</a>
+<a href="https://www.linkedin.com/in/udayxharma/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LINKEDIN-0d1117?style=flat-square&logo=linkedin&logoColor=ffffff"/>
+    <img src="https://img.shields.io/badge/LINKEDIN-ffffff?style=flat-square&logo=linkedin&logoColor=000000" alt="LinkedIn"/>
+  </picture>
+</a>
+<a href="https://leetcode.com/u/udaysharma0707/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LEETCODE-0d1117?style=flat-square&logo=leetcode&logoColor=ffffff"/>
+    <img src="https://img.shields.io/badge/LEETCODE-ffffff?style=flat-square&logo=leetcode&logoColor=000000" alt="LeetCode"/>
+  </picture>
+</a>
+<a href="mailto:udysharma@outlook.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/EMAIL-0d1117?style=flat-square&logo=gmail&logoColor=ffffff"/>
+    <img src="https://img.shields.io/badge/EMAIL-ffffff?style=flat-square&logo=gmail&logoColor=000000" alt="Email"/>
+  </picture>
+</a>
 
----
+</div>
 
-### About Me
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/s01.svg"/>
+  <img src="./readme-assets/light/s01.svg" width="100%" alt="01 — whoami"/>
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/whoami.svg"/>
+  <img src="./readme-assets/light/whoami.svg" width="100%" alt="About Uday Sharma"/>
+</picture>
 
-- 🔭 Currently building **AI-powered web applications** and **cloud-native full-stack systems**
-- 🎓 Computer Science undergraduate at **KIET Group of Institutions** (India · IST)
-- ☁️ **4x AWS Certified** (Machine Learning Engineer – Associate, CloudOps Engineer – Associate, AI Practitioner, Cloud Practitioner)
-- 🤝 Open to **Full-Time SDE / AI Engineering roles** and remote collaborations
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/s02.svg"/>
+  <img src="./readme-assets/light/s02.svg" width="100%" alt="02 — projects"/>
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/projects.svg"/>
+  <img src="./readme-assets/light/projects.svg" width="100%" alt="Featured Projects"/>
+</picture>
 
----
+<div align="center">
+  <sub>
+    <a href="https://github.com/Udysharma/DentSAM">DentSAM</a> ·
+    <a href="https://github.com/Udysharma/medibook">MediBook</a> ·
+    <a href="https://github.com/Udysharma/saas-app">Converso</a> ·
+    <a href="https://github.com/Udysharma/portfolio-final">3D Portfolio</a> ·
+    <a href="https://github.com/Udysharma/resume-analyzer-ai">Resumind</a> ·
+    <a href="https://github.com/Udysharma/echo-ai-chatbot">Echo AI</a> ·
+    <a href="https://github.com/Udysharma/medicare">MediCare</a>
+  </sub>
+</div>
 
-### Featured Projects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/s03.svg"/>
+  <img src="./readme-assets/light/s03.svg" width="100%" alt="03 — telemetry"/>
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/telemetry.svg"/>
+  <img src="./readme-assets/light/telemetry.svg" width="100%" alt="Engineering Telemetry"/>
+</picture>
 
-- **[DentSAM](https://github.com/Udysharma/DentSAM)** ([Live Demo](https://dent-sam-two.vercel.app/)) — AI dental X-Ray & OPG diagnostic platform detecting 6 dental anomalies with YOLO11, FastAPI, PyTorch, React, and Docker.
-- **[MediBook](https://github.com/Udysharma/medibook)** ([Live Demo](https://medibook23.vercel.app)) — Multi-role healthcare appointment & clinic management SaaS built with Next.js, TypeScript, PostgreSQL, Drizzle ORM, and Neon.
-- **[Converso](https://github.com/Udysharma/saas-app)** ([Live Demo](https://converso23.vercel.app)) — Adaptive AI companion SaaS with customizable personas and real-time voice/text chat using Next.js, Supabase, Clerk, and Vapi.
-- **[3D Interactive Portfolio](https://github.com/Udysharma/portfolio-final)** ([Live Site](https://udaysharma.me)) — Personal portfolio featuring a playable Three.js night-highway scene, live GitHub contribution graph, and project showcase.
-- **[Resumind](https://github.com/Udysharma/resume-analyzer-ai)** ([Live Demo](https://resumind23.vercel.app)) — AI resume analyzer that scores ATS compatibility and provides actionable optimization feedback with React and Zustand.
-- **[Echo AI](https://github.com/Udysharma/echo-ai-chatbot)** ([Live Demo](https://echo23.vercel.app)) — Guest & authenticated Google Gemini 1.5 chatbot with persistent conversation threads in Supabase.
-- **[MediCare](https://github.com/Udysharma/medicare)** — Cross-platform mobile healthcare appointment app built with React Native, Expo, and TypeScript.
-
----
-
-### Tech Stack
-
-- **Languages:** TypeScript, JavaScript, Python, Java, SQL, C++
-- **Frontend & Mobile:** React, Next.js, Vue.js, React Native (Expo), Tailwind CSS, Shadcn UI, Zustand
-- **Backend & AI:** Node.js, Express.js, FastAPI, Spring Boot, PyTorch, Vercel AI SDK, Clerk, Auth.js
-- **Databases & ORMs:** PostgreSQL, MongoDB, Supabase, Neon DB, Firebase, Drizzle ORM, Prisma
-- **Cloud & DevOps:** AWS, Docker, Kubernetes, Linux, Jenkins, Git & GitHub Actions
-
----
-
-### Certifications
-
-- **[AWS Certified Machine Learning Engineer – Associate](https://cp.certmetrics.com/amazon/en/public/verify/credential/b7ed1bc86eef43c781399109a93d7bc3)** — Amazon Web Services
-- **[AWS Certified CloudOps Engineer – Associate](https://cp.certmetrics.com/amazon/en/public/verify/credential/4018073d662b4881a5d29239008b8331)** — Amazon Web Services
-- **[AWS Certified AI Practitioner](https://cp.certmetrics.com/amazon/en/public/verify/credential/872b179ff5d54b5d92bb789fd4fcb181)** — Amazon Web Services
-- **[AWS Certified Cloud Practitioner](https://cp.certmetrics.com/amazon/en/public/verify/credential/e8cb676f89cc476282ad6177e62a38f1)** — Amazon Web Services
-- **Cloud Computing Engineering Certificate** — NASSCOM / FutureSkills (`NASSCOM-161138285`)
-
----
-
-### GitHub Stats
-
-<p align="center">
-  <img src="./readme-assets/cards/profile-details.svg" width="100%" alt="GitHub Profile Details"/>
-</p>
-
-<p align="center">
-  <img src="./readme-assets/cards/stats.svg" width="49%" alt="GitHub Stats"/>
-  <img src="./readme-assets/cards/languages.svg" width="49%" alt="Top Languages"/>
-</p>
-
-<p align="center">
+<div align="center">
+  <img src="./readme-assets/cards/profile-details.svg" width="95%" alt="GitHub Profile Details"/>
+  <br/>
+  <img src="./readme-assets/cards/stats.svg" width="47%" alt="GitHub Stats"/>
+  <img src="./readme-assets/cards/languages.svg" width="47%" alt="Repository Languages"/>
+  <br/>
   <img src="./readme-assets/streak.svg" alt="GitHub Streak"/>
-</p>
+  <br/>
+  <img src="./readme-assets/snake-dark.svg" width="95%" alt="Contribution Snake"/>
+</div>
 
-<p align="center">
-  <img src="./readme-assets/snake-dark.svg" width="100%" alt="Contribution Snake"/>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/s04.svg"/>
+  <img src="./readme-assets/light/s04.svg" width="100%" alt="04 — credentials"/>
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/credentials.svg"/>
+  <img src="./readme-assets/light/credentials.svg" width="100%" alt="Verified Credentials"/>
+</picture>
+
+<div align="center">
+  <sub>
+    Verify:
+    <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/b7ed1bc86eef43c781399109a93d7bc3">AWS ML Assoc.</a> ·
+    <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/4018073d662b4881a5d29239008b8331">AWS CloudOps Assoc.</a> ·
+    <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/872b179ff5d54b5d92bb789fd4fcb181">AWS AI Practitioner</a> ·
+    <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/e8cb676f89cc476282ad6177e62a38f1">AWS Cloud Practitioner</a>
+  </sub>
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/s05.svg"/>
+  <img src="./readme-assets/light/s05.svg" width="100%" alt="05 — stack"/>
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/stack.svg"/>
+  <img src="./readme-assets/light/stack.svg" width="100%" alt="Technical Stack"/>
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/footer.svg"/>
+  <img src="./readme-assets/light/footer.svg" width="100%" alt="Current Status"/>
+</picture>

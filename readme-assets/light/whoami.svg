@@ -1,0 +1,52 @@
+<svg viewBox="0 0 1000 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="About Uday Sharma">
+  <style>
+    
+  .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  .draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.3s cubic-bezier(.6,0,.2,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .rise { opacity: 0; animation: rise .85s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes rise { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  .fade { opacity: 0; animation: fade .7s ease forwards; }
+  @keyframes fade { to { opacity: 1; } }
+  .pulse { animation: pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+  .a1{animation-delay:.15s} .a2{animation-delay:.35s} .a3{animation-delay:.6s} .a4{animation-delay:.85s} .a5{animation-delay:1.1s}
+  .rot { opacity:0; animation: rot 12s linear infinite; }
+  .r1{animation-delay:0s} .r2{animation-delay:4s} .r3{animation-delay:8s}
+  @keyframes rot { 0%{opacity:0} 3%{opacity:1} 30%{opacity:1} 33%{opacity:0} 100%{opacity:0} }
+  @media (prefers-reduced-motion: reduce) {
+    .draw,.rise,.fade,.pulse,.rot { animation: none; }
+    .draw{stroke-dashoffset:0} .rise,.fade{opacity:1} .rot{opacity:0} .rot.r1{opacity:1}
+  }
+
+  </style>
+  <rect x="48" y="10" width="904" height="196" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+  <line x1="600" y1="26" x2="600" y2="190" stroke="#D0D7DE" stroke-width="1"/>
+
+  <g class="fade a1">
+    <text class="mono" x="76" y="46" font-size="11" fill="#0969DA" letter-spacing="2.5">// BIO.MD</text>
+    <text class="mono" x="76" y="78" font-size="13.5" fill="#1F2328">I design and ship production full-stack applications,</text>
+    <text class="mono" x="76" y="102" font-size="13.5" fill="#1F2328">deep-learning diagnostic platforms, and cloud systems.</text>
+    <text class="mono" x="76" y="136" font-size="12.5" fill="#656D76">CS undergraduate at KIET Group of Institutions focused</text>
+    <text class="mono" x="76" y="158" font-size="12.5" fill="#656D76">on clean type-safe architecture, fast UIs, and MLOps.</text>
+    <text class="mono" x="76" y="186" font-size="11" fill="#1A7F37">▸ 15+ projects shipped · 4x AWS Certified</text>
+  </g>
+
+  <g class="fade a2">
+    <text class="mono" x="628" y="46" font-size="11" fill="#0969DA" letter-spacing="2.5">// TELEMETRY.ENV</text>
+    <text class="mono" x="628" y="78" font-size="12" fill="#8C959F">DEGREE   :</text>
+    <text class="mono" x="716" y="78" font-size="12" fill="#1F2328">B.Tech CSE (KIET)</text>
+
+    <text class="mono" x="628" y="104" font-size="12" fill="#8C959F">ZONE     :</text>
+    <text class="mono" x="716" y="104" font-size="12" fill="#1F2328">IST (UTC+5:30) / Remote</text>
+
+    <text class="mono" x="628" y="130" font-size="12" fill="#8C959F">PRIMARY  :</text>
+    <text class="mono" x="716" y="130" font-size="12" fill="#1F2328">TS · React · Python · AWS</text>
+
+    <text class="mono" x="628" y="156" font-size="12" fill="#8C959F">PORTFOLIO:</text>
+    <text class="mono" x="716" y="156" font-size="12" fill="#0969DA">udaysharma.me</text>
+
+    <text class="mono" x="628" y="182" font-size="12" fill="#8C959F">EMAIL    :</text>
+    <text class="mono" x="716" y="182" font-size="12" fill="#424A53">udysharma@outlook.com</text>
+  </g>
+</svg>
