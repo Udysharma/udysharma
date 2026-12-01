@@ -1,0 +1,7 @@
+<svg width="88" height="28" viewBox="0 0 88 28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EMAIL">
+  <rect x="0.5" y="0.5" width="87" height="27" rx="2" fill="#FFFFFF" stroke="#C0C0C0" stroke-width="1"/>
+  <g transform="translate(12, 7)">
+    <rect x="1.5" y="2.8" width="11" height="8.4" rx="1.2" stroke="#000000" stroke-width="1.25"/><path d="M2.2 3.5L7 7.6L11.8 3.5" stroke="#000000" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="34" y="18" font-family='ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="11" font-weight="700" letter-spacing="1.2" fill="#000000">EMAIL</text>
+</svg>
