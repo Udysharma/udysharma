@@ -2,11 +2,11 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/header-v1.svg"/><img src="./readme-assets/light/header-v1.svg" alt="Uday Sharma"/></picture>
 
-<a href="https://udaysharma.me"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/PORTFOLIO-0d1117?style=flat-square&logoColor=ffffff"/><img src="https://img.shields.io/badge/PORTFOLIO-ffffff?style=flat-square&logoColor=000000" alt="Portfolio"/></picture></a>
-<a href="https://github.com/Udysharma/portfolio-final/blob/main/uday-final.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/RESUME-0d1117?style=flat-square&logo=adobeacrobatreader&logoColor=ffffff"/><img src="https://img.shields.io/badge/RESUME-ffffff?style=flat-square&logo=adobeacrobatreader&logoColor=000000" alt="Resume"/></picture></a>
-<a href="https://www.linkedin.com/in/udayxharma/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LINKEDIN-0d1117?style=flat-square&logo=linkedin&logoColor=ffffff"/><img src="https://img.shields.io/badge/LINKEDIN-ffffff?style=flat-square&logo=linkedin&logoColor=000000" alt="LinkedIn"/></picture></a>
-<a href="https://leetcode.com/u/udaysharma0707/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LEETCODE-0d1117?style=flat-square&logo=leetcode&logoColor=ffffff"/><img src="https://img.shields.io/badge/LEETCODE-ffffff?style=flat-square&logo=leetcode&logoColor=000000" alt="LeetCode"/></picture></a>
-<a href="mailto:udysharma@outlook.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/EMAIL-0d1117?style=flat-square"/><img src="https://img.shields.io/badge/EMAIL-ffffff?style=flat-square" alt="Email"/></picture></a>
+<a href="https://udaysharma.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/badge-portfolio.svg"/><img src="./readme-assets/light/badge-portfolio.svg" alt="Portfolio"/></picture></a>&nbsp;
+<a href="https://github.com/Udysharma/portfolio-final/blob/main/uday-final.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/badge-resume.svg"/><img src="./readme-assets/light/badge-resume.svg" alt="Resume"/></picture></a>&nbsp;
+<a href="https://www.linkedin.com/in/udayxharma/"><picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/badge-linkedin.svg"/><img src="./readme-assets/light/badge-linkedin.svg" alt="LinkedIn"/></picture></a>&nbsp;
+<a href="https://leetcode.com/u/udaysharma0707/"><picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/badge-leetcode.svg"/><img src="./readme-assets/light/badge-leetcode.svg" alt="LeetCode"/></picture></a>&nbsp;
+<a href="mailto:udysharma@outlook.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/badge-email.svg"/><img src="./readme-assets/light/badge-email.svg" alt="Email"/></picture></a>
 
 </div>
 
@@ -23,7 +23,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/github-stats.svg"/><img src="./readme-assets/light/github-stats.svg" width="97%" alt="GitHub statistics and repository languages"/></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Udysharma&bg_color=00000000&color=ffffff&line=ffffff&point=ffffff&area_color=ffffff&area=true&hide_border=true&radius=0&custom_title=CONTRIBUTION%20TELEMETRY"/><img src="https://github-readme-activity-graph.vercel.app/graph?username=Udysharma&bg_color=00000000&color=000000&line=000000&point=000000&area_color=000000&area=true&hide_border=true&radius=0&custom_title=CONTRIBUTION%20TELEMETRY" width="97%" alt="GitHub contribution activity"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/contribution-graph.svg"/><img src="./readme-assets/light/contribution-graph.svg" width="97%" alt="GitHub contribution activity"/></picture>
 
 </div>
 

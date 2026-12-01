@@ -7,14 +7,28 @@ const LIGHT_DIR = path.join(ROOT, "readme-assets", "light");
 
 const DEFAULT_STATS = {
   repos: 18,
-  contributions: 547,
-  publicCommits: 93,
+  contributions: 551,
+  publicCommits: 95,
   languages: [
     { name: "JavaScript", pct: 38 },
     { name: "TypeScript", pct: 31 },
     { name: "Java", pct: 15 },
     { name: "Python", pct: 8 },
     { name: "HTML / CSS", pct: 8 },
+  ],
+  recentWeeks: [
+    { date: "2025-12-07", count: 7 },
+    { date: "2026-01-25", count: 11 },
+    { date: "2026-02-22", count: 35 },
+    { date: "2026-03-08", count: 11 },
+    { date: "2026-04-12", count: 8 },
+    { date: "2026-05-03", count: 4 },
+    { date: "2026-06-28", count: 45 },
+    { date: "2026-07-26", count: 41 },
+    { date: "2026-08-02", count: 58 },
+    { date: "2026-09-06", count: 89 },
+    { date: "2026-10-11", count: 1 },
+    { date: "2026-11-29", count: 149 },
   ],
 };
 
@@ -27,7 +41,15 @@ async function fetchLiveStats() {
     user(login: $login) {
       contributionsCollection {
         totalCommitContributions
-        contributionCalendar { totalContributions }
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+            }
+          }
+        }
       }
       repositories(first: 100, ownerAffiliations: OWNER) {
         totalCount
@@ -66,6 +88,16 @@ async function fetchLiveStats() {
           }))
         : DEFAULT_STATS.languages;
 
+    const recentWeeks = (user.contributionsCollection?.contributionCalendar?.weeks || []).map(
+      (w) => {
+        const days = w.contributionDays || [];
+        return {
+          date: days[0]?.date || "",
+          count: days.reduce((acc, d) => acc + (d.contributionCount || 0), 0),
+        };
+      }
+    );
+
     return {
       repos: user.repositories?.totalCount ?? DEFAULT_STATS.repos,
       contributions:
@@ -75,6 +107,8 @@ async function fetchLiveStats() {
         user.contributionsCollection?.totalCommitContributions ??
         DEFAULT_STATS.publicCommits,
       languages,
+      recentWeeks:
+        recentWeeks.length > 0 ? recentWeeks : DEFAULT_STATS.recentWeeks,
     };
   } catch {
     return DEFAULT_STATS;
@@ -693,12 +727,135 @@ function footerSvg(t) {
 </svg>`;
 }
 
+function badgeSvg(label, iconSvg, t) {
+  const charW = 8.0;
+  const textW = Math.round(label.length * charW);
+  const padL = 12;
+  const iconW = 14;
+  const gap = 8;
+  const padR = 14;
+  const width = padL + iconW + gap + textW + padR;
+  const textX = padL + iconW + gap;
+  return `<svg width="${width}" height="28" viewBox="0 0 ${width} 28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(label)}">
+  <rect x="0.5" y="0.5" width="${width - 1}" height="27" rx="2" fill="${t.nodeBg}" stroke="${t.rule}" stroke-width="1"/>
+  <g transform="translate(${padL}, 7)">
+    ${iconSvg(t.ink)}
+  </g>
+  <text x="${textX}" y="18" font-family='${MONO}' font-size="11" font-weight="700" letter-spacing="1.2" fill="${t.ink}">${esc(label)}</text>
+</svg>`;
+}
+
+const BADGE_ICONS = {
+  portfolio: (c) =>
+    `<circle cx="7" cy="7" r="5.5" stroke="${c}" stroke-width="1.25"/><ellipse cx="7" cy="7" rx="2.6" ry="5.5" stroke="${c}" stroke-width="1.15"/><line x1="1.8" y1="7" x2="12.2" y2="7" stroke="${c}" stroke-width="1.15"/>`,
+  resume: (c) =>
+    `<path d="M3 1.5H8.5L11.5 4.5V12.5H3V1.5Z" stroke="${c}" stroke-width="1.25" stroke-linejoin="round"/><path d="M8.5 1.5V4.5H11.5" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/><line x1="5" y1="7.5" x2="9.5" y2="7.5" stroke="${c}" stroke-width="1.15"/><line x1="5" y1="10" x2="9.5" y2="10" stroke="${c}" stroke-width="1.15"/>`,
+  linkedin: (c) =>
+    `<rect x="1.5" y="1.5" width="11" height="11" rx="1.8" stroke="${c}" stroke-width="1.25"/><circle cx="4.3" cy="4.7" r="0.9" fill="${c}"/><line x1="4.3" y1="6.6" x2="4.3" y2="10.2" stroke="${c}" stroke-width="1.4"/><path d="M6.8 10.2V6.6M6.8 8.0C6.8 6.9 9.7 6.8 9.7 8.1V10.2" stroke="${c}" stroke-width="1.35" stroke-linecap="round"/>`,
+  leetcode: (c) =>
+    `<path d="M8.4 2.2L3.5 7.1L8.4 11.8" stroke="${c}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.8 4.4L9.2 6.8C9.8 7.4 9.8 8.4 9.2 9.0L6.8 11.4" stroke="${c}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><line x1="6.4" y1="7.1" x2="11.8" y2="7.1" stroke="${c}" stroke-width="1.35" stroke-linecap="round"/>`,
+  email: (c) =>
+    `<rect x="1.5" y="2.8" width="11" height="8.4" rx="1.2" stroke="${c}" stroke-width="1.25"/><path d="M2.2 3.5L7 7.6L11.8 3.5" stroke="${c}" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>`,
+};
+
+function contributionGraphSvg(t, stats) {
+  const weeks =
+    stats.recentWeeks && stats.recentWeeks.length > 1
+      ? stats.recentWeeks
+      : DEFAULT_STATS.recentWeeks;
+  const maxCount = Math.max(...weeks.map((w) => w.count), 10);
+  const niceMax = Math.ceil(maxCount / 10) * 10;
+  const x0 = 64;
+  const x1 = 944;
+  const yTop = 86;
+  const yBot = 248;
+  const chartW = x1 - x0;
+  const chartH = yBot - yTop;
+
+  const coords = weeks.map((w, i) => {
+    const x = x0 + (i / Math.max(weeks.length - 1, 1)) * chartW;
+    const y = yBot - (w.count / Math.max(niceMax, 1)) * chartH;
+    return { ...w, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+  });
+
+  const linePts = coords.map((c) => `${c.x},${c.y}`).join(" ");
+  const areaPts = `${x0},${yBot} ${linePts} ${x1},${yBot}`;
+  const midTick = Math.round(niceMax / 2);
+
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const seenMonths = new Set();
+  const xLabels = coords
+    .filter((c) => {
+      if (!c.date || c.date.length < 7) return false;
+      const ym = c.date.slice(0, 7);
+      if (seenMonths.has(ym)) return false;
+      seenMonths.add(ym);
+      return c.x >= x0 + 18 && c.x <= x1 - 12;
+    })
+    .map((c) => {
+      const mIdx = Number(c.date.slice(5, 7)) - 1;
+      const label = MONTHS[mIdx] || c.date.slice(5, 7);
+      return `<text class="mono" x="${c.x}" y="272" font-size="9.5" fill="${t.muted}" text-anchor="middle">${esc(label)}</text>`;
+    })
+    .join("\n    ");
+
+  const dots = coords
+    .map(
+      (c, i) =>
+        `<circle class="pt" style="animation-delay:${(0.35 + i * 0.02).toFixed(2)}s" cx="${c.x}" cy="${c.y}" r="${c.count > 0 ? 2.6 : 1.6}" fill="${c.count > 0 ? t.ink : t.rule}"/>`
+    )
+    .join("\n    ");
+
+  return `<svg viewBox="0 0 1000 306" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Contribution telemetry across the past 53 weeks">
+  <style>
+    .mono { font-family: ${MONO}; }
+    .panel { fill: none; stroke: ${t.rule}; stroke-width: 1; }
+    .grid { stroke: ${t.rule}; stroke-width: 0.8; stroke-dasharray: 3 4; opacity: 0.55; }
+    .line { stroke: ${t.ink}; stroke-width: 1.8; fill: none; stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: draw 1.8s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .area { opacity: 0; animation: fade .9s ease .5s forwards; }
+    .pt { opacity: 0; animation: fade .35s ease forwards; }
+    @keyframes fade { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .line,.area,.pt { animation: none; } .line { stroke-dashoffset: 0; } .area,.pt { opacity: 1; } }
+  </style>
+  <defs>
+    <linearGradient id="contribGrad" x1="0" y1="${yTop}" x2="0" y2="${yBot}" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${t.ink}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="${t.ink}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="panel" x="24" y="16" width="952" height="274" rx="2"/>
+  <text class="mono" x="52" y="48" font-size="13" font-weight="700" letter-spacing="2.5" fill="${t.ink}">CONTRIBUTION TELEMETRY &#183; ${weeks.length} WEEKS</text>
+  <text class="mono" x="948" y="48" font-size="11" letter-spacing="1.5" text-anchor="end" fill="${t.muted}">${stats.contributions} YEAR CONTRIBUTIONS &#183; PEAK ${maxCount}/WK</text>
+  <line x1="52" y1="62" x2="948" y2="62" stroke="${t.rule}" stroke-width="1"/>
+
+  <line class="grid" x1="${x0}" y1="${yTop}" x2="${x1}" y2="${yTop}"/>
+  <line class="grid" x1="${x0}" y1="${Math.round((yTop + yBot) / 2)}" x2="${x1}" y2="${Math.round((yTop + yBot) / 2)}"/>
+  <line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="${t.rule}" stroke-width="1"/>
+
+  <text class="mono" x="54" y="${yTop + 3}" font-size="9.5" text-anchor="end" fill="${t.dim}">${niceMax}</text>
+  <text class="mono" x="54" y="${Math.round((yTop + yBot) / 2) + 3}" font-size="9.5" text-anchor="end" fill="${t.dim}">${midTick}</text>
+  <text class="mono" x="54" y="${yBot + 3}" font-size="9.5" text-anchor="end" fill="${t.dim}">0</text>
+
+  <polygon class="area" points="${areaPts}" fill="url(#contribGrad)"/>
+  <polyline class="line" points="${linePts}"/>
+  ${dots}
+  ${xLabels}
+</svg>`;
+}
+
 async function main() {
   const stats = await fetchLiveStats();
 
   for (const [mode, theme] of Object.entries(THEMES)) {
     const dir = mode === "dark" ? DARK_DIR : LIGHT_DIR;
     const files = {
+      "badge-portfolio.svg": badgeSvg("PORTFOLIO", BADGE_ICONS.portfolio, theme),
+      "badge-resume.svg": badgeSvg("RESUME", BADGE_ICONS.resume, theme),
+      "badge-linkedin.svg": badgeSvg("LINKEDIN", BADGE_ICONS.linkedin, theme),
+      "badge-leetcode.svg": badgeSvg("LEETCODE", BADGE_ICONS.leetcode, theme),
+      "badge-email.svg": badgeSvg("EMAIL", BADGE_ICONS.email, theme),
       "header-v1.svg": headerSvg(theme),
       "s01.svg": sectionDivider("01", "WHOAMI", "~/01-whoami", theme),
       "whoami.svg": whoamiSvg(theme),
@@ -709,6 +866,7 @@ async function main() {
       "s04.svg": sectionDivider("04", "TELEMETRY", "~/04-telemetry", theme),
       "telemetry.svg": telemetrySvg(theme, stats),
       "github-stats.svg": githubStatsSvg(theme, stats),
+      "contribution-graph.svg": contributionGraphSvg(theme, stats),
       "s05.svg": sectionDivider("05", "THE ROUTE", "~/05-the-route", theme),
       "timeline.svg": timelineSvg(theme),
       "experience.svg": experienceSvg(theme),
@@ -723,7 +881,7 @@ async function main() {
   }
 
   console.log(
-    `Generated monochrome dark/light SVGs (32 files) — repos=${stats.repos}, contributions=${stats.contributions}.`
+    `Generated monochrome dark/light SVGs (44 files) — repos=${stats.repos}, contributions=${stats.contributions}.`
   );
 }
 
