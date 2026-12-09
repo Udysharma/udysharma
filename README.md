@@ -33,19 +33,15 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/contribution-graph.svg"/><img src="./readme-assets/light/contribution-graph.svg" width="97%" alt="GitHub contribution activity"/></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/snake.svg"/><img src="./readme-assets/light/snake.svg" width="97%" alt="Monochrome contribution matrix and animated Go snake"/></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/activity.svg"/><img src="./readme-assets/light/activity.svg" width="97%" alt="Recent GitHub repository activity"/></picture>
+
 <br/>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Udysharma&background=0D1117&border=444444&stroke=444444&ring=AAAAAA&fire=FFFFFF&currStreakNum=FFFFFF&sideNums=DDDDDD&currStreakLabel=AAAAAA&sideLabels=777777&dates=666666&border_radius=2" />
   <img src="https://streak-stats.demolab.com?user=Udysharma&background=FFFFFF&border=C0C0C0&stroke=C0C0C0&ring=333333&fire=000000&currStreakNum=000000&sideNums=333333&currStreakLabel=555555&sideLabels=777777&dates=999999&border_radius=2" width="68%" alt="GitHub Streak Stats" />
-</picture>
-
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./readme-assets/snake.svg" />
-  <img src="./readme-assets/snake.svg" width="97%" alt="GitHub Contribution Snake" />
 </picture>
 
 </div>
@@ -69,6 +65,10 @@
   <img src="https://img.shields.io/badge/Docker-161B22?style=flat-square&logo=docker&logoColor=DDDDDD" alt="Docker"/>
   <img src="https://img.shields.io/badge/Kubernetes-161B22?style=flat-square&logo=kubernetes&logoColor=DDDDDD" alt="Kubernetes"/>
   <img src="https://img.shields.io/badge/Linux-161B22?style=flat-square&logo=linux&logoColor=DDDDDD" alt="Linux"/>
+</div>
+
+<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/quote.svg"/><img src="./readme-assets/light/quote.svg" width="97%" alt="Engineering quote"/></picture>
 </div>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/footer.svg"/><img src="./readme-assets/light/footer.svg" alt="Current status"/></picture>

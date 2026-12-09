@@ -22,6 +22,14 @@ type LangStat struct {
 type WeekStat struct {
 	Date  string
 	Count int
+	Days  []int
+}
+
+type RepoPush struct {
+	Name     string
+	Lang     string
+	Desc     string
+	PushedAt string
 }
 
 type Stats struct {
@@ -30,6 +38,7 @@ type Stats struct {
 	PublicCommits int
 	Languages     []LangStat
 	RecentWeeks   []WeekStat
+	RecentPushes  []RepoPush
 }
 
 type Theme struct {
@@ -42,6 +51,11 @@ type Theme struct {
 	Ghost  string
 	NodeBg string
 	CoreBg string
+	Heat0  string
+	Heat1  string
+	Heat2  string
+	Heat3  string
+	Heat4  string
 }
 
 const monoFont = `ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`
@@ -58,18 +72,24 @@ var defaultStats = Stats{
 		{Name: "HTML / CSS", Pct: 8},
 	},
 	RecentWeeks: []WeekStat{
-		{Date: "2025-12-07", Count: 7},
-		{Date: "2026-01-25", Count: 11},
-		{Date: "2026-02-22", Count: 35},
-		{Date: "2026-03-08", Count: 11},
-		{Date: "2026-04-12", Count: 8},
-		{Date: "2026-05-03", Count: 4},
-		{Date: "2026-06-28", Count: 45},
-		{Date: "2026-07-26", Count: 41},
-		{Date: "2026-08-02", Count: 58},
-		{Date: "2026-09-06", Count: 89},
-		{Date: "2026-10-11", Count: 1},
-		{Date: "2026-11-29", Count: 149},
+		{Date: "2025-12-07", Count: 7, Days: []int{1, 0, 2, 1, 2, 1, 0}},
+		{Date: "2026-01-25", Count: 11, Days: []int{2, 1, 3, 2, 1, 2, 0}},
+		{Date: "2026-02-22", Count: 35, Days: []int{5, 6, 4, 8, 5, 4, 3}},
+		{Date: "2026-03-08", Count: 11, Days: []int{2, 2, 1, 3, 1, 2, 0}},
+		{Date: "2026-04-12", Count: 8, Days: []int{1, 1, 2, 1, 2, 1, 0}},
+		{Date: "2026-05-03", Count: 4, Days: []int{0, 1, 1, 1, 1, 0, 0}},
+		{Date: "2026-06-28", Count: 45, Days: []int{6, 7, 8, 6, 9, 5, 4}},
+		{Date: "2026-07-26", Count: 41, Days: []int{5, 6, 7, 5, 8, 6, 4}},
+		{Date: "2026-08-02", Count: 58, Days: []int{8, 9, 10, 7, 11, 8, 5}},
+		{Date: "2026-09-06", Count: 89, Days: []int{12, 14, 15, 11, 16, 12, 9}},
+		{Date: "2026-10-11", Count: 1, Days: []int{0, 0, 1, 0, 0, 0, 0}},
+		{Date: "2026-11-29", Count: 149, Days: []int{20, 24, 22, 19, 28, 21, 15}},
+	},
+	RecentPushes: []RepoPush{
+		{Name: "udysharma", Lang: "Go", Desc: "Self-updating monochrome GitHub profile generator in Go", PushedAt: "2026-12-10"},
+		{Name: "DentSAM", Lang: "Python", Desc: "Deep-learning dental radiography AI with YOLO11 & FastAPI", PushedAt: "2026-12-08"},
+		{Name: "MediBook", Lang: "TypeScript", Desc: "Multi-role clinical scheduling & practice SaaS", PushedAt: "2026-12-05"},
+		{Name: "Converso", Lang: "TypeScript", Desc: "Real-time bidirectional AI voice tutor platform", PushedAt: "2026-12-01"},
 	},
 }
 
@@ -84,6 +104,11 @@ var themes = map[string]Theme{
 		Ghost:  "#2A2A2A",
 		NodeBg: "#0D1117",
 		CoreBg: "#161B22",
+		Heat0:  "#161B22",
+		Heat1:  "#30363D",
+		Heat2:  "#6E7681",
+		Heat3:  "#AAAAAA",
+		Heat4:  "#FFFFFF",
 	},
 	"light": {
 		Bone:   "#333333",
@@ -95,11 +120,24 @@ var themes = map[string]Theme{
 		Ghost:  "#DCDCDC",
 		NodeBg: "#FFFFFF",
 		CoreBg: "#F4F4F4",
+		Heat0:  "#EBEDF0",
+		Heat1:  "#C6CDD5",
+		Heat2:  "#8B949E",
+		Heat3:  "#484F58",
+		Heat4:  "#111111",
 	},
 }
 
 func esc(s string) string {
 	return html.EscapeString(s)
+}
+
+func truncate(s string, max int) string {
+	r := []rune(strings.TrimSpace(s))
+	if len(r) <= max {
+		return string(r)
+	}
+	return string(r[:max-3]) + "..."
 }
 
 func fetchLiveStats() Stats {
@@ -126,9 +164,15 @@ func fetchLiveStats() Stats {
 					}
 				}
 			}
-			repositories(first: 100, ownerAffiliations: OWNER) {
+			repositories(first: 100, ownerAffiliations: OWNER, orderBy: {field: PUSHED_AT, direction: DESC}) {
 				totalCount
-				nodes { primaryLanguage { name } }
+				nodes {
+					name
+					description
+					pushedAt
+					isPrivate
+					primaryLanguage { name }
+				}
 			}
 		}
 	}`
@@ -178,6 +222,10 @@ func fetchLiveStats() Stats {
 				Repositories struct {
 					TotalCount int `json:"totalCount"`
 					Nodes      []struct {
+						Name            string `json:"name"`
+						Description     string `json:"description"`
+						PushedAt        string `json:"pushedAt"`
+						IsPrivate       bool   `json:"isPrivate"`
 						PrimaryLanguage *struct {
 							Name string `json:"name"`
 						} `json:"primaryLanguage"`
@@ -193,10 +241,35 @@ func fetchLiveStats() Stats {
 
 	user := parsed.Data.User
 	counts := make(map[string]int)
+	var pushes []RepoPush
 	for _, repo := range user.Repositories.Nodes {
+		lang := ""
 		if repo.PrimaryLanguage != nil && repo.PrimaryLanguage.Name != "" {
-			counts[repo.PrimaryLanguage.Name]++
+			lang = repo.PrimaryLanguage.Name
+			counts[lang]++
 		}
+		if !repo.IsPrivate && len(pushes) < 4 {
+			dateStr := repo.PushedAt
+			if len(dateStr) >= 10 {
+				dateStr = dateStr[:10]
+			}
+			desc := repo.Description
+			if strings.TrimSpace(desc) == "" {
+				desc = "Active engineering repository"
+			}
+			if lang == "" {
+				lang = "Markdown"
+			}
+			pushes = append(pushes, RepoPush{
+				Name:     repo.Name,
+				Lang:     lang,
+				Desc:     desc,
+				PushedAt: dateStr,
+			})
+		}
+	}
+	if len(pushes) == 0 {
+		pushes = defaultStats.RecentPushes
 	}
 
 	type kv struct {
@@ -248,10 +321,12 @@ func fetchLiveStats() Stats {
 			date = w.ContributionDays[0].Date
 		}
 		sum := 0
-		for _, d := range w.ContributionDays {
+		days := make([]int, len(w.ContributionDays))
+		for i, d := range w.ContributionDays {
 			sum += d.ContributionCount
+			days[i] = d.ContributionCount
 		}
-		recentWeeks = append(recentWeeks, WeekStat{Date: date, Count: sum})
+		recentWeeks = append(recentWeeks, WeekStat{Date: date, Count: sum, Days: days})
 	}
 	if len(recentWeeks) == 0 {
 		recentWeeks = defaultStats.RecentWeeks
@@ -263,6 +338,7 @@ func fetchLiveStats() Stats {
 		PublicCommits: user.ContributionsCollection.TotalCommitContributions,
 		Languages:     languages,
 		RecentWeeks:   recentWeeks,
+		RecentPushes:  pushes,
 	}
 }
 
@@ -680,6 +756,152 @@ func githubStatsSvg(t Theme, stats Stats) string {
 		strings.TrimSpace(langBars.String()))
 }
 
+func activitySvg(t Theme, stats Stats) string {
+	pushes := stats.RecentPushes
+	if len(pushes) == 0 {
+		pushes = defaultStats.RecentPushes
+	}
+	if len(pushes) > 4 {
+		pushes = pushes[:4]
+	}
+
+	var rows strings.Builder
+	for i, p := range pushes {
+		y := 102 + i*44
+		fmt.Fprintf(&rows, `<g>
+      <circle cx="58" cy="%d" r="3" fill="%s"/>
+      <text class="mono" x="74" y="%d" font-size="13" font-weight="700" fill="%s">%s</text>
+      <rect x="242" y="%d" width="92" height="18" rx="2" fill="%s" stroke="%s" stroke-width="0.8"/>
+      <text class="mono" x="288" y="%d" font-size="9.5" fill="%s" text-anchor="middle">%s</text>
+      <text class="mono" x="352" y="%d" font-size="11.5" fill="%s">%s</text>
+      <text class="mono" x="948" y="%d" font-size="10.5" fill="%s" text-anchor="end">%s</text>
+    </g>`+"\n    ",
+			y-4, t.Accent, y, t.Ink, esc(truncate(p.Name, 18)),
+			y-13, t.CoreBg, t.Rule,
+			y-1, t.Accent, esc(strings.ToUpper(truncate(p.Lang, 11))),
+			y, t.Bone, esc(truncate(p.Desc, 58)),
+			y, t.Muted, esc(p.PushedAt))
+	}
+
+	return fmt.Sprintf(`<svg viewBox="0 0 1000 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recent repository pushes generated in Go">
+  <style>
+    .mono { font-family: %s; }
+    .panel { fill: none; stroke: %s; stroke-width: 1; }
+  </style>
+  <rect class="panel" x="24" y="14" width="952" height="252" rx="2"/>
+  <text class="mono" x="52" y="46" font-size="13" font-weight="700" letter-spacing="2.5" fill="%s">RECENT GITHUB ACTIVITY &#183; GO FEED</text>
+  <text class="mono" x="948" y="46" font-size="10.5" letter-spacing="1.5" fill="%s" text-anchor="end">LIVE GRAPHQL SYNC</text>
+  <line x1="52" y1="62" x2="948" y2="62" stroke="%s" stroke-width="1"/>
+  %s
+</svg>`, monoFont, t.Rule, t.Ink, t.Muted, t.Rule, strings.TrimSpace(rows.String()))
+}
+
+func heatmapSnakeSvg(t Theme, stats Stats) string {
+	weeks := stats.RecentWeeks
+	if len(weeks) < 12 {
+		weeks = defaultStats.RecentWeeks
+	}
+	if len(weeks) > 52 {
+		weeks = weeks[len(weeks)-52:]
+	}
+
+	const cell = 13
+	const gap = 4
+	const step = cell + gap
+	startX := 60.0
+	startY := 72.0
+
+	var cells strings.Builder
+	var snakePath strings.Builder
+	first := true
+
+	for wIdx, w := range weeks {
+		days := w.Days
+		if len(days) == 0 {
+			avg := w.Count / 7
+			days = []int{avg, avg, avg, avg, avg, avg, w.Count - avg*6}
+		}
+		for dIdx := 0; dIdx < 7; dIdx++ {
+			cnt := 0
+			if dIdx < len(days) {
+				cnt = days[dIdx]
+			}
+			fill := t.Heat0
+			switch {
+			case cnt >= 12:
+				fill = t.Heat4
+			case cnt >= 6:
+				fill = t.Heat3
+			case cnt >= 3:
+				fill = t.Heat2
+			case cnt >= 1:
+				fill = t.Heat1
+			}
+			x := int(startX) + wIdx*step
+			y := int(startY) + dIdx*step
+			fmt.Fprintf(&cells, `<rect x="%d" y="%d" width="%d" height="%d" rx="2" fill="%s"/>`+"\n    ", x, y, cell, cell, fill)
+		}
+
+		// Serpentine boustrophedon path across columns for animated monochrome snake
+		colX := int(startX) + wIdx*step + cell/2
+		if wIdx%2 == 0 {
+			for dIdx := 0; dIdx < 7; dIdx++ {
+				colY := int(startY) + dIdx*step + cell/2
+				if first {
+					fmt.Fprintf(&snakePath, "M%d %d", colX, colY)
+					first = false
+				} else {
+					fmt.Fprintf(&snakePath, " L%d %d", colX, colY)
+				}
+			}
+		} else {
+			for dIdx := 6; dIdx >= 0; dIdx-- {
+				colY := int(startY) + dIdx*step + cell/2
+				fmt.Fprintf(&snakePath, " L%d %d", colX, colY)
+			}
+		}
+	}
+
+	return fmt.Sprintf(`<svg viewBox="0 0 1000 232" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monochrome contribution grid and animated snake generated in Go">
+  <style>
+    .mono { font-family: %s; }
+    .panel { fill: none; stroke: %s; stroke-width: 1; }
+    .snake { stroke: %s; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 90 4800; animation: slither 12s linear infinite; opacity: 0.92; }
+    @keyframes slither { from { stroke-dashoffset: 4890; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .snake { animation: none; stroke-dasharray: none; opacity: 0.25; } }
+  </style>
+  <rect class="panel" x="24" y="14" width="952" height="204" rx="2"/>
+  <text class="mono" x="52" y="44" font-size="12.5" font-weight="700" letter-spacing="2.2" fill="%s">CONTRIBUTION MATRIX &#183; GO SNAKE</text>
+  <text class="mono" x="948" y="44" font-size="10.5" letter-spacing="1.5" fill="%s" text-anchor="end">PURE GO RENDERER · %d WEEKS</text>
+  <line x1="52" y1="56" x2="948" y2="56" stroke="%s" stroke-width="1"/>
+  %s
+  <path class="snake" d="%s"/>
+</svg>`, monoFont, t.Rule, t.Ink, t.Ink, t.Muted, len(weeks), t.Rule, strings.TrimSpace(cells.String()), snakePath.String())
+}
+
+func quoteSvg(t Theme) string {
+	quotes := []struct {
+		text, author string
+	}{
+		{"Clear is better than clever.", "Rob Pike · Go Proverb"},
+		{"Simplicity is prerequisite for reliability.", "Edsger W. Dijkstra"},
+		{"Don't communicate by sharing memory; share memory by communicating.", "Rob Pike · Go Proverb"},
+		{"Make the change easy, then make the easy change.", "Kent Beck"},
+		{"A little copying is better than a little dependency.", "Rob Pike · Go Proverb"},
+	}
+	idx := time.Now().UTC().YearDay() % len(quotes)
+	q := quotes[idx]
+
+	return fmt.Sprintf(`<svg viewBox="0 0 1000 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering quote">
+  <style>
+    .mono { font-family: %s; }
+  </style>
+  <rect x="24" y="10" width="952" height="76" rx="2" fill="%s" stroke="%s" stroke-width="1"/>
+  <text class="mono" x="52" y="44" font-size="13.5" fill="%s">&#8220;%s&#8221;</text>
+  <text class="mono" x="948" y="68" font-size="10.5" fill="%s" letter-spacing="1.5" text-anchor="end">&#8212; %s</text>
+</svg>`, monoFont, t.CoreBg, t.Rule, t.Bone, esc(q.text), t.Muted, esc(q.author))
+}
+
 func timelineSvg(t Theme) string {
 	return fmt.Sprintf(`<svg viewBox="0 0 1200 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline: KIET CSE foundation, full-stack platforms, medical AI systems, 4x AWS certifications, now shipping">
   <style>
@@ -1035,14 +1257,12 @@ func contributionGraphSvg(t Theme, stats Stats) string {
 		strings.TrimSpace(xLabels.String()))
 }
 
-func main() {
-	stats := fetchLiveStats()
-
+func generateAll(baseDir string, stats Stats) error {
 	for _, mode := range []string{"dark", "light"} {
 		theme := themes[mode]
-		dir := filepath.Join("readme-assets", mode)
+		dir := filepath.Join(baseDir, mode)
 		if err := os.MkdirAll(dir, 0o755); err != nil {
-			panic(err)
+			return err
 		}
 
 		files := map[string]string{
@@ -1062,6 +1282,9 @@ func main() {
 			"telemetry.svg":          telemetrySvg(theme, stats),
 			"github-stats.svg":       githubStatsSvg(theme, stats),
 			"contribution-graph.svg": contributionGraphSvg(theme, stats),
+			"activity.svg":           activitySvg(theme, stats),
+			"snake.svg":              heatmapSnakeSvg(theme, stats),
+			"quote.svg":              quoteSvg(theme),
 			"s05.svg":                sectionDivider("05", "THE ROUTE", "~/05-the-route", theme),
 			"timeline.svg":           timelineSvg(theme),
 			"experience.svg":         experienceSvg(theme),
@@ -1072,10 +1295,17 @@ func main() {
 
 		for name, content := range files {
 			if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
-				panic(err)
+				return err
 			}
 		}
 	}
+	return nil
+}
 
-	fmt.Printf("Generated monochrome dark/light SVGs with Go (44 files) — repos=%d, contributions=%d.\n", stats.Repos, stats.Contributions)
+func main() {
+	stats := fetchLiveStats()
+	if err := generateAll("readme-assets", stats); err != nil {
+		panic(err)
+	}
+	fmt.Printf("Generated monochrome dark/light SVGs with Go (50 files) — repos=%d, contributions=%d.\n", stats.Repos, stats.Contributions)
 }

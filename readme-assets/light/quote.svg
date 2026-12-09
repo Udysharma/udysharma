@@ -1,0 +1,8 @@
+<svg viewBox="0 0 1000 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering quote">
+  <style>
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+  <rect x="24" y="10" width="952" height="76" rx="2" fill="#F4F4F4" stroke="#C0C0C0" stroke-width="1"/>
+  <text class="mono" x="52" y="44" font-size="13.5" fill="#333333">&#8220;Make the change easy, then make the easy change.&#8221;</text>
+  <text class="mono" x="948" y="68" font-size="10.5" fill="#777777" letter-spacing="1.5" text-anchor="end">&#8212; Kent Beck</text>
+</svg>
