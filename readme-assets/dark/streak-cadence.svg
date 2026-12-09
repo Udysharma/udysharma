@@ -11,47 +11,47 @@
   <line x1="52" y1="62" x2="452" y2="62" stroke="#444444" stroke-width="1"/>
 
   <text class="mono" x="52" y="96" font-size="10.5" fill="#DDDDDD" letter-spacing="1">CURRENT STREAK</text>
-  <text class="mono" x="452" y="96" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="end">7 DAYS</text>
-  <text class="mono" x="52" y="114" font-size="9.5" fill="#666666">2026-11-29+0 — 2026-11-29+6</text>
+  <text class="mono" x="452" y="96" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="end">0 DAYS</text>
+  <text class="mono" x="52" y="114" font-size="9.5" fill="#666666">no active streak</text>
 
   <text class="mono" x="52" y="150" font-size="10.5" fill="#DDDDDD" letter-spacing="1">LONGEST STREAK</text>
-  <text class="mono" x="452" y="150" font-size="16" font-weight="700" fill="#DDDDDD" text-anchor="end">28 DAYS</text>
-  <text class="mono" x="52" y="168" font-size="9.5" fill="#666666">2026-06-28+0 — 2026-09-06+6</text>
+  <text class="mono" x="452" y="150" font-size="16" font-weight="700" fill="#DDDDDD" text-anchor="end">14 DAYS</text>
+  <text class="mono" x="52" y="168" font-size="9.5" fill="#666666">2026-02-17 — 2026-03-02</text>
 
   <text class="mono" x="52" y="204" font-size="10.5" fill="#DDDDDD" letter-spacing="1">PEAK SINGLE DAY</text>
-  <text class="mono" x="452" y="204" font-size="14" font-weight="700" fill="#DDDDDD" text-anchor="end">28 (2026-11-29+4)</text>
+  <text class="mono" x="452" y="204" font-size="14" font-weight="700" fill="#DDDDDD" text-anchor="end">152 (2026-12-01)</text>
 
   <text class="mono" x="52" y="240" font-size="10.5" fill="#DDDDDD" letter-spacing="1">DAILY AVERAGE</text>
-  <text class="mono" x="452" y="240" font-size="14" font-weight="700" fill="#AAAAAA" text-anchor="end">5.46 / DAY</text>
+  <text class="mono" x="452" y="240" font-size="14" font-weight="700" fill="#AAAAAA" text-anchor="end">1.86 / DAY</text>
 
   <text class="mono" x="548" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="#FFFFFF">WEEKDAY CADENCE</text>
   <line x1="548" y1="62" x2="948" y2="62" stroke="#444444" stroke-width="1"/>
   <text class="mono" x="548" y="96" font-size="10" fill="#777777">MON</text>
     <rect x="594" y="87" width="260" height="10" fill="none" stroke="#444444" stroke-width="0.8"/>
-    <rect x="594" y="87" width="220" height="10" fill="#DDDDDD"/>
-    <text class="mono" x="948" y="96" font-size="10" fill="#DDDDDD" text-anchor="end">71</text>
+    <rect x="594" y="87" width="104" height="10" fill="#DDDDDD"/>
+    <text class="mono" x="948" y="96" font-size="10" fill="#DDDDDD" text-anchor="end">89</text>
     <text class="mono" x="548" y="120" font-size="10" fill="#777777">TUE</text>
     <rect x="594" y="111" width="260" height="10" fill="none" stroke="#444444" stroke-width="0.8"/>
-    <rect x="594" y="111" width="235" height="10" fill="#DDDDDD"/>
-    <text class="mono" x="948" y="120" font-size="10" fill="#DDDDDD" text-anchor="end">76</text>
+    <rect x="594" y="111" width="260" height="10" fill="#FFFFFF"/>
+    <text class="mono" x="948" y="120" font-size="10" fill="#DDDDDD" text-anchor="end">223</text>
     <text class="mono" x="548" y="144" font-size="10" fill="#777777">WED</text>
     <rect x="594" y="135" width="260" height="10" fill="none" stroke="#444444" stroke-width="0.8"/>
-    <rect x="594" y="135" width="198" height="10" fill="#DDDDDD"/>
-    <text class="mono" x="948" y="144" font-size="10" fill="#DDDDDD" text-anchor="end">64</text>
+    <rect x="594" y="135" width="68" height="10" fill="#DDDDDD"/>
+    <text class="mono" x="948" y="144" font-size="10" fill="#DDDDDD" text-anchor="end">58</text>
     <text class="mono" x="548" y="168" font-size="10" fill="#777777">THU</text>
     <rect x="594" y="159" width="260" height="10" fill="none" stroke="#444444" stroke-width="0.8"/>
-    <rect x="594" y="159" width="260" height="10" fill="#FFFFFF"/>
-    <text class="mono" x="948" y="168" font-size="10" fill="#DDDDDD" text-anchor="end">84</text>
+    <rect x="594" y="159" width="59" height="10" fill="#DDDDDD"/>
+    <text class="mono" x="948" y="168" font-size="10" fill="#DDDDDD" text-anchor="end">51</text>
     <text class="mono" x="548" y="192" font-size="10" fill="#777777">FRI</text>
     <rect x="594" y="183" width="260" height="10" fill="none" stroke="#444444" stroke-width="0.8"/>
-    <rect x="594" y="183" width="192" height="10" fill="#DDDDDD"/>
-    <text class="mono" x="948" y="192" font-size="10" fill="#DDDDDD" text-anchor="end">62</text>
+    <rect x="594" y="183" width="86" height="10" fill="#DDDDDD"/>
+    <text class="mono" x="948" y="192" font-size="10" fill="#DDDDDD" text-anchor="end">74</text>
     <text class="mono" x="548" y="216" font-size="10" fill="#777777">SAT</text>
     <rect x="594" y="207" width="260" height="10" fill="none" stroke="#444444" stroke-width="0.8"/>
-    <rect x="594" y="207" width="124" height="10" fill="#DDDDDD"/>
-    <text class="mono" x="948" y="216" font-size="10" fill="#DDDDDD" text-anchor="end">40</text>
+    <rect x="594" y="207" width="117" height="10" fill="#DDDDDD"/>
+    <text class="mono" x="948" y="216" font-size="10" fill="#DDDDDD" text-anchor="end">100</text>
     <text class="mono" x="548" y="240" font-size="10" fill="#777777">SUN</text>
     <rect x="594" y="231" width="260" height="10" fill="none" stroke="#444444" stroke-width="0.8"/>
-    <rect x="594" y="231" width="192" height="10" fill="#DDDDDD"/>
-    <text class="mono" x="948" y="240" font-size="10" fill="#DDDDDD" text-anchor="end">62</text>
+    <rect x="594" y="231" width="106" height="10" fill="#DDDDDD"/>
+    <text class="mono" x="948" y="240" font-size="10" fill="#DDDDDD" text-anchor="end">91</text>
 </svg>
