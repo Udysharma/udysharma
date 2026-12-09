@@ -19,7 +19,7 @@
   <text class="mono rise a3" x="154" y="96"  font-size="15" fill="#DDDDDD">React Native (Expo) &#183; NativeWind &#183; Appwrite</text>
 
   <text class="mono rise a4" x="48"  y="128" font-size="12" fill="#777777" letter-spacing="2">BACKEND</text>
-  <text class="mono rise a4" x="154" y="128" font-size="15" fill="#DDDDDD">Go (Gin / Fiber) &#183; Node.js &#183; Express &#183; FastAPI &#183; Spring Boot &#183; Clerk</text>
+  <text class="mono rise a4" x="154" y="128" font-size="15" fill="#DDDDDD">Go (Gin / Fiber) &#183; Node.js &#183; Express &#183; FastAPI &#183; Spring Boot</text>
 
   <text class="mono rise a5" x="48"  y="160" font-size="12" fill="#777777" letter-spacing="2">DATA</text>
   <text class="mono rise a5" x="154" y="160" font-size="15" fill="#DDDDDD">PostgreSQL &#183; Drizzle ORM &#183; Prisma &#183; Supabase &#183; MongoDB &#183; Neon</text>

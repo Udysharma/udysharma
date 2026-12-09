@@ -8,7 +8,8 @@ on:
     branches:
       - main
     paths:
-      - "scripts/generate-readme-svgs.mjs"
+      - "cmd/generate/**"
+      - "go.mod"
       - ".github/workflows/profile-readme.yml"
 
 permissions:
@@ -22,15 +23,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Go
+        uses: actions/setup-go@v5
         with:
-          node-version: "22"
+          go-version-file: "go.mod"
 
       - name: Regenerate monochrome SVG assets from live stats
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/generate-readme-svgs.mjs
+        run: go run ./cmd/generate
 
       - name: Generate GitHub Contribution Snake
         uses: Platane/snk@v3

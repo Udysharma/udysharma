@@ -72,7 +72,7 @@
   <g class="pop p0">
     <rect class="nodeC core" x="405" y="252" width="190" height="56" rx="2"/>
     <text class="mono" x="500" y="276" font-size="13" font-weight="700" fill="#000000" text-anchor="middle" letter-spacing="1.5">UDAY SHARMA</text>
-    <text class="mono" x="500" y="294" font-size="10" fill="#555555" text-anchor="middle">full stack &#183; AI &#183; AWS cloud</text>
+    <text class="mono" x="500" y="294" font-size="10" fill="#555555" text-anchor="middle">go &#183; full stack &#183; AI &#183; AWS</text>
   </g>
 
   <g class="pop p1">
@@ -122,8 +122,8 @@
     </g>
     <g class="pop p10">
       <rect class="node" x="100" y="554" width="180" height="54" rx="2"/>
-      <text class="mono" x="190" y="577" font-size="12.5" font-weight="700" fill="#333333" text-anchor="middle">FastAPI · Node</text>
-      <text class="mono" x="190" y="594" font-size="10" fill="#777777" text-anchor="middle">Spring Boot · REST</text>
+      <text class="mono" x="190" y="577" font-size="12.5" font-weight="700" fill="#333333" text-anchor="middle">Go · FastAPI</text>
+      <text class="mono" x="190" y="594" font-size="10" fill="#777777" text-anchor="middle">Gin · Node · Spring Boot</text>
     </g>
     <g class="pop p11">
       <rect class="node" x="410" y="525" width="180" height="54" rx="2"/>
@@ -137,6 +137,6 @@
     </g>
 
   <line x1="48" y1="642" x2="952" y2="642" stroke="#C0C0C0" stroke-width="1"/>
-  <text fill="#999999" class="mono" x="48" y="662" font-size="10" letter-spacing="2">AI &amp; COMPUTER VISION &#183; HEALTHCARE &amp; VOICE SAAS &#183; MOBILE &amp; WEBGL &#183; CLOUD &amp; BACKEND</text>
+  <text fill="#999999" class="mono" x="48" y="662" font-size="10" letter-spacing="2">AI &amp; COMPUTER VISION &#183; HEALTHCARE &amp; VOICE SAAS &#183; MOBILE &amp; WEBGL &#183; GO &amp; CLOUD</text>
   <text fill="#777777" class="mono" x="952" y="662" font-size="10" letter-spacing="2" text-anchor="end">12 MODULES</text>
 </svg>

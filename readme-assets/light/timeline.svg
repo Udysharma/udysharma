@@ -57,7 +57,7 @@
     <circle class="pulse" cx="1030" cy="125" r="4.5" fill="#555555"/>
     <line x1="1030" y1="129" x2="1030" y2="154" stroke="#C0C0C0"/>
     <text fill="#555555" class="mono" x="1030" y="172" font-size="11" letter-spacing="2" text-anchor="middle">NOW</text>
-    <text fill="#333333" class="mono" x="1030" y="188" font-size="10.5" letter-spacing="1" text-anchor="middle">open to SDE &amp; AI/ML</text>
+    <text fill="#333333" class="mono" x="1030" y="188" font-size="10.5" letter-spacing="1" text-anchor="middle">Go · SDE &amp; AI/ML</text>
   </g>
 
   <g class="m m7">
