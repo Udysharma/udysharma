@@ -1,2 +1,3 @@
-readme-assets/** linguist-generated=true
+*.go linguist-language=Go linguist-detectable=true
 *.svg linguist-generated=true
+readme-assets/** linguist-generated=true
