@@ -12,8 +12,8 @@
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1000&color=AAAAAA&center=true&vCenter=true&width=680&lines=Full-Stack+Web+%C2%B7+Medical+AI+%26+Computer+Vision+%C2%B7+AWS+Cloud;4x+AWS+Certified+%E2%80%94+ML+Engineer+%26+CloudOps+Associate;Open+to+SDE+%2F+AI-ML+Roles+%C2%B7+Freelance+%26+Collaboration" />
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1000&color=555555&center=true&vCenter=true&width=680&lines=Full-Stack+Web+%C2%B7+Medical+AI+%26+Computer+Vision+%C2%B7+AWS+Cloud;4x+AWS+Certified+%E2%80%94+ML+Engineer+%26+CloudOps+Associate;Open+to+SDE+%2F+AI-ML+Roles+%C2%B7+Freelance+%26+Collaboration" alt="Typing SVG" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1000&color=AAAAAA&center=true&vCenter=true&width=680&lines=Go+%C2%B7+Full-Stack+Web+%C2%B7+Medical+AI+%26+AWS+Cloud;4x+AWS+Certified+%E2%80%94+ML+Engineer+%26+CloudOps+Associate;Open+to+SDE+%2F+AI-ML+Roles+%C2%B7+Freelance+%26+Collaboration" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1000&color=555555&center=true&vCenter=true&width=680&lines=Go+%C2%B7+Full-Stack+Web+%C2%B7+Medical+AI+%26+AWS+Cloud;4x+AWS+Certified+%E2%80%94+ML+Engineer+%26+CloudOps+Associate;Open+to+SDE+%2F+AI-ML+Roles+%C2%B7+Freelance+%26+Collaboration" alt="Typing SVG" />
 </picture>
 
 </div>
@@ -57,10 +57,18 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/stack.svg"/><img src="./readme-assets/light/stack.svg" alt="Technical stack"/></picture>
 
 <div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,py,java,cpp,react,nextjs,threejs,vue,tailwind,nodejs,express,fastapi,spring,postgres,prisma,supabase,mongodb,pytorch,aws,docker,kubernetes,linux,githubactions,vercel&theme=dark&perline=13" />
-  <img src="https://skillicons.dev/icons?i=ts,js,py,java,cpp,react,nextjs,threejs,vue,tailwind,nodejs,express,fastapi,spring,postgres,prisma,supabase,mongodb,pytorch,aws,docker,kubernetes,linux,githubactions,vercel&theme=light&perline=13" width="92%" alt="Tech Stack Icons" />
-</picture>
+  <img src="https://img.shields.io/badge/Go-161B22?style=flat-square&logo=go&logoColor=DDDDDD" alt="Go"/>
+  <img src="https://img.shields.io/badge/TypeScript-161B22?style=flat-square&logo=typescript&logoColor=DDDDDD" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/Python-161B22?style=flat-square&logo=python&logoColor=DDDDDD" alt="Python"/>
+  <img src="https://img.shields.io/badge/React-161B22?style=flat-square&logo=react&logoColor=DDDDDD" alt="React"/>
+  <img src="https://img.shields.io/badge/Next.js-161B22?style=flat-square&logo=nextdotjs&logoColor=DDDDDD" alt="Next.js"/>
+  <img src="https://img.shields.io/badge/FastAPI-161B22?style=flat-square&logo=fastapi&logoColor=DDDDDD" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/PyTorch-161B22?style=flat-square&logo=pytorch&logoColor=DDDDDD" alt="PyTorch"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-161B22?style=flat-square&logo=postgresql&logoColor=DDDDDD" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/AWS-161B22?style=flat-square&logo=amazonwebservices&logoColor=DDDDDD" alt="AWS"/>
+  <img src="https://img.shields.io/badge/Docker-161B22?style=flat-square&logo=docker&logoColor=DDDDDD" alt="Docker"/>
+  <img src="https://img.shields.io/badge/Kubernetes-161B22?style=flat-square&logo=kubernetes&logoColor=DDDDDD" alt="Kubernetes"/>
+  <img src="https://img.shields.io/badge/Linux-161B22?style=flat-square&logo=linux&logoColor=DDDDDD" alt="Linux"/>
 </div>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/footer.svg"/><img src="./readme-assets/light/footer.svg" alt="Current status"/></picture>

@@ -8,7 +8,7 @@
   </style>
 
   <text class="mono rise a1" x="48" y="32" font-size="16" fill="#333333">computer science undergraduate at KIET Group of Institutions, India.</text>
-  <text class="mono rise a2" x="48" y="60" font-size="16" fill="#333333">building across the full stack &#8212; TypeScript &#183; React &#183; Next.js &#183; FastAPI &#183; PyTorch &#183; AWS.</text>
+  <text class="mono rise a2" x="48" y="60" font-size="16" fill="#333333">building across the full stack &#8212; Go &#183; TypeScript &#183; React &#183; Next.js &#183; FastAPI &#183; AWS.</text>
   <text class="mono rise a3" x="48" y="88" font-size="15" fill="#777777">drawn to systems where clean interface craft meets applied machine learning and cloud reliability.</text>
 
   <line class="rise a4" x1="48" y1="116" x2="952" y2="116" stroke="#C0C0C0" stroke-width="1" opacity=".5"/>

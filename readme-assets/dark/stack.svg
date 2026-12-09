@@ -10,7 +10,7 @@
   <line x1="138" y1="8" x2="138" y2="230" stroke="#444444" stroke-width="1" opacity=".4"/>
 
   <text class="mono rise a1" x="48"  y="32"  font-size="12" fill="#777777" letter-spacing="2">LANGUAGES</text>
-  <text class="mono rise a1" x="154" y="32"  font-size="15" fill="#DDDDDD">TypeScript &#183; JavaScript &#183; Python &#183; Java &#183; SQL &#183; C++</text>
+  <text class="mono rise a1" x="154" y="32"  font-size="15" fill="#DDDDDD">Go &#183; TypeScript &#183; JavaScript &#183; Python &#183; Java &#183; SQL &#183; C++</text>
 
   <text class="mono rise a2" x="48"  y="64"  font-size="12" fill="#777777" letter-spacing="2">FRONTEND</text>
   <text class="mono rise a2" x="154" y="64"  font-size="15" fill="#DDDDDD">React &#183; Next.js &#183; Three.js &#183; Vue.js &#183; Tailwind CSS &#183; Shadcn UI</text>
@@ -19,7 +19,7 @@
   <text class="mono rise a3" x="154" y="96"  font-size="15" fill="#DDDDDD">React Native (Expo) &#183; NativeWind &#183; Appwrite</text>
 
   <text class="mono rise a4" x="48"  y="128" font-size="12" fill="#777777" letter-spacing="2">BACKEND</text>
-  <text class="mono rise a4" x="154" y="128" font-size="15" fill="#DDDDDD">Node.js &#183; Express &#183; FastAPI &#183; Spring Boot &#183; Clerk &#183; Auth.js</text>
+  <text class="mono rise a4" x="154" y="128" font-size="15" fill="#DDDDDD">Go (Gin / Fiber) &#183; Node.js &#183; Express &#183; FastAPI &#183; Spring Boot &#183; Clerk</text>
 
   <text class="mono rise a5" x="48"  y="160" font-size="12" fill="#777777" letter-spacing="2">DATA</text>
   <text class="mono rise a5" x="154" y="160" font-size="15" fill="#DDDDDD">PostgreSQL &#183; Drizzle ORM &#183; Prisma &#183; Supabase &#183; MongoDB &#183; Neon</text>

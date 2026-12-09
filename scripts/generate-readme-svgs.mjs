@@ -231,7 +231,7 @@ function whoamiSvg(t) {
   </style>
 
   <text class="mono rise a1" x="48" y="32" font-size="16" fill="${t.bone}">computer science undergraduate at KIET Group of Institutions, India.</text>
-  <text class="mono rise a2" x="48" y="60" font-size="16" fill="${t.bone}">building across the full stack &#8212; TypeScript &#183; React &#183; Next.js &#183; FastAPI &#183; PyTorch &#183; AWS.</text>
+  <text class="mono rise a2" x="48" y="60" font-size="16" fill="${t.bone}">building across the full stack &#8212; Go &#183; TypeScript &#183; React &#183; Next.js &#183; FastAPI &#183; AWS.</text>
   <text class="mono rise a3" x="48" y="88" font-size="15" fill="${t.muted}">drawn to systems where clean interface craft meets applied machine learning and cloud reliability.</text>
 
   <line class="rise a4" x1="48" y1="116" x2="952" y2="116" stroke="${t.rule}" stroke-width="1" opacity=".5"/>
@@ -684,7 +684,7 @@ function stackSvg(t) {
   <line x1="138" y1="8" x2="138" y2="230" stroke="${t.rule}" stroke-width="1" opacity=".4"/>
 
   <text class="mono rise a1" x="48"  y="32"  font-size="12" fill="${t.muted}" letter-spacing="2">LANGUAGES</text>
-  <text class="mono rise a1" x="154" y="32"  font-size="15" fill="${t.bone}">TypeScript &#183; JavaScript &#183; Python &#183; Java &#183; SQL &#183; C++</text>
+  <text class="mono rise a1" x="154" y="32"  font-size="15" fill="${t.bone}">Go &#183; TypeScript &#183; JavaScript &#183; Python &#183; Java &#183; SQL &#183; C++</text>
 
   <text class="mono rise a2" x="48"  y="64"  font-size="12" fill="${t.muted}" letter-spacing="2">FRONTEND</text>
   <text class="mono rise a2" x="154" y="64"  font-size="15" fill="${t.bone}">React &#183; Next.js &#183; Three.js &#183; Vue.js &#183; Tailwind CSS &#183; Shadcn UI</text>
@@ -693,7 +693,7 @@ function stackSvg(t) {
   <text class="mono rise a3" x="154" y="96"  font-size="15" fill="${t.bone}">React Native (Expo) &#183; NativeWind &#183; Appwrite</text>
 
   <text class="mono rise a4" x="48"  y="128" font-size="12" fill="${t.muted}" letter-spacing="2">BACKEND</text>
-  <text class="mono rise a4" x="154" y="128" font-size="15" fill="${t.bone}">Node.js &#183; Express &#183; FastAPI &#183; Spring Boot &#183; Clerk &#183; Auth.js</text>
+  <text class="mono rise a4" x="154" y="128" font-size="15" fill="${t.bone}">Go (Gin / Fiber) &#183; Node.js &#183; Express &#183; FastAPI &#183; Spring Boot &#183; Clerk</text>
 
   <text class="mono rise a5" x="48"  y="160" font-size="12" fill="${t.muted}" letter-spacing="2">DATA</text>
   <text class="mono rise a5" x="154" y="160" font-size="15" fill="${t.bone}">PostgreSQL &#183; Drizzle ORM &#183; Prisma &#183; Supabase &#183; MongoDB &#183; Neon</text>
