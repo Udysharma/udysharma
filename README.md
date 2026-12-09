@@ -6,7 +6,15 @@
 <a href="https://github.com/Udysharma/portfolio-final/blob/main/uday-final.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/badge-resume.svg"/><img src="./readme-assets/light/badge-resume.svg" alt="Resume"/></picture></a>&nbsp;
 <a href="https://www.linkedin.com/in/udayxharma/"><picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/badge-linkedin.svg"/><img src="./readme-assets/light/badge-linkedin.svg" alt="LinkedIn"/></picture></a>&nbsp;
 <a href="https://leetcode.com/u/udaysharma0707/"><picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/badge-leetcode.svg"/><img src="./readme-assets/light/badge-leetcode.svg" alt="LeetCode"/></picture></a>&nbsp;
-<a href="mailto:udysharma@outlook.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/badge-email.svg"/><img src="./readme-assets/light/badge-email.svg" alt="Email"/></picture></a>
+<a href="mailto:udysharma@outlook.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/badge-email.svg"/><img src="./readme-assets/light/badge-email.svg" alt="Email"/></picture></a>&nbsp;
+<img src="https://komarev.com/ghpvc/?username=Udysharma&label=VIEWS&color=444444&style=flat-square" alt="Profile Views"/>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1000&color=AAAAAA&center=true&vCenter=true&width=680&lines=Full-Stack+Web+%C2%B7+Medical+AI+%26+Computer+Vision+%C2%B7+AWS+Cloud;4x+AWS+Certified+%E2%80%94+ML+Engineer+%26+CloudOps+Associate;Open+to+SDE+%2F+AI-ML+Roles+%C2%B7+Freelance+%26+Collaboration" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3200&pause=1000&color=555555&center=true&vCenter=true&width=680&lines=Full-Stack+Web+%C2%B7+Medical+AI+%26+Computer+Vision+%C2%B7+AWS+Cloud;4x+AWS+Certified+%E2%80%94+ML+Engineer+%26+CloudOps+Associate;Open+to+SDE+%2F+AI-ML+Roles+%C2%B7+Freelance+%26+Collaboration" alt="Typing SVG" />
+</picture>
 
 </div>
 
@@ -25,6 +33,21 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/contribution-graph.svg"/><img src="./readme-assets/light/contribution-graph.svg" width="97%" alt="GitHub contribution activity"/></picture>
 
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Udysharma&background=0D1117&border=444444&stroke=444444&ring=AAAAAA&fire=FFFFFF&currStreakNum=FFFFFF&sideNums=DDDDDD&currStreakLabel=AAAAAA&sideLabels=777777&dates=666666&border_radius=2" />
+  <img src="https://streak-stats.demolab.com?user=Udysharma&background=FFFFFF&border=C0C0C0&stroke=C0C0C0&ring=333333&fire=000000&currStreakNum=000000&sideNums=333333&currStreakLabel=555555&sideLabels=777777&dates=999999&border_radius=2" width="68%" alt="GitHub Streak Stats" />
+</picture>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./readme-assets/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./readme-assets/snake.svg" />
+  <img src="./readme-assets/snake.svg" width="97%" alt="GitHub Contribution Snake" />
+</picture>
+
 </div>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/s05.svg"/><img src="./readme-assets/light/s05.svg" alt="05 — the route"/></picture>
@@ -32,6 +55,14 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/experience.svg"/><img src="./readme-assets/light/experience.svg" alt="Credentials and engineering journey"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/s06.svg"/><img src="./readme-assets/light/s06.svg" alt="06 — stack"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/stack.svg"/><img src="./readme-assets/light/stack.svg" alt="Technical stack"/></picture>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,py,java,cpp,react,nextjs,threejs,vue,tailwind,nodejs,express,fastapi,spring,postgres,prisma,supabase,mongodb,pytorch,aws,docker,kubernetes,linux,githubactions,vercel&theme=dark&perline=13" />
+  <img src="https://skillicons.dev/icons?i=ts,js,py,java,cpp,react,nextjs,threejs,vue,tailwind,nodejs,express,fastapi,spring,postgres,prisma,supabase,mongodb,pytorch,aws,docker,kubernetes,linux,githubactions,vercel&theme=light&perline=13" width="92%" alt="Tech Stack Icons" />
+</picture>
+</div>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/footer.svg"/><img src="./readme-assets/light/footer.svg" alt="Current status"/></picture>
 
 <!-- one responsive picture per visual; no duplicate light/dark rendering -->
