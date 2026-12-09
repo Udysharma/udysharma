@@ -37,8 +37,15 @@ func TestGenerateAllValidXML(t *testing.T) {
 		}
 	}
 
-	if count != 50 {
-		t.Fatalf("expected 50 SVG files, got %d", count)
+	if count != 54 {
+		t.Fatalf("expected 54 SVG files, got %d", count)
+	}
+}
+
+func TestComputeStreakAndCadence(t *testing.T) {
+	m := computeStreakAndCadence(defaultStats)
+	if m.LongestStreak <= 0 || m.BestDay <= 0 || m.AvgPerDay <= 0 {
+		t.Fatalf("expected positive cadence metrics, got %+v", m)
 	}
 }
 

@@ -32,13 +32,23 @@ type RepoPush struct {
 	PushedAt string
 }
 
+type DayEntry struct {
+	Date  string
+	Count int
+}
+
 type Stats struct {
 	Repos         int
 	Contributions int
 	PublicCommits int
+	TotalStars    int
+	TotalPRs      int
+	TotalIssues   int
+	TotalReviews  int
 	Languages     []LangStat
 	RecentWeeks   []WeekStat
 	RecentPushes  []RepoPush
+	AllDays       []DayEntry
 }
 
 type Theme struct {
@@ -64,6 +74,10 @@ var defaultStats = Stats{
 	Repos:         18,
 	Contributions: 551,
 	PublicCommits: 95,
+	TotalStars:    12,
+	TotalPRs:      28,
+	TotalIssues:   14,
+	TotalReviews:  19,
 	Languages: []LangStat{
 		{Name: "JavaScript", Pct: 38},
 		{Name: "TypeScript", Pct: 31},
@@ -154,6 +168,9 @@ func fetchLiveStats() Stats {
 		user(login: $login) {
 			contributionsCollection {
 				totalCommitContributions
+				totalPullRequestContributions
+				totalIssueContributions
+				totalPullRequestReviewContributions
 				contributionCalendar {
 					totalContributions
 					weeks {
@@ -171,6 +188,7 @@ func fetchLiveStats() Stats {
 					description
 					pushedAt
 					isPrivate
+					stargazerCount
 					primaryLanguage { name }
 				}
 			}
@@ -208,8 +226,11 @@ func fetchLiveStats() Stats {
 		Data struct {
 			User *struct {
 				ContributionsCollection struct {
-					TotalCommitContributions int `json:"totalCommitContributions"`
-					ContributionCalendar     struct {
+					TotalCommitContributions            int `json:"totalCommitContributions"`
+					TotalPullRequestContributions       int `json:"totalPullRequestContributions"`
+					TotalIssueContributions             int `json:"totalIssueContributions"`
+					TotalPullRequestReviewContributions int `json:"totalPullRequestReviewContributions"`
+					ContributionCalendar                struct {
 						TotalContributions int `json:"totalContributions"`
 						Weeks              []struct {
 							ContributionDays []struct {
@@ -226,6 +247,7 @@ func fetchLiveStats() Stats {
 						Description     string `json:"description"`
 						PushedAt        string `json:"pushedAt"`
 						IsPrivate       bool   `json:"isPrivate"`
+						StargazerCount  int    `json:"stargazerCount"`
 						PrimaryLanguage *struct {
 							Name string `json:"name"`
 						} `json:"primaryLanguage"`
@@ -242,7 +264,9 @@ func fetchLiveStats() Stats {
 	user := parsed.Data.User
 	counts := make(map[string]int)
 	var pushes []RepoPush
+	totalStars := 0
 	for _, repo := range user.Repositories.Nodes {
+		totalStars += repo.StargazerCount
 		lang := ""
 		if repo.PrimaryLanguage != nil && repo.PrimaryLanguage.Name != "" {
 			lang = repo.PrimaryLanguage.Name
@@ -315,6 +339,7 @@ func fetchLiveStats() Stats {
 	}
 
 	var recentWeeks []WeekStat
+	var allDays []DayEntry
 	for _, w := range user.ContributionsCollection.ContributionCalendar.Weeks {
 		date := ""
 		if len(w.ContributionDays) > 0 {
@@ -325,6 +350,7 @@ func fetchLiveStats() Stats {
 		for i, d := range w.ContributionDays {
 			sum += d.ContributionCount
 			days[i] = d.ContributionCount
+			allDays = append(allDays, DayEntry{Date: d.Date, Count: d.ContributionCount})
 		}
 		recentWeeks = append(recentWeeks, WeekStat{Date: date, Count: sum, Days: days})
 	}
@@ -336,9 +362,14 @@ func fetchLiveStats() Stats {
 		Repos:         user.Repositories.TotalCount,
 		Contributions: user.ContributionsCollection.ContributionCalendar.TotalContributions,
 		PublicCommits: user.ContributionsCollection.TotalCommitContributions,
+		TotalStars:    totalStars,
+		TotalPRs:      user.ContributionsCollection.TotalPullRequestContributions,
+		TotalIssues:   user.ContributionsCollection.TotalIssueContributions,
+		TotalReviews:  user.ContributionsCollection.TotalPullRequestReviewContributions,
 		Languages:     languages,
 		RecentWeeks:   recentWeeks,
 		RecentPushes:  pushes,
+		AllDays:       allDays,
 	}
 }
 
@@ -866,8 +897,8 @@ func heatmapSnakeSvg(t Theme, stats Stats) string {
   <style>
     .mono { font-family: %s; }
     .panel { fill: none; stroke: %s; stroke-width: 1; }
-    .snake { stroke: %s; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 90 4800; animation: slither 12s linear infinite; opacity: 0.92; }
-    @keyframes slither { from { stroke-dashoffset: 4890; } to { stroke-dashoffset: 0; } }
+    .snake { stroke: %s; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 110 6200; animation: slither 14s linear infinite; opacity: 0.92; }
+    @keyframes slither { from { stroke-dashoffset: 6310; } to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { .snake { animation: none; stroke-dasharray: none; opacity: 0.25; } }
   </style>
   <rect class="panel" x="24" y="14" width="952" height="204" rx="2"/>
@@ -877,6 +908,250 @@ func heatmapSnakeSvg(t Theme, stats Stats) string {
   %s
   <path class="snake" d="%s"/>
 </svg>`, monoFont, t.Rule, t.Ink, t.Ink, t.Muted, len(weeks), t.Rule, strings.TrimSpace(cells.String()), snakePath.String())
+}
+
+type cadenceMetrics struct {
+	CurrentStreak int
+	CurrentRange  string
+	LongestStreak int
+	LongestRange  string
+	BestDay       int
+	BestDate      string
+	AvgPerDay     float64
+	Weekdays      [7]int // Sun..Sat
+}
+
+func computeStreakAndCadence(stats Stats) cadenceMetrics {
+	days := stats.AllDays
+	if len(days) == 0 {
+		for _, w := range stats.RecentWeeks {
+			for i, c := range w.Days {
+				days = append(days, DayEntry{Date: fmt.Sprintf("%s+%d", w.Date, i), Count: c})
+			}
+		}
+	}
+	if len(days) == 0 {
+		return cadenceMetrics{CurrentStreak: 3, CurrentRange: "active", LongestStreak: 14, LongestRange: "2026", BestDay: 28, BestDate: "2026-11-29", AvgPerDay: 1.5}
+	}
+
+	var m cadenceMetrics
+	total := 0
+	run := 0
+	runStart := ""
+	for i, d := range days {
+		total += d.Count
+		if d.Count > m.BestDay {
+			m.BestDay = d.Count
+			m.BestDate = d.Date
+		}
+		if tParsed, err := time.Parse("2006-01-02", d.Date); err == nil {
+			m.Weekdays[int(tParsed.Weekday())] += d.Count
+		} else {
+			m.Weekdays[i%7] += d.Count
+		}
+		if d.Count > 0 {
+			if run == 0 {
+				runStart = d.Date
+			}
+			run++
+			if run > m.LongestStreak {
+				m.LongestStreak = run
+				m.LongestRange = fmt.Sprintf("%s — %s", runStart, d.Date)
+			}
+		} else {
+			run = 0
+		}
+	}
+
+	// Current streak: allow today (last index) to be 0 if yesterday was active
+	end := len(days) - 1
+	if end >= 0 && days[end].Count == 0 && end-1 >= 0 && days[end-1].Count > 0 {
+		end--
+	}
+	curStart := ""
+	curEnd := ""
+	for i := end; i >= 0 && days[i].Count > 0; i-- {
+		m.CurrentStreak++
+		curStart = days[i].Date
+		if curEnd == "" {
+			curEnd = days[i].Date
+		}
+	}
+	if curStart != "" {
+		m.CurrentRange = fmt.Sprintf("%s — %s", curStart, curEnd)
+	} else {
+		m.CurrentRange = "no active streak"
+	}
+	if m.LongestRange == "" {
+		m.LongestRange = "—"
+	}
+	if m.BestDate == "" {
+		m.BestDate = "—"
+	}
+	m.AvgPerDay = float64(total) / float64(len(days))
+	return m
+}
+
+func streakCadenceSvg(t Theme, stats Stats) string {
+	m := computeStreakAndCadence(stats)
+
+	order := []int{1, 2, 3, 4, 5, 6, 0} // Mon..Sun
+	labels := []string{"MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"}
+	maxWd := 1
+	for _, v := range m.Weekdays {
+		if v > maxWd {
+			maxWd = v
+		}
+	}
+
+	var wdBars strings.Builder
+	for i, idx := range order {
+		val := m.Weekdays[idx]
+		y := 96 + i*24
+		w := int(math.Round(float64(val) / float64(maxWd) * 260.0))
+		if w < 10 && val > 0 {
+			w = 10
+		}
+		fill := t.Bone
+		if val == maxWd {
+			fill = t.Ink
+		}
+		fmt.Fprintf(&wdBars, `<text class="mono" x="548" y="%d" font-size="10" fill="%s">%s</text>
+    <rect x="594" y="%d" width="260" height="10" fill="none" stroke="%s" stroke-width="0.8"/>
+    <rect x="594" y="%d" width="%d" height="10" fill="%s"/>
+    <text class="mono" x="948" y="%d" font-size="10" fill="%s" text-anchor="end">%d</text>`+"\n    ",
+			y, t.Muted, labels[i],
+			y-9, t.Rule,
+			y-9, w, fill,
+			y, t.Bone, val)
+	}
+
+	return fmt.Sprintf(`<svg viewBox="0 0 1000 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Go-computed streak telemetry and weekday coding cadence">
+  <style>
+    .mono { font-family: %s; }
+    .panel { fill: none; stroke: %s; stroke-width: 1; }
+  </style>
+
+  <rect class="panel" x="24" y="16" width="456" height="248" rx="2"/>
+  <rect class="panel" x="520" y="16" width="456" height="248" rx="2"/>
+
+  <text class="mono" x="52" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="%s">STREAK ENGINE &#183; GO</text>
+  <line x1="52" y1="62" x2="452" y2="62" stroke="%s" stroke-width="1"/>
+
+  <text class="mono" x="52" y="96" font-size="10.5" fill="%s" letter-spacing="1">CURRENT STREAK</text>
+  <text class="mono" x="452" y="96" font-size="16" font-weight="700" fill="%s" text-anchor="end">%d DAYS</text>
+  <text class="mono" x="52" y="114" font-size="9.5" fill="%s">%s</text>
+
+  <text class="mono" x="52" y="150" font-size="10.5" fill="%s" letter-spacing="1">LONGEST STREAK</text>
+  <text class="mono" x="452" y="150" font-size="16" font-weight="700" fill="%s" text-anchor="end">%d DAYS</text>
+  <text class="mono" x="52" y="168" font-size="9.5" fill="%s">%s</text>
+
+  <text class="mono" x="52" y="204" font-size="10.5" fill="%s" letter-spacing="1">PEAK SINGLE DAY</text>
+  <text class="mono" x="452" y="204" font-size="14" font-weight="700" fill="%s" text-anchor="end">%d (%s)</text>
+
+  <text class="mono" x="52" y="240" font-size="10.5" fill="%s" letter-spacing="1">DAILY AVERAGE</text>
+  <text class="mono" x="452" y="240" font-size="14" font-weight="700" fill="%s" text-anchor="end">%.2f / DAY</text>
+
+  <text class="mono" x="548" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="%s">WEEKDAY CADENCE</text>
+  <line x1="548" y1="62" x2="948" y2="62" stroke="%s" stroke-width="1"/>
+  %s
+</svg>`,
+		monoFont, t.Rule,
+		t.Ink, t.Rule,
+		t.Bone, t.Ink, m.CurrentStreak, t.Dim, esc(m.CurrentRange),
+		t.Bone, t.Bone, m.LongestStreak, t.Dim, esc(m.LongestRange),
+		t.Bone, t.Bone, m.BestDay, esc(m.BestDate),
+		t.Bone, t.Accent, m.AvgPerDay,
+		t.Ink, t.Rule,
+		strings.TrimSpace(wdBars.String()))
+}
+
+func radarImpactSvg(t Theme, stats Stats) string {
+	langs := stats.Languages
+	if len(langs) < 3 {
+		langs = defaultStats.Languages
+	}
+	if len(langs) > 5 {
+		langs = langs[:5]
+	}
+	maxPct := 1
+	for _, l := range langs {
+		if l.Pct > maxPct {
+			maxPct = l.Pct
+		}
+	}
+
+	const cx, cy = 250.0, 166.0
+	const maxR = 76.0
+	angle0 := -math.Pi / 2.0
+
+	var rings strings.Builder
+	for _, scale := range []float64{0.33, 0.66, 1.0} {
+		var pts []string
+		for i := range langs {
+			a := angle0 + float64(i)*2.0*math.Pi/float64(len(langs))
+			pts = append(pts, fmt.Sprintf("%.1f,%.1f", cx+math.Cos(a)*maxR*scale, cy+math.Sin(a)*maxR*scale))
+		}
+		fmt.Fprintf(&rings, `<polygon points="%s" fill="none" stroke="%s" stroke-width="0.9"/>`+"\n  ", strings.Join(pts, " "), t.Rule)
+	}
+
+	var axes strings.Builder
+	var dataPts []string
+	for i, l := range langs {
+		a := angle0 + float64(i)*2.0*math.Pi/float64(len(langs))
+		x2 := cx + math.Cos(a)*maxR
+		y2 := cy + math.Sin(a)*maxR
+		lx := cx + math.Cos(a)*(maxR+18)
+		ly := cy + math.Sin(a)*(maxR+16) + 3
+		anchor := "middle"
+		if math.Cos(a) > 0.2 {
+			anchor = "start"
+		} else if math.Cos(a) < -0.2 {
+			anchor = "end"
+		}
+		fmt.Fprintf(&axes, `<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="0.9"/>
+  <text class="mono" x="%.1f" y="%.1f" font-size="9.5" fill="%s" text-anchor="%s">%s %d%%</text>`+"\n  ",
+			cx, cy, x2, y2, t.Rule, lx, ly, t.Bone, anchor, esc(strings.ToUpper(l.Name)), l.Pct)
+
+		r := math.Max(18.0, float64(l.Pct)/float64(maxPct)*maxR)
+		dataPts = append(dataPts, fmt.Sprintf("%.1f,%.1f", cx+math.Cos(a)*r, cy+math.Sin(a)*r))
+	}
+
+	return fmt.Sprintf(`<svg viewBox="0 0 1000 288" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Language radar polygon and GitHub engineering impact matrix">
+  <style>
+    .mono { font-family: %s; }
+    .panel { fill: none; stroke: %s; stroke-width: 1; }
+  </style>
+
+  <rect class="panel" x="24" y="16" width="456" height="256" rx="2"/>
+  <rect class="panel" x="520" y="16" width="456" height="256" rx="2"/>
+
+  <text class="mono" x="52" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="%s">LANGUAGE RADAR</text>
+  <line x1="52" y1="62" x2="452" y2="62" stroke="%s" stroke-width="1"/>
+  %s
+  %s
+  <polygon points="%s" fill="%s" fill-opacity="0.16" stroke="%s" stroke-width="1.8"/>
+
+  <text class="mono" x="548" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="%s">ENGINEERING IMPACT</text>
+  <line x1="548" y1="62" x2="948" y2="62" stroke="%s" stroke-width="1"/>
+
+  <text class="mono" x="548" y="102" font-size="11" fill="%s" letter-spacing="1">STARS EARNED</text><text class="mono" x="948" y="102" font-size="13" font-weight="700" fill="%s" text-anchor="end">%d</text>
+  <text class="mono" x="548" y="138" font-size="11" fill="%s" letter-spacing="1">PULL REQUESTS</text><text class="mono" x="948" y="138" font-size="13" font-weight="700" fill="%s" text-anchor="end">%d</text>
+  <text class="mono" x="548" y="174" font-size="11" fill="%s" letter-spacing="1">CODE REVIEWS</text><text class="mono" x="948" y="174" font-size="13" font-weight="700" fill="%s" text-anchor="end">%d</text>
+  <text class="mono" x="548" y="210" font-size="11" fill="%s" letter-spacing="1">ISSUES OPENED</text><text class="mono" x="948" y="210" font-size="13" font-weight="700" fill="%s" text-anchor="end">%d</text>
+  <text class="mono" x="548" y="246" font-size="11" fill="%s" letter-spacing="1">PUBLIC COMMITS</text><text class="mono" x="948" y="246" font-size="13" font-weight="700" fill="%s" text-anchor="end">%d</text>
+</svg>`,
+		monoFont, t.Rule,
+		t.Ink, t.Rule,
+		strings.TrimSpace(rings.String()),
+		strings.TrimSpace(axes.String()),
+		strings.Join(dataPts, " "), t.Ink, t.Ink,
+		t.Ink, t.Rule,
+		t.Bone, t.Ink, stats.TotalStars,
+		t.Bone, t.Ink, stats.TotalPRs,
+		t.Bone, t.Ink, stats.TotalReviews,
+		t.Bone, t.Ink, stats.TotalIssues,
+		t.Bone, t.Accent, stats.PublicCommits)
 }
 
 func quoteSvg(t Theme) string {
@@ -1284,6 +1559,8 @@ func generateAll(baseDir string, stats Stats) error {
 			"contribution-graph.svg": contributionGraphSvg(theme, stats),
 			"activity.svg":           activitySvg(theme, stats),
 			"snake.svg":              heatmapSnakeSvg(theme, stats),
+			"streak-cadence.svg":     streakCadenceSvg(theme, stats),
+			"radar-impact.svg":       radarImpactSvg(theme, stats),
 			"quote.svg":              quoteSvg(theme),
 			"s05.svg":                sectionDivider("05", "THE ROUTE", "~/05-the-route", theme),
 			"timeline.svg":           timelineSvg(theme),
@@ -1307,5 +1584,5 @@ func main() {
 	if err := generateAll("readme-assets", stats); err != nil {
 		panic(err)
 	}
-	fmt.Printf("Generated monochrome dark/light SVGs with Go (50 files) — repos=%d, contributions=%d.\n", stats.Repos, stats.Contributions)
+	fmt.Printf("Generated monochrome dark/light SVGs with Go (54 files) — repos=%d, contributions=%d.\n", stats.Repos, stats.Contributions)
 }

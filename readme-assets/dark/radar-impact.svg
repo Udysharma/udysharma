@@ -1,0 +1,35 @@
+<svg viewBox="0 0 1000 288" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Language radar polygon and GitHub engineering impact matrix">
+  <style>
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .panel { fill: none; stroke: #444444; stroke-width: 1; }
+  </style>
+
+  <rect class="panel" x="24" y="16" width="456" height="256" rx="2"/>
+  <rect class="panel" x="520" y="16" width="456" height="256" rx="2"/>
+
+  <text class="mono" x="52" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="#FFFFFF">LANGUAGE RADAR</text>
+  <line x1="52" y1="62" x2="452" y2="62" stroke="#444444" stroke-width="1"/>
+  <polygon points="250.0,140.9 273.9,158.2 264.7,186.3 235.3,186.3 226.1,158.2" fill="none" stroke="#444444" stroke-width="0.9"/>
+  <polygon points="250.0,115.8 297.7,150.5 279.5,206.6 220.5,206.6 202.3,150.5" fill="none" stroke="#444444" stroke-width="0.9"/>
+  <polygon points="250.0,90.0 322.3,142.5 294.7,227.5 205.3,227.5 177.7,142.5" fill="none" stroke="#444444" stroke-width="0.9"/>
+  <line x1="250.0" y1="166.0" x2="250.0" y2="90.0" stroke="#444444" stroke-width="0.9"/>
+  <text class="mono" x="250.0" y="77.0" font-size="9.5" fill="#DDDDDD" text-anchor="middle">JAVASCRIPT 38%</text>
+  <line x1="250.0" y1="166.0" x2="322.3" y2="142.5" stroke="#444444" stroke-width="0.9"/>
+  <text class="mono" x="339.4" y="140.6" font-size="9.5" fill="#DDDDDD" text-anchor="start">TYPESCRIPT 31%</text>
+  <line x1="250.0" y1="166.0" x2="294.7" y2="227.5" stroke="#444444" stroke-width="0.9"/>
+  <text class="mono" x="305.3" y="243.4" font-size="9.5" fill="#DDDDDD" text-anchor="start">JAVA 15%</text>
+  <line x1="250.0" y1="166.0" x2="205.3" y2="227.5" stroke="#444444" stroke-width="0.9"/>
+  <text class="mono" x="194.7" y="243.4" font-size="9.5" fill="#DDDDDD" text-anchor="end">PYTHON 8%</text>
+  <line x1="250.0" y1="166.0" x2="177.7" y2="142.5" stroke="#444444" stroke-width="0.9"/>
+  <text class="mono" x="160.6" y="140.6" font-size="9.5" fill="#DDDDDD" text-anchor="end">HTML / CSS 8%</text>
+  <polygon points="250.0,90.0 309.0,146.8 267.6,190.3 239.4,180.6 232.9,160.4" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.8"/>
+
+  <text class="mono" x="548" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="#FFFFFF">ENGINEERING IMPACT</text>
+  <line x1="548" y1="62" x2="948" y2="62" stroke="#444444" stroke-width="1"/>
+
+  <text class="mono" x="548" y="102" font-size="11" fill="#DDDDDD" letter-spacing="1">STARS EARNED</text><text class="mono" x="948" y="102" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="end">12</text>
+  <text class="mono" x="548" y="138" font-size="11" fill="#DDDDDD" letter-spacing="1">PULL REQUESTS</text><text class="mono" x="948" y="138" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="end">28</text>
+  <text class="mono" x="548" y="174" font-size="11" fill="#DDDDDD" letter-spacing="1">CODE REVIEWS</text><text class="mono" x="948" y="174" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="end">19</text>
+  <text class="mono" x="548" y="210" font-size="11" fill="#DDDDDD" letter-spacing="1">ISSUES OPENED</text><text class="mono" x="948" y="210" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="end">14</text>
+  <text class="mono" x="548" y="246" font-size="11" fill="#DDDDDD" letter-spacing="1">PUBLIC COMMITS</text><text class="mono" x="948" y="246" font-size="13" font-weight="700" fill="#AAAAAA" text-anchor="end">95</text>
+</svg>

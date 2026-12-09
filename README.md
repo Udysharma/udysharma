@@ -20,6 +20,29 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/s01.svg"/><img src="./readme-assets/light/s01.svg" alt="01 — whoami"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/whoami.svg"/><img src="./readme-assets/light/whoami.svg" alt="About Uday Sharma"/></picture>
+
+<details>
+<summary><code>whoami.go</code> — inspect profile struct</summary>
+
+```go
+package main
+
+type Engineer struct {
+	Name    string
+	Focus   []string
+	Cloud   string
+	College string
+}
+
+var Uday = Engineer{
+	Name:    "Uday Sharma",
+	Focus:   []string{"Go Services", "Full-Stack Web", "Medical Vision AI", "AWS Cloud"},
+	Cloud:   "4x AWS Certified (ML Engineer & CloudOps Assoc.) + NASSCOM Cloud",
+	College: "KIET Group of Institutions — B.Tech CSE, India",
+}
+```
+
+</details>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/s02.svg"/><img src="./readme-assets/light/s02.svg" alt="02 — system map"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/ecosystem.svg"/><img src="./readme-assets/light/ecosystem.svg" alt="Project ecosystem"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/s03.svg"/><img src="./readme-assets/light/s03.svg" alt="03 — projects"/></picture>
@@ -35,14 +58,11 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/snake.svg"/><img src="./readme-assets/light/snake.svg" width="97%" alt="Monochrome contribution matrix and animated Go snake"/></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/streak-cadence.svg"/><img src="./readme-assets/light/streak-cadence.svg" width="97%" alt="Go-computed streak telemetry and weekday coding cadence"/></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/radar-impact.svg"/><img src="./readme-assets/light/radar-impact.svg" width="97%" alt="Language radar polygon and engineering impact matrix"/></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="./readme-assets/dark/activity.svg"/><img src="./readme-assets/light/activity.svg" width="97%" alt="Recent GitHub repository activity"/></picture>
-
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Udysharma&background=0D1117&border=444444&stroke=444444&ring=AAAAAA&fire=FFFFFF&currStreakNum=FFFFFF&sideNums=DDDDDD&currStreakLabel=AAAAAA&sideLabels=777777&dates=666666&border_radius=2" />
-  <img src="https://streak-stats.demolab.com?user=Udysharma&background=FFFFFF&border=C0C0C0&stroke=C0C0C0&ring=333333&fire=000000&currStreakNum=000000&sideNums=333333&currStreakLabel=555555&sideLabels=777777&dates=999999&border_radius=2" width="68%" alt="GitHub Streak Stats" />
-</picture>
 
 </div>
 
@@ -61,10 +81,12 @@
   <img src="https://img.shields.io/badge/FastAPI-161B22?style=flat-square&logo=fastapi&logoColor=DDDDDD" alt="FastAPI"/>
   <img src="https://img.shields.io/badge/PyTorch-161B22?style=flat-square&logo=pytorch&logoColor=DDDDDD" alt="PyTorch"/>
   <img src="https://img.shields.io/badge/PostgreSQL-161B22?style=flat-square&logo=postgresql&logoColor=DDDDDD" alt="PostgreSQL"/>
-  <img src="https://img.shields.io/badge/AWS-161B22?style=flat-square&logo=amazonwebservices&logoColor=DDDDDD" alt="AWS"/>
+  <img src="https://img.shields.io/badge/AWS-161B22?style=flat-square&logo=icloud&logoColor=DDDDDD" alt="AWS"/>
   <img src="https://img.shields.io/badge/Docker-161B22?style=flat-square&logo=docker&logoColor=DDDDDD" alt="Docker"/>
   <img src="https://img.shields.io/badge/Kubernetes-161B22?style=flat-square&logo=kubernetes&logoColor=DDDDDD" alt="Kubernetes"/>
   <img src="https://img.shields.io/badge/Linux-161B22?style=flat-square&logo=linux&logoColor=DDDDDD" alt="Linux"/>
+  <img src="https://img.shields.io/badge/Three.js-161B22?style=flat-square&logo=threedotjs&logoColor=DDDDDD" alt="Three.js"/>
+  <img src="https://img.shields.io/badge/Supabase-161B22?style=flat-square&logo=supabase&logoColor=DDDDDD" alt="Supabase"/>
 </div>
 
 <div align="center">
