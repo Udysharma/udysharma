@@ -9,20 +9,16 @@
 
   <text class="mono" x="52" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="#000000">LANGUAGE RADAR</text>
   <line x1="52" y1="62" x2="452" y2="62" stroke="#C0C0C0" stroke-width="1"/>
-  <polygon points="250.0,140.9 273.9,158.2 264.7,186.3 235.3,186.3 226.1,158.2" fill="none" stroke="#C0C0C0" stroke-width="0.9"/>
-  <polygon points="250.0,115.8 297.7,150.5 279.5,206.6 220.5,206.6 202.3,150.5" fill="none" stroke="#C0C0C0" stroke-width="0.9"/>
-  <polygon points="250.0,90.0 322.3,142.5 294.7,227.5 205.3,227.5 177.7,142.5" fill="none" stroke="#C0C0C0" stroke-width="0.9"/>
+  <polygon points="250.0,140.9 271.7,178.5 228.3,178.5" fill="none" stroke="#C0C0C0" stroke-width="0.9"/>
+  <polygon points="250.0,115.8 293.4,191.1 206.6,191.1" fill="none" stroke="#C0C0C0" stroke-width="0.9"/>
+  <polygon points="250.0,90.0 315.8,204.0 184.2,204.0" fill="none" stroke="#C0C0C0" stroke-width="0.9"/>
   <line x1="250.0" y1="166.0" x2="250.0" y2="90.0" stroke="#C0C0C0" stroke-width="0.9"/>
-  <text class="mono" x="250.0" y="77.0" font-size="9.5" fill="#333333" text-anchor="middle">JAVASCRIPT 38%</text>
-  <line x1="250.0" y1="166.0" x2="322.3" y2="142.5" stroke="#C0C0C0" stroke-width="0.9"/>
-  <text class="mono" x="339.4" y="140.6" font-size="9.5" fill="#333333" text-anchor="start">TYPESCRIPT 31%</text>
-  <line x1="250.0" y1="166.0" x2="294.7" y2="227.5" stroke="#C0C0C0" stroke-width="0.9"/>
-  <text class="mono" x="305.3" y="243.4" font-size="9.5" fill="#333333" text-anchor="start">JAVA 15%</text>
-  <line x1="250.0" y1="166.0" x2="205.3" y2="227.5" stroke="#C0C0C0" stroke-width="0.9"/>
-  <text class="mono" x="194.7" y="243.4" font-size="9.5" fill="#333333" text-anchor="end">PYTHON 8%</text>
-  <line x1="250.0" y1="166.0" x2="177.7" y2="142.5" stroke="#C0C0C0" stroke-width="0.9"/>
-  <text class="mono" x="160.6" y="140.6" font-size="9.5" fill="#333333" text-anchor="end">HTML / CSS 8%</text>
-  <polygon points="250.0,90.0 309.0,146.8 267.6,190.3 239.4,180.6 232.9,160.4" fill="#000000" fill-opacity="0.16" stroke="#000000" stroke-width="1.8"/>
+  <text class="mono" x="250.0" y="77.0" font-size="9.5" fill="#333333" text-anchor="middle">JAVASCRIPT 50%</text>
+  <line x1="250.0" y1="166.0" x2="315.8" y2="204.0" stroke="#C0C0C0" stroke-width="0.9"/>
+  <text class="mono" x="331.4" y="215.0" font-size="9.5" fill="#333333" text-anchor="start">GO 25%</text>
+  <line x1="250.0" y1="166.0" x2="184.2" y2="204.0" stroke="#C0C0C0" stroke-width="0.9"/>
+  <text class="mono" x="168.6" y="215.0" font-size="9.5" fill="#333333" text-anchor="end">JAVA 25%</text>
+  <polygon points="250.0,90.0 282.9,185.0 217.1,185.0" fill="#000000" fill-opacity="0.16" stroke="#000000" stroke-width="1.8"/>
 
   <text class="mono" x="548" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="#000000">ENGINEERING IMPACT</text>
   <line x1="548" y1="62" x2="948" y2="62" stroke="#C0C0C0" stroke-width="1"/>
@@ -31,5 +27,5 @@
   <text class="mono" x="548" y="138" font-size="11" fill="#333333" letter-spacing="1">PULL REQUESTS</text><text class="mono" x="948" y="138" font-size="13" font-weight="700" fill="#000000" text-anchor="end">4</text>
   <text class="mono" x="548" y="174" font-size="11" fill="#333333" letter-spacing="1">CODE REVIEWS</text><text class="mono" x="948" y="174" font-size="13" font-weight="700" fill="#000000" text-anchor="end">0</text>
   <text class="mono" x="548" y="210" font-size="11" fill="#333333" letter-spacing="1">ISSUES OPENED</text><text class="mono" x="948" y="210" font-size="13" font-weight="700" fill="#000000" text-anchor="end">0</text>
-  <text class="mono" x="548" y="246" font-size="11" fill="#333333" letter-spacing="1">PUBLIC COMMITS</text><text class="mono" x="948" y="246" font-size="13" font-weight="700" fill="#555555" text-anchor="end">103</text>
+  <text class="mono" x="548" y="246" font-size="11" fill="#333333" letter-spacing="1">PUBLIC COMMITS</text><text class="mono" x="948" y="246" font-size="13" font-weight="700" fill="#555555" text-anchor="end">114</text>
 </svg>

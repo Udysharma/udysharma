@@ -11,8 +11,8 @@
   <line x1="52" y1="62" x2="452" y2="62" stroke="#C0C0C0" stroke-width="1"/>
 
   <text class="mono" x="52" y="96" font-size="10.5" fill="#333333" letter-spacing="1">CURRENT STREAK</text>
-  <text class="mono" x="452" y="96" font-size="16" font-weight="700" fill="#000000" text-anchor="end">0 DAYS</text>
-  <text class="mono" x="52" y="114" font-size="9.5" fill="#999999">no active streak</text>
+  <text class="mono" x="452" y="96" font-size="16" font-weight="700" fill="#000000" text-anchor="end">1 DAYS</text>
+  <text class="mono" x="52" y="114" font-size="9.5" fill="#999999">2026-12-10 — 2026-12-10</text>
 
   <text class="mono" x="52" y="150" font-size="10.5" fill="#333333" letter-spacing="1">LONGEST STREAK</text>
   <text class="mono" x="452" y="150" font-size="16" font-weight="700" fill="#333333" text-anchor="end">14 DAYS</text>
@@ -22,7 +22,7 @@
   <text class="mono" x="452" y="204" font-size="14" font-weight="700" fill="#333333" text-anchor="end">152 (2026-12-01)</text>
 
   <text class="mono" x="52" y="240" font-size="10.5" fill="#333333" letter-spacing="1">DAILY AVERAGE</text>
-  <text class="mono" x="452" y="240" font-size="14" font-weight="700" fill="#555555" text-anchor="end">1.86 / DAY</text>
+  <text class="mono" x="452" y="240" font-size="14" font-weight="700" fill="#555555" text-anchor="end">1.89 / DAY</text>
 
   <text class="mono" x="548" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="#000000">WEEKDAY CADENCE</text>
   <line x1="548" y1="62" x2="948" y2="62" stroke="#C0C0C0" stroke-width="1"/>
@@ -40,8 +40,8 @@
     <text class="mono" x="948" y="144" font-size="10" fill="#333333" text-anchor="end">58</text>
     <text class="mono" x="548" y="168" font-size="10" fill="#777777">THU</text>
     <rect x="594" y="159" width="260" height="10" fill="none" stroke="#C0C0C0" stroke-width="0.8"/>
-    <rect x="594" y="159" width="59" height="10" fill="#333333"/>
-    <text class="mono" x="948" y="168" font-size="10" fill="#333333" text-anchor="end">51</text>
+    <rect x="594" y="159" width="72" height="10" fill="#333333"/>
+    <text class="mono" x="948" y="168" font-size="10" fill="#333333" text-anchor="end">62</text>
     <text class="mono" x="548" y="192" font-size="10" fill="#777777">FRI</text>
     <rect x="594" y="183" width="260" height="10" fill="none" stroke="#C0C0C0" stroke-width="0.8"/>
     <rect x="594" y="183" width="86" height="10" fill="#333333"/>

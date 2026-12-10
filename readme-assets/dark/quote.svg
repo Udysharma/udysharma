@@ -3,6 +3,6 @@
     .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
   </style>
   <rect x="24" y="10" width="952" height="76" rx="2" fill="#161B22" stroke="#444444" stroke-width="1"/>
-  <text class="mono" x="52" y="44" font-size="13.5" fill="#DDDDDD">&#8220;Make the change easy, then make the easy change.&#8221;</text>
-  <text class="mono" x="948" y="68" font-size="10.5" fill="#777777" letter-spacing="1.5" text-anchor="end">&#8212; Kent Beck</text>
+  <text class="mono" x="52" y="44" font-size="13.5" fill="#DDDDDD">&#8220;A little copying is better than a little dependency.&#8221;</text>
+  <text class="mono" x="948" y="68" font-size="10.5" fill="#777777" letter-spacing="1.5" text-anchor="end">&#8212; Rob Pike · Go Proverb</text>
 </svg>
