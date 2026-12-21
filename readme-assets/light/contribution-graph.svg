@@ -19,7 +19,7 @@
 
   <rect class="panel" x="24" y="16" width="952" height="274" rx="2"/>
   <text class="mono" x="52" y="48" font-size="13" font-weight="700" letter-spacing="2.5" fill="#000000">CONTRIBUTION TELEMETRY &#183; 53 WEEKS</text>
-  <text class="mono" x="948" y="48" font-size="11" letter-spacing="1.5" text-anchor="end" fill="#777777">703 YEAR CONTRIBUTIONS &#183; PEAK 152/WK</text>
+  <text class="mono" x="948" y="48" font-size="11" letter-spacing="1.5" text-anchor="end" fill="#777777">699 YEAR CONTRIBUTIONS &#183; PEAK 152/WK</text>
   <line x1="52" y1="62" x2="948" y2="62" stroke="#C0C0C0" stroke-width="1"/>
 
   <line class="grid" x1="64" y1="86" x2="944" y2="86"/>
