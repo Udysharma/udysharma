@@ -33,7 +33,7 @@ jobs:
 
       - name: Regenerate monochrome SVG assets from live stats
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_PAT || secrets.GITHUB_TOKEN }}
         run: go run ./cmd/generate
 
       - name: Commit and push updated SVGs

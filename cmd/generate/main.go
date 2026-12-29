@@ -119,10 +119,10 @@ var themes = map[string]Theme{
 		NodeBg: "#0D1117",
 		CoreBg: "#161B22",
 		Heat0:  "#161B22",
-		Heat1:  "#30363D",
-		Heat2:  "#6E7681",
-		Heat3:  "#AAAAAA",
-		Heat4:  "#FFFFFF",
+		Heat1:  "#0E4429",
+		Heat2:  "#006D32",
+		Heat3:  "#26A641",
+		Heat4:  "#39D353",
 	},
 	"light": {
 		Bone:   "#333333",
@@ -135,10 +135,10 @@ var themes = map[string]Theme{
 		NodeBg: "#FFFFFF",
 		CoreBg: "#F4F4F4",
 		Heat0:  "#EBEDF0",
-		Heat1:  "#C6CDD5",
-		Heat2:  "#8B949E",
-		Heat3:  "#484F58",
-		Heat4:  "#111111",
+		Heat1:  "#9BE9A8",
+		Heat2:  "#40C463",
+		Heat3:  "#30A14E",
+		Heat4:  "#216E39",
 	},
 }
 
@@ -842,6 +842,15 @@ func heatmapSnakeSvg(t Theme, stats Stats) string {
 	startX := 60.0
 	startY := 72.0
 
+	maxDay := 1
+	for _, w := range weeks {
+		for _, cnt := range w.Days {
+			if cnt > maxDay {
+				maxDay = cnt
+			}
+		}
+	}
+
 	var cells strings.Builder
 	var snakePath strings.Builder
 	first := true
@@ -858,15 +867,18 @@ func heatmapSnakeSvg(t Theme, stats Stats) string {
 				cnt = days[dIdx]
 			}
 			fill := t.Heat0
-			switch {
-			case cnt >= 12:
-				fill = t.Heat4
-			case cnt >= 6:
-				fill = t.Heat3
-			case cnt >= 3:
-				fill = t.Heat2
-			case cnt >= 1:
-				fill = t.Heat1
+			if cnt > 0 {
+				ratio := float64(cnt) / float64(maxDay)
+				switch {
+				case ratio >= 0.75:
+					fill = t.Heat4
+				case ratio >= 0.50:
+					fill = t.Heat3
+				case ratio >= 0.25:
+					fill = t.Heat2
+				default:
+					fill = t.Heat1
+				}
 			}
 			x := int(startX) + wIdx*step
 			y := int(startY) + dIdx*step
