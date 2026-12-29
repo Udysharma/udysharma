@@ -15,7 +15,7 @@
   <rect x="18" y="14" width="964" height="218" rx="14" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
   <rect x="44" y="14" width="160" height="3.5" rx="1.75" fill="url(#snAccent)"/>
   <text class="sans" x="52" y="45" font-size="14" font-weight="700" letter-spacing="0.4" fill="#F0F6FC">CONTRIBUTION MATRIX &#183; LIVE SNAKE</text>
-  <text class="mono" x="948" y="45" font-size="10.5" fill="#8B949E" text-anchor="end">2,483 TOTAL &#183; 52 WEEKS</text>
+  <text class="mono" x="948" y="45" font-size="10.5" fill="#8B949E" text-anchor="end">2,484 TOTAL &#183; 52 WEEKS</text>
   <line x1="52" y1="57" x2="948" y2="57" stroke="#30363D" stroke-width="1"/>
   <rect x="60" y="72" width="13" height="13" rx="2" fill="#161B22"/>
     <rect x="60" y="89" width="13" height="13" rx="2" fill="#161B22"/>
@@ -187,7 +187,7 @@
     <rect x="451" y="174" width="13" height="13" rx="2" fill="#161B22"/>
     <rect x="468" y="72" width="13" height="13" rx="2" fill="#0E4429"/>
     <rect x="468" y="89" width="13" height="13" rx="2" fill="#0E4429"/>
-    <rect x="468" y="106" width="13" height="13" rx="2" fill="#161B22"/>
+    <rect x="468" y="106" width="13" height="13" rx="2" fill="#0E4429"/>
     <rect x="468" y="123" width="13" height="13" rx="2" fill="#0E4429"/>
     <rect x="468" y="140" width="13" height="13" rx="2" fill="#0E4429"/>
     <rect x="468" y="157" width="13" height="13" rx="2" fill="#0E4429"/>
@@ -211,7 +211,7 @@
     <rect x="519" y="106" width="13" height="13" rx="2" fill="#161B22"/>
     <rect x="519" y="123" width="13" height="13" rx="2" fill="#161B22"/>
     <rect x="519" y="140" width="13" height="13" rx="2" fill="#161B22"/>
-    <rect x="519" y="157" width="13" height="13" rx="2" fill="#161B22"/>
+    <rect x="519" y="157" width="13" height="13" rx="2" fill="#0E4429"/>
     <rect x="519" y="174" width="13" height="13" rx="2" fill="#0E4429"/>
     <rect x="536" y="72" width="13" height="13" rx="2" fill="#161B22"/>
     <rect x="536" y="89" width="13" height="13" rx="2" fill="#161B22"/>
@@ -368,7 +368,7 @@
     <rect x="893" y="157" width="13" height="13" rx="2" fill="#0E4429"/>
     <rect x="893" y="174" width="13" height="13" rx="2" fill="#161B22"/>
     <rect x="910" y="72" width="13" height="13" rx="2" fill="#161B22"/>
-    <rect x="910" y="89" width="13" height="13" rx="2" fill="#161B22"/>
+    <rect x="910" y="89" width="13" height="13" rx="2" fill="#0E4429"/>
     <rect x="910" y="106" width="13" height="13" rx="2" fill="#0E4429"/>
     <rect x="910" y="123" width="13" height="13" rx="2" fill="#0E4429"/>
     <rect x="910" y="140" width="13" height="13" rx="2" fill="#161B22"/>

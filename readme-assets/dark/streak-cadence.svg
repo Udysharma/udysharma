@@ -46,29 +46,29 @@
   <text class="mono" x="548" y="102" font-size="10.5" font-weight="600" fill="#8B949E">MON</text>
     <rect x="594" y="93" width="280" height="10" rx="5" fill="#161B22" stroke="#30363D" stroke-width="0.6"/>
     <rect x="594" y="93" width="221" height="10" rx="5" fill="#58A6FF"/>
-    <text class="mono" x="946" y="102" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">421</text>
+    <text class="mono" x="946" y="102" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">422</text>
     <text class="mono" x="548" y="126" font-size="10.5" font-weight="600" fill="#8B949E">TUE</text>
     <rect x="594" y="117" width="280" height="10" rx="5" fill="#161B22" stroke="#30363D" stroke-width="0.6"/>
     <rect x="594" y="117" width="280" height="10" rx="5" fill="#39D353"/>
-    <text class="mono" x="946" y="126" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">533</text>
+    <text class="mono" x="946" y="126" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">534</text>
     <text class="mono" x="548" y="150" font-size="10.5" font-weight="600" fill="#8B949E">WED</text>
     <rect x="594" y="141" width="280" height="10" rx="5" fill="#161B22" stroke="#30363D" stroke-width="0.6"/>
-    <rect x="594" y="141" width="205" height="10" rx="5" fill="#58A6FF"/>
-    <text class="mono" x="946" y="150" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">390</text>
+    <rect x="594" y="141" width="204" height="10" rx="5" fill="#58A6FF"/>
+    <text class="mono" x="946" y="150" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">389</text>
     <text class="mono" x="548" y="174" font-size="10.5" font-weight="600" fill="#8B949E">THU</text>
     <rect x="594" y="165" width="280" height="10" rx="5" fill="#161B22" stroke="#30363D" stroke-width="0.6"/>
     <rect x="594" y="165" width="200" height="10" rx="5" fill="#58A6FF"/>
-    <text class="mono" x="946" y="174" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">380</text>
+    <text class="mono" x="946" y="174" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">381</text>
     <text class="mono" x="548" y="198" font-size="10.5" font-weight="600" fill="#8B949E">FRI</text>
     <rect x="594" y="189" width="280" height="10" rx="5" fill="#161B22" stroke="#30363D" stroke-width="0.6"/>
-    <rect x="594" y="189" width="205" height="10" rx="5" fill="#58A6FF"/>
+    <rect x="594" y="189" width="204" height="10" rx="5" fill="#58A6FF"/>
     <text class="mono" x="946" y="198" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">390</text>
     <text class="mono" x="548" y="222" font-size="10.5" font-weight="600" fill="#8B949E">SAT</text>
     <rect x="594" y="213" width="280" height="10" rx="5" fill="#161B22" stroke="#30363D" stroke-width="0.6"/>
     <rect x="594" y="213" width="88" height="10" rx="5" fill="#58A6FF"/>
-    <text class="mono" x="946" y="222" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">168</text>
+    <text class="mono" x="946" y="222" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">167</text>
     <text class="mono" x="548" y="246" font-size="10.5" font-weight="600" fill="#8B949E">SUN</text>
     <rect x="594" y="237" width="280" height="10" rx="5" fill="#161B22" stroke="#30363D" stroke-width="0.6"/>
-    <rect x="594" y="237" width="106" height="10" rx="5" fill="#58A6FF"/>
+    <rect x="594" y="237" width="105" height="10" rx="5" fill="#58A6FF"/>
     <text class="mono" x="946" y="246" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">201</text>
 </svg>
