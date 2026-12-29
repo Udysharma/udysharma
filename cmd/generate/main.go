@@ -729,61 +729,151 @@ func telemetrySvg(t Theme, stats Stats) string {
 		t.Accent, stats.Contributions, t.Muted)
 }
 
+func formatIntComma(n int) string {
+	s := fmt.Sprintf("%d", n)
+	if n < 0 || len(s) <= 3 {
+		return s
+	}
+	var out strings.Builder
+	rem := len(s) % 3
+	if rem > 0 {
+		out.WriteString(s[:rem])
+		if len(s) > rem {
+			out.WriteByte(',')
+		}
+	}
+	for i := rem; i < len(s); i += 3 {
+		if i > rem {
+			out.WriteByte(',')
+		}
+		out.WriteString(s[i : i+3])
+	}
+	return out.String()
+}
+
+func dayWord(n int) string {
+	if n == 1 {
+		return "DAY"
+	}
+	return "DAYS"
+}
+
+func isDarkTheme(t Theme) bool {
+	return strings.EqualFold(t.NodeBg, "#0D1117")
+}
+
 func githubStatsSvg(t Theme, stats Stats) string {
+	dark := isDarkTheme(t)
+	cardBg, trackBg, border, titleCol, labelCol, valCol := "#0D1117", "#161B22", "#30363D", "#F0F6FC", "#8B949E", "#E6EDF3"
+	green, blue, amber := "#39D353", "#58A6FF", "#F59E0B"
+	langColors := []string{"#F59E0B", "#58A6FF", "#39D353", "#A371F7", "#F778BA"}
+	if !dark {
+		cardBg, trackBg, border, titleCol, labelCol, valCol = "#FFFFFF", "#F6F8FA", "#D0D7DE", "#1F2328", "#656D76", "#1F2328"
+		green, blue, amber = "#1A7F37", "#0969DA", "#B45309"
+		langColors = []string{"#B45309", "#0969DA", "#1A7F37", "#8250DF", "#BF3989"}
+	}
+
 	langs := stats.Languages
 	if len(langs) > 5 {
 		langs = langs[:5]
 	}
 	var langBars strings.Builder
 	for i, l := range langs {
-		y := 105 + i*36
-		w := int(math.Round(float64(l.Pct) / 55.0 * 270.0))
-		if w < 24 {
-			w = 24
+		y := 112 + i*38
+		pct := l.Pct
+		if pct < 0 {
+			pct = 0
 		}
-		if w > 270 {
-			w = 270
+		if pct > 100 {
+			pct = 100
 		}
-		growCls := "fill grow"
+		w := int(math.Round(float64(pct) / 100.0 * 240.0))
+		if w < 18 && pct > 0 {
+			w = 18
+		}
+		if w > 240 {
+			w = 240
+		}
+		col := langColors[i%len(langColors)]
+		growCls := "grow"
 		if i > 0 {
-			growCls = fmt.Sprintf("fill grow g%d", i+1)
+			growCls = fmt.Sprintf("grow g%d", i+1)
 		}
-		fmt.Fprintf(&langBars, `<text x="548" y="%d" font-size="10" fill="%s">%s</text><rect class="bar" x="660" y="%d" width="270" height="12"/><rect class="%s" x="660" y="%d" width="%d" height="12"/>`+"\n    ",
-			y, t.Bone, esc(strings.ToUpper(l.Name)), y-11, growCls, y-11, w)
+		fmt.Fprintf(&langBars, `<text x="548" y="%d" font-size="11.5" font-weight="600" fill="%s">%s</text>
+    <rect x="656" y="%d" width="240" height="10" rx="5" fill="%s" stroke="%s" stroke-width="0.6"/>
+    <rect class="%s" x="656" y="%d" width="%d" height="10" rx="5" fill="%s"/>
+    <text x="946" y="%d" font-size="11.5" font-weight="700" fill="%s" text-anchor="end">%d%%</text>`+"\n    ",
+			y, valCol, esc(l.Name),
+			y-9, trackBg, border,
+			growCls, y-9, w, col,
+			y, labelCol, pct)
 	}
 
 	return fmt.Sprintf(`<svg viewBox="0 0 1000 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub statistics and repository languages">
+  <defs>
+    <linearGradient id="gsAccent" x1="0%%" y1="0%%" x2="100%%" y2="0%%">
+      <stop offset="0%%" stop-color="%s"/>
+      <stop offset="50%%" stop-color="%s"/>
+      <stop offset="100%%" stop-color="%s"/>
+    </linearGradient>
+  </defs>
   <style>
-    .mono { font-family: %s; fill: %s; }
-    .panel,.rule,.bar { fill: none; stroke: %s; stroke-width: 1; }
-    .fill { fill: %s; }
-    .grow { transform: scaleX(0); transform-origin: left; animation: grow .8s cubic-bezier(.2,.7,.2,1) forwards; }
-    .g2{animation-delay:.1s}.g3{animation-delay:.2s}.g4{animation-delay:.3s}.g5{animation-delay:.4s}
+    .mono { font-family: %s; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .grow { transform: scaleX(0); transform-origin: 656px 0; animation: grow .85s cubic-bezier(.2,.7,.2,1) forwards; }
+    .g2{animation-delay:.08s}.g3{animation-delay:.16s}.g4{animation-delay:.24s}.g5{animation-delay:.32s}
     @keyframes grow { to { transform: scaleX(1); } }
     @media (prefers-reduced-motion:reduce) { .grow { animation: none; transform: scaleX(1); } }
   </style>
-  <rect class="panel" x="24" y="20" width="456" height="270" rx="2"/>
-  <rect class="panel" x="520" y="20" width="456" height="270" rx="2"/>
 
-  <g class="mono">
-    <text x="52" y="58" font-size="15" font-weight="700" letter-spacing="2">GITHUB STATS</text>
-    <line class="rule" x1="52" y1="72" x2="452" y2="72"/>
-    <text x="52" y="110" font-size="11" letter-spacing="1" fill="%s">PUBLIC REPOSITORIES</text><text x="436" y="110" font-size="13" text-anchor="end">%d</text>
-    <text x="52" y="146" font-size="11" letter-spacing="1" fill="%s">YEAR CONTRIBUTIONS</text><text x="436" y="146" font-size="13" text-anchor="end">%d</text>
-    <text x="52" y="182" font-size="11" letter-spacing="1" fill="%s">PUBLIC COMMITS</text><text x="436" y="182" font-size="13" text-anchor="end">%d</text>
-    <text x="52" y="218" font-size="11" letter-spacing="1" fill="%s">AWS CERTIFICATIONS</text><text x="436" y="218" font-size="13" text-anchor="end">4</text>
-    <text x="52" y="254" font-size="11" letter-spacing="1" fill="%s">PROJECTS SHIPPED</text><text x="436" y="254" font-size="13" text-anchor="end">15+</text>
+  <rect x="18" y="16" width="474" height="278" rx="14" fill="%s" stroke="%s" stroke-width="1.2"/>
+  <rect x="508" y="16" width="474" height="278" rx="14" fill="%s" stroke="%s" stroke-width="1.2"/>
+  <rect x="44" y="16" width="120" height="3.5" rx="1.75" fill="url(#gsAccent)"/>
+  <rect x="534" y="16" width="120" height="3.5" rx="1.75" fill="url(#gsAccent)"/>
 
-    <text x="548" y="58" font-size="15" font-weight="700" letter-spacing="2">LANGUAGES BY REPOSITORY</text>
-    <line class="rule" x1="548" y1="72" x2="948" y2="72"/>
+  <text class="sans" x="50" y="54" font-size="14" font-weight="700" letter-spacing="0.4" fill="%s">GITHUB OVERVIEW</text>
+  <text class="mono" x="462" y="54" font-size="10.5" fill="%s" text-anchor="end">LIVE GRAPHQL</text>
+  <line x1="50" y1="68" x2="462" y2="68" stroke="%s" stroke-width="1"/>
+
+  <g class="sans">
+    <rect x="50" y="88" width="196" height="84" rx="10" fill="%s" stroke="%s" stroke-width="0.9"/>
+    <text x="66" y="114" font-size="10.5" font-weight="600" fill="%s" letter-spacing="0.7">YEAR CONTRIBUTIONS</text>
+    <text x="66" y="152" font-size="30" font-weight="800" fill="%s">%s</text>
+
+    <rect x="266" y="88" width="196" height="84" rx="10" fill="%s" stroke="%s" stroke-width="0.9"/>
+    <text x="282" y="114" font-size="10.5" font-weight="600" fill="%s" letter-spacing="0.7">COMMIT CONTRIBUTIONS</text>
+    <text x="282" y="152" font-size="30" font-weight="800" fill="%s">%s</text>
+
+    <rect x="50" y="188" width="128" height="80" rx="10" fill="%s" stroke="%s" stroke-width="0.9"/>
+    <text x="66" y="213" font-size="10" font-weight="600" fill="%s" letter-spacing="0.7">TOTAL REPOS</text>
+    <text x="66" y="248" font-size="25" font-weight="800" fill="%s">%d</text>
+
+    <rect x="192" y="188" width="128" height="80" rx="10" fill="%s" stroke="%s" stroke-width="0.9"/>
+    <text x="208" y="213" font-size="10" font-weight="600" fill="%s" letter-spacing="0.7">AWS CERTS</text>
+    <text x="208" y="248" font-size="25" font-weight="800" fill="%s">4x</text>
+
+    <rect x="334" y="188" width="128" height="80" rx="10" fill="%s" stroke="%s" stroke-width="0.9"/>
+    <text x="350" y="213" font-size="10" font-weight="600" fill="%s" letter-spacing="0.7">SHIPPED</text>
+    <text x="350" y="248" font-size="25" font-weight="800" fill="%s">15+</text>
+  </g>
+
+  <text class="sans" x="548" y="54" font-size="14" font-weight="700" letter-spacing="0.4" fill="%s">TOP LANGUAGES</text>
+  <text class="mono" x="946" y="54" font-size="10.5" fill="%s" text-anchor="end">BY REPO</text>
+  <line x1="548" y1="68" x2="946" y2="68" stroke="%s" stroke-width="1"/>
+  <g class="sans">
     %s
   </g>
 </svg>`,
-		monoFont, t.Ink, t.Rule, t.Ink,
-		t.Bone, stats.Repos,
-		t.Bone, stats.Contributions,
-		t.Bone, stats.PublicCommits,
-		t.Bone, t.Bone,
+		green, blue, amber,
+		monoFont,
+		cardBg, border, cardBg, border,
+		titleCol, labelCol, border,
+		trackBg, border, labelCol, green, formatIntComma(stats.Contributions),
+		trackBg, border, labelCol, blue, formatIntComma(stats.PublicCommits),
+		trackBg, border, labelCol, valCol, stats.Repos,
+		trackBg, border, labelCol, amber,
+		trackBg, border, labelCol, valCol,
+		titleCol, labelCol, border,
 		strings.TrimSpace(langBars.String()))
 }
 
@@ -905,21 +995,43 @@ func heatmapSnakeSvg(t Theme, stats Stats) string {
 		}
 	}
 
-	return fmt.Sprintf(`<svg viewBox="0 0 1000 232" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monochrome contribution grid and animated snake generated in Go">
+	dark := isDarkTheme(t)
+	cardBg, border, titleCol, labelCol, snakeCol := "#0D1117", "#30363D", "#F0F6FC", "#8B949E", "#58A6FF"
+	if !dark {
+		cardBg, border, titleCol, labelCol, snakeCol = "#FFFFFF", "#D0D7DE", "#1F2328", "#656D76", "#0969DA"
+	}
+
+	return fmt.Sprintf(`<svg viewBox="0 0 1000 246" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live GitHub contribution matrix and animated Go snake">
+  <defs>
+    <linearGradient id="snAccent" x1="0%%" y1="0%%" x2="100%%" y2="0%%">
+      <stop offset="0%%" stop-color="%s"/>
+      <stop offset="100%%" stop-color="%s"/>
+    </linearGradient>
+  </defs>
   <style>
     .mono { font-family: %s; }
-    .panel { fill: none; stroke: %s; stroke-width: 1; }
-    .snake { stroke: %s; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 110 6200; animation: slither 14s linear infinite; opacity: 0.92; }
-    @keyframes slither { from { stroke-dashoffset: 6310; } to { stroke-dashoffset: 0; } }
-    @media (prefers-reduced-motion: reduce) { .snake { animation: none; stroke-dasharray: none; opacity: 0.25; } }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .snake { stroke: %s; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 120 6200; animation: slither 14s linear infinite; opacity: 0.95; }
+    @keyframes slither { from { stroke-dashoffset: 6320; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .snake { animation: none; stroke-dasharray: none; opacity: 0.3; } }
   </style>
-  <rect class="panel" x="24" y="14" width="952" height="204" rx="2"/>
-  <text class="mono" x="52" y="44" font-size="12.5" font-weight="700" letter-spacing="2.2" fill="%s">CONTRIBUTION MATRIX &#183; GO SNAKE</text>
-  <text class="mono" x="948" y="44" font-size="10.5" letter-spacing="1.5" fill="%s" text-anchor="end">PURE GO RENDERER · %d WEEKS</text>
-  <line x1="52" y1="56" x2="948" y2="56" stroke="%s" stroke-width="1"/>
+  <rect x="18" y="14" width="964" height="218" rx="14" fill="%s" stroke="%s" stroke-width="1.2"/>
+  <rect x="44" y="14" width="160" height="3.5" rx="1.75" fill="url(#snAccent)"/>
+  <text class="sans" x="52" y="45" font-size="14" font-weight="700" letter-spacing="0.4" fill="%s">CONTRIBUTION MATRIX &#183; LIVE SNAKE</text>
+  <text class="mono" x="948" y="45" font-size="10.5" fill="%s" text-anchor="end">%s TOTAL &#183; %d WEEKS</text>
+  <line x1="52" y1="57" x2="948" y2="57" stroke="%s" stroke-width="1"/>
   %s
   <path class="snake" d="%s"/>
-</svg>`, monoFont, t.Rule, t.Ink, t.Ink, t.Muted, len(weeks), t.Rule, strings.TrimSpace(cells.String()), snakePath.String())
+  <g transform="translate(808, 203)">
+    <text class="mono" x="0" y="9" font-size="9.5" fill="%s">Less</text>
+    <rect x="30" y="0" width="10" height="10" rx="2" fill="%s"/>
+    <rect x="44" y="0" width="10" height="10" rx="2" fill="%s"/>
+    <rect x="58" y="0" width="10" height="10" rx="2" fill="%s"/>
+    <rect x="72" y="0" width="10" height="10" rx="2" fill="%s"/>
+    <rect x="86" y="0" width="10" height="10" rx="2" fill="%s"/>
+    <text class="mono" x="103" y="9" font-size="9.5" fill="%s">More</text>
+  </g>
+</svg>`, t.Heat4, snakeCol, monoFont, snakeCol, cardBg, border, titleCol, labelCol, formatIntComma(stats.Contributions), len(weeks), border, strings.TrimSpace(cells.String()), snakePath.String(), labelCol, t.Heat0, t.Heat1, t.Heat2, t.Heat3, t.Heat4, labelCol)
 }
 
 type cadenceMetrics struct {
@@ -1006,6 +1118,13 @@ func computeStreakAndCadence(stats Stats) cadenceMetrics {
 
 func streakCadenceSvg(t Theme, stats Stats) string {
 	m := computeStreakAndCadence(stats)
+	dark := isDarkTheme(t)
+	cardBg, trackBg, border, titleCol, labelCol, valCol := "#0D1117", "#161B22", "#30363D", "#F0F6FC", "#8B949E", "#E6EDF3"
+	green, blue, amber := "#39D353", "#58A6FF", "#F59E0B"
+	if !dark {
+		cardBg, trackBg, border, titleCol, labelCol, valCol = "#FFFFFF", "#F6F8FA", "#D0D7DE", "#1F2328", "#656D76", "#1F2328"
+		green, blue, amber = "#1A7F37", "#0969DA", "#B45309"
+	}
 
 	order := []int{1, 2, 3, 4, 5, 6, 0} // Mon..Sun
 	labels := []string{"MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"}
@@ -1019,62 +1138,81 @@ func streakCadenceSvg(t Theme, stats Stats) string {
 	var wdBars strings.Builder
 	for i, idx := range order {
 		val := m.Weekdays[idx]
-		y := 96 + i*24
-		w := int(math.Round(float64(val) / float64(maxWd) * 260.0))
+		y := 102 + i*24
+		w := int(math.Round(float64(val) / float64(maxWd) * 280.0))
 		if w < 10 && val > 0 {
 			w = 10
 		}
-		fill := t.Bone
+		fill := blue
 		if val == maxWd {
-			fill = t.Ink
+			fill = green
 		}
-		fmt.Fprintf(&wdBars, `<text class="mono" x="548" y="%d" font-size="10" fill="%s">%s</text>
-    <rect x="594" y="%d" width="260" height="10" fill="none" stroke="%s" stroke-width="0.8"/>
-    <rect x="594" y="%d" width="%d" height="10" fill="%s"/>
-    <text class="mono" x="948" y="%d" font-size="10" fill="%s" text-anchor="end">%d</text>`+"\n    ",
-			y, t.Muted, labels[i],
-			y-9, t.Rule,
+		fmt.Fprintf(&wdBars, `<text class="mono" x="548" y="%d" font-size="10.5" font-weight="600" fill="%s">%s</text>
+    <rect x="594" y="%d" width="280" height="10" rx="5" fill="%s" stroke="%s" stroke-width="0.6"/>
+    <rect x="594" y="%d" width="%d" height="10" rx="5" fill="%s"/>
+    <text class="mono" x="946" y="%d" font-size="10.5" font-weight="700" fill="%s" text-anchor="end">%d</text>`+"\n    ",
+			y, labelCol, labels[i],
+			y-9, trackBg, border,
 			y-9, w, fill,
-			y, t.Bone, val)
+			y, valCol, val)
 	}
 
 	return fmt.Sprintf(`<svg viewBox="0 0 1000 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Go-computed streak telemetry and weekday coding cadence">
+  <defs>
+    <linearGradient id="stAccent" x1="0%%" y1="0%%" x2="100%%" y2="0%%">
+      <stop offset="0%%" stop-color="%s"/>
+      <stop offset="50%%" stop-color="%s"/>
+      <stop offset="100%%" stop-color="%s"/>
+    </linearGradient>
+  </defs>
   <style>
     .mono { font-family: %s; }
-    .panel { fill: none; stroke: %s; stroke-width: 1; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
   </style>
 
-  <rect class="panel" x="24" y="16" width="456" height="248" rx="2"/>
-  <rect class="panel" x="520" y="16" width="456" height="248" rx="2"/>
+  <rect x="18" y="16" width="474" height="248" rx="14" fill="%s" stroke="%s" stroke-width="1.2"/>
+  <rect x="508" y="16" width="474" height="248" rx="14" fill="%s" stroke="%s" stroke-width="1.2"/>
+  <rect x="44" y="16" width="120" height="3.5" rx="1.75" fill="url(#stAccent)"/>
+  <rect x="534" y="16" width="120" height="3.5" rx="1.75" fill="url(#stAccent)"/>
 
-  <text class="mono" x="52" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="%s">STREAK ENGINE &#183; GO</text>
-  <line x1="52" y1="62" x2="452" y2="62" stroke="%s" stroke-width="1"/>
+  <text class="sans" x="50" y="50" font-size="14" font-weight="700" letter-spacing="0.4" fill="%s">STREAK ENGINE</text>
+  <text class="mono" x="462" y="50" font-size="10.5" fill="%s" text-anchor="end">PURE GO</text>
+  <line x1="50" y1="64" x2="462" y2="64" stroke="%s" stroke-width="1"/>
 
-  <text class="mono" x="52" y="96" font-size="10.5" fill="%s" letter-spacing="1">CURRENT STREAK</text>
-  <text class="mono" x="452" y="96" font-size="16" font-weight="700" fill="%s" text-anchor="end">%d DAYS</text>
-  <text class="mono" x="52" y="114" font-size="9.5" fill="%s">%s</text>
+  <g class="sans">
+    <rect x="50" y="82" width="196" height="90" rx="10" fill="%s" stroke="%s" stroke-width="0.9"/>
+    <text x="66" y="106" font-size="10" font-weight="600" fill="%s" letter-spacing="0.7">CURRENT STREAK</text>
+    <text x="66" y="140" font-size="26" font-weight="800" fill="%s">%d %s</text>
+    <text class="mono" x="66" y="160" font-size="9.5" fill="%s">%s</text>
 
-  <text class="mono" x="52" y="150" font-size="10.5" fill="%s" letter-spacing="1">LONGEST STREAK</text>
-  <text class="mono" x="452" y="150" font-size="16" font-weight="700" fill="%s" text-anchor="end">%d DAYS</text>
-  <text class="mono" x="52" y="168" font-size="9.5" fill="%s">%s</text>
+    <rect x="266" y="82" width="196" height="90" rx="10" fill="%s" stroke="%s" stroke-width="0.9"/>
+    <text x="282" y="106" font-size="10" font-weight="600" fill="%s" letter-spacing="0.7">LONGEST STREAK</text>
+    <text x="282" y="140" font-size="26" font-weight="800" fill="%s">%d %s</text>
+    <text class="mono" x="282" y="160" font-size="9.5" fill="%s">%s</text>
 
-  <text class="mono" x="52" y="204" font-size="10.5" fill="%s" letter-spacing="1">PEAK SINGLE DAY</text>
-  <text class="mono" x="452" y="204" font-size="14" font-weight="700" fill="%s" text-anchor="end">%d (%s)</text>
+    <rect x="50" y="186" width="236" height="58" rx="10" fill="%s" stroke="%s" stroke-width="0.9"/>
+    <text x="66" y="208" font-size="10" font-weight="600" fill="%s" letter-spacing="0.7">PEAK SINGLE DAY</text>
+    <text x="66" y="232" font-size="16" font-weight="700" fill="%s">%d <tspan font-size="11" font-weight="500" fill="%s">(%s)</tspan></text>
 
-  <text class="mono" x="52" y="240" font-size="10.5" fill="%s" letter-spacing="1">DAILY AVERAGE</text>
-  <text class="mono" x="452" y="240" font-size="14" font-weight="700" fill="%s" text-anchor="end">%.2f / DAY</text>
+    <rect x="300" y="186" width="162" height="58" rx="10" fill="%s" stroke="%s" stroke-width="0.9"/>
+    <text x="316" y="208" font-size="10" font-weight="600" fill="%s" letter-spacing="0.7">DAILY AVERAGE</text>
+    <text x="316" y="232" font-size="16" font-weight="700" fill="%s">%.2f / DAY</text>
+  </g>
 
-  <text class="mono" x="548" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="%s">WEEKDAY CADENCE</text>
-  <line x1="548" y1="62" x2="948" y2="62" stroke="%s" stroke-width="1"/>
+  <text class="sans" x="548" y="50" font-size="14" font-weight="700" letter-spacing="0.4" fill="%s">WEEKDAY CADENCE</text>
+  <text class="mono" x="946" y="50" font-size="10.5" fill="%s" text-anchor="end">LAST 365D</text>
+  <line x1="548" y1="64" x2="946" y2="64" stroke="%s" stroke-width="1"/>
   %s
 </svg>`,
-		monoFont, t.Rule,
-		t.Ink, t.Rule,
-		t.Bone, t.Ink, m.CurrentStreak, t.Dim, esc(m.CurrentRange),
-		t.Bone, t.Bone, m.LongestStreak, t.Dim, esc(m.LongestRange),
-		t.Bone, t.Bone, m.BestDay, esc(m.BestDate),
-		t.Bone, t.Accent, m.AvgPerDay,
-		t.Ink, t.Rule,
+		amber, green, blue,
+		monoFont,
+		cardBg, border, cardBg, border,
+		titleCol, labelCol, border,
+		trackBg, border, labelCol, blue, m.CurrentStreak, dayWord(m.CurrentStreak), labelCol, esc(m.CurrentRange),
+		trackBg, border, labelCol, green, m.LongestStreak, dayWord(m.LongestStreak), labelCol, esc(m.LongestRange),
+		trackBg, border, labelCol, amber, m.BestDay, labelCol, esc(m.BestDate),
+		trackBg, border, labelCol, valCol, m.AvgPerDay,
+		titleCol, labelCol, border,
 		strings.TrimSpace(wdBars.String()))
 }
 

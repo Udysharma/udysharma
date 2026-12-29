@@ -1,57 +1,74 @@
 <svg viewBox="0 0 1000 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Go-computed streak telemetry and weekday coding cadence">
+  <defs>
+    <linearGradient id="stAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="50%" stop-color="#1A7F37"/>
+      <stop offset="100%" stop-color="#0969DA"/>
+    </linearGradient>
+  </defs>
   <style>
     .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-    .panel { fill: none; stroke: #C0C0C0; stroke-width: 1; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
   </style>
 
-  <rect class="panel" x="24" y="16" width="456" height="248" rx="2"/>
-  <rect class="panel" x="520" y="16" width="456" height="248" rx="2"/>
+  <rect x="18" y="16" width="474" height="248" rx="14" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.2"/>
+  <rect x="508" y="16" width="474" height="248" rx="14" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.2"/>
+  <rect x="44" y="16" width="120" height="3.5" rx="1.75" fill="url(#stAccent)"/>
+  <rect x="534" y="16" width="120" height="3.5" rx="1.75" fill="url(#stAccent)"/>
 
-  <text class="mono" x="52" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="#000000">STREAK ENGINE &#183; GO</text>
-  <line x1="52" y1="62" x2="452" y2="62" stroke="#C0C0C0" stroke-width="1"/>
+  <text class="sans" x="50" y="50" font-size="14" font-weight="700" letter-spacing="0.4" fill="#1F2328">STREAK ENGINE</text>
+  <text class="mono" x="462" y="50" font-size="10.5" fill="#656D76" text-anchor="end">PURE GO</text>
+  <line x1="50" y1="64" x2="462" y2="64" stroke="#D0D7DE" stroke-width="1"/>
 
-  <text class="mono" x="52" y="96" font-size="10.5" fill="#333333" letter-spacing="1">CURRENT STREAK</text>
-  <text class="mono" x="452" y="96" font-size="16" font-weight="700" fill="#000000" text-anchor="end">1 DAYS</text>
-  <text class="mono" x="52" y="114" font-size="9.5" fill="#999999">2026-12-29 — 2026-12-29</text>
+  <g class="sans">
+    <rect x="50" y="82" width="196" height="90" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="66" y="106" font-size="10" font-weight="600" fill="#656D76" letter-spacing="0.7">CURRENT STREAK</text>
+    <text x="66" y="140" font-size="26" font-weight="800" fill="#0969DA">1 DAY</text>
+    <text class="mono" x="66" y="160" font-size="9.5" fill="#656D76">2026-12-29 — 2026-12-29</text>
 
-  <text class="mono" x="52" y="150" font-size="10.5" fill="#333333" letter-spacing="1">LONGEST STREAK</text>
-  <text class="mono" x="452" y="150" font-size="16" font-weight="700" fill="#333333" text-anchor="end">54 DAYS</text>
-  <text class="mono" x="52" y="168" font-size="9.5" fill="#999999">2026-09-05 — 2026-10-28</text>
+    <rect x="266" y="82" width="196" height="90" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="282" y="106" font-size="10" font-weight="600" fill="#656D76" letter-spacing="0.7">LONGEST STREAK</text>
+    <text x="282" y="140" font-size="26" font-weight="800" fill="#1A7F37">54 DAYS</text>
+    <text class="mono" x="282" y="160" font-size="9.5" fill="#656D76">2026-09-05 — 2026-10-28</text>
 
-  <text class="mono" x="52" y="204" font-size="10.5" fill="#333333" letter-spacing="1">PEAK SINGLE DAY</text>
-  <text class="mono" x="452" y="204" font-size="14" font-weight="700" fill="#333333" text-anchor="end">162 (2026-12-01)</text>
+    <rect x="50" y="186" width="236" height="58" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="66" y="208" font-size="10" font-weight="600" fill="#656D76" letter-spacing="0.7">PEAK SINGLE DAY</text>
+    <text x="66" y="232" font-size="16" font-weight="700" fill="#B45309">162 <tspan font-size="11" font-weight="500" fill="#656D76">(2026-12-01)</tspan></text>
 
-  <text class="mono" x="52" y="240" font-size="10.5" fill="#333333" letter-spacing="1">DAILY AVERAGE</text>
-  <text class="mono" x="452" y="240" font-size="14" font-weight="700" fill="#555555" text-anchor="end">6.76 / DAY</text>
+    <rect x="300" y="186" width="162" height="58" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="316" y="208" font-size="10" font-weight="600" fill="#656D76" letter-spacing="0.7">DAILY AVERAGE</text>
+    <text x="316" y="232" font-size="16" font-weight="700" fill="#1F2328">6.77 / DAY</text>
+  </g>
 
-  <text class="mono" x="548" y="48" font-size="13" font-weight="700" letter-spacing="2" fill="#000000">WEEKDAY CADENCE</text>
-  <line x1="548" y1="62" x2="948" y2="62" stroke="#C0C0C0" stroke-width="1"/>
-  <text class="mono" x="548" y="96" font-size="10" fill="#777777">MON</text>
-    <rect x="594" y="87" width="260" height="10" fill="none" stroke="#C0C0C0" stroke-width="0.8"/>
-    <rect x="594" y="87" width="206" height="10" fill="#333333"/>
-    <text class="mono" x="948" y="96" font-size="10" fill="#333333" text-anchor="end">421</text>
-    <text class="mono" x="548" y="120" font-size="10" fill="#777777">TUE</text>
-    <rect x="594" y="111" width="260" height="10" fill="none" stroke="#C0C0C0" stroke-width="0.8"/>
-    <rect x="594" y="111" width="260" height="10" fill="#000000"/>
-    <text class="mono" x="948" y="120" font-size="10" fill="#333333" text-anchor="end">532</text>
-    <text class="mono" x="548" y="144" font-size="10" fill="#777777">WED</text>
-    <rect x="594" y="135" width="260" height="10" fill="none" stroke="#C0C0C0" stroke-width="0.8"/>
-    <rect x="594" y="135" width="191" height="10" fill="#333333"/>
-    <text class="mono" x="948" y="144" font-size="10" fill="#333333" text-anchor="end">390</text>
-    <text class="mono" x="548" y="168" font-size="10" fill="#777777">THU</text>
-    <rect x="594" y="159" width="260" height="10" fill="none" stroke="#C0C0C0" stroke-width="0.8"/>
-    <rect x="594" y="159" width="186" height="10" fill="#333333"/>
-    <text class="mono" x="948" y="168" font-size="10" fill="#333333" text-anchor="end">380</text>
-    <text class="mono" x="548" y="192" font-size="10" fill="#777777">FRI</text>
-    <rect x="594" y="183" width="260" height="10" fill="none" stroke="#C0C0C0" stroke-width="0.8"/>
-    <rect x="594" y="183" width="191" height="10" fill="#333333"/>
-    <text class="mono" x="948" y="192" font-size="10" fill="#333333" text-anchor="end">390</text>
-    <text class="mono" x="548" y="216" font-size="10" fill="#777777">SAT</text>
-    <rect x="594" y="207" width="260" height="10" fill="none" stroke="#C0C0C0" stroke-width="0.8"/>
-    <rect x="594" y="207" width="82" height="10" fill="#333333"/>
-    <text class="mono" x="948" y="216" font-size="10" fill="#333333" text-anchor="end">168</text>
-    <text class="mono" x="548" y="240" font-size="10" fill="#777777">SUN</text>
-    <rect x="594" y="231" width="260" height="10" fill="none" stroke="#C0C0C0" stroke-width="0.8"/>
-    <rect x="594" y="231" width="98" height="10" fill="#333333"/>
-    <text class="mono" x="948" y="240" font-size="10" fill="#333333" text-anchor="end">201</text>
+  <text class="sans" x="548" y="50" font-size="14" font-weight="700" letter-spacing="0.4" fill="#1F2328">WEEKDAY CADENCE</text>
+  <text class="mono" x="946" y="50" font-size="10.5" fill="#656D76" text-anchor="end">LAST 365D</text>
+  <line x1="548" y1="64" x2="946" y2="64" stroke="#D0D7DE" stroke-width="1"/>
+  <text class="mono" x="548" y="102" font-size="10.5" font-weight="600" fill="#656D76">MON</text>
+    <rect x="594" y="93" width="280" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect x="594" y="93" width="221" height="10" rx="5" fill="#0969DA"/>
+    <text class="mono" x="946" y="102" font-size="10.5" font-weight="700" fill="#1F2328" text-anchor="end">421</text>
+    <text class="mono" x="548" y="126" font-size="10.5" font-weight="600" fill="#656D76">TUE</text>
+    <rect x="594" y="117" width="280" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect x="594" y="117" width="280" height="10" rx="5" fill="#1A7F37"/>
+    <text class="mono" x="946" y="126" font-size="10.5" font-weight="700" fill="#1F2328" text-anchor="end">533</text>
+    <text class="mono" x="548" y="150" font-size="10.5" font-weight="600" fill="#656D76">WED</text>
+    <rect x="594" y="141" width="280" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect x="594" y="141" width="205" height="10" rx="5" fill="#0969DA"/>
+    <text class="mono" x="946" y="150" font-size="10.5" font-weight="700" fill="#1F2328" text-anchor="end">390</text>
+    <text class="mono" x="548" y="174" font-size="10.5" font-weight="600" fill="#656D76">THU</text>
+    <rect x="594" y="165" width="280" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect x="594" y="165" width="200" height="10" rx="5" fill="#0969DA"/>
+    <text class="mono" x="946" y="174" font-size="10.5" font-weight="700" fill="#1F2328" text-anchor="end">380</text>
+    <text class="mono" x="548" y="198" font-size="10.5" font-weight="600" fill="#656D76">FRI</text>
+    <rect x="594" y="189" width="280" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect x="594" y="189" width="205" height="10" rx="5" fill="#0969DA"/>
+    <text class="mono" x="946" y="198" font-size="10.5" font-weight="700" fill="#1F2328" text-anchor="end">390</text>
+    <text class="mono" x="548" y="222" font-size="10.5" font-weight="600" fill="#656D76">SAT</text>
+    <rect x="594" y="213" width="280" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect x="594" y="213" width="88" height="10" rx="5" fill="#0969DA"/>
+    <text class="mono" x="946" y="222" font-size="10.5" font-weight="700" fill="#1F2328" text-anchor="end">168</text>
+    <text class="mono" x="548" y="246" font-size="10.5" font-weight="600" fill="#656D76">SUN</text>
+    <rect x="594" y="237" width="280" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect x="594" y="237" width="106" height="10" rx="5" fill="#0969DA"/>
+    <text class="mono" x="946" y="246" font-size="10.5" font-weight="700" fill="#1F2328" text-anchor="end">201</text>
 </svg>

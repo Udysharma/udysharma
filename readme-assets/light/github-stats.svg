@@ -1,31 +1,74 @@
 <svg viewBox="0 0 1000 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub statistics and repository languages">
+  <defs>
+    <linearGradient id="gsAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A7F37"/>
+      <stop offset="50%" stop-color="#0969DA"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
   <style>
-    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; fill: #000000; }
-    .panel,.rule,.bar { fill: none; stroke: #C0C0C0; stroke-width: 1; }
-    .fill { fill: #000000; }
-    .grow { transform: scaleX(0); transform-origin: left; animation: grow .8s cubic-bezier(.2,.7,.2,1) forwards; }
-    .g2{animation-delay:.1s}.g3{animation-delay:.2s}.g4{animation-delay:.3s}.g5{animation-delay:.4s}
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .grow { transform: scaleX(0); transform-origin: 656px 0; animation: grow .85s cubic-bezier(.2,.7,.2,1) forwards; }
+    .g2{animation-delay:.08s}.g3{animation-delay:.16s}.g4{animation-delay:.24s}.g5{animation-delay:.32s}
     @keyframes grow { to { transform: scaleX(1); } }
     @media (prefers-reduced-motion:reduce) { .grow { animation: none; transform: scaleX(1); } }
   </style>
-  <rect class="panel" x="24" y="20" width="456" height="270" rx="2"/>
-  <rect class="panel" x="520" y="20" width="456" height="270" rx="2"/>
 
-  <g class="mono">
-    <text x="52" y="58" font-size="15" font-weight="700" letter-spacing="2">GITHUB STATS</text>
-    <line class="rule" x1="52" y1="72" x2="452" y2="72"/>
-    <text x="52" y="110" font-size="11" letter-spacing="1" fill="#333333">PUBLIC REPOSITORIES</text><text x="436" y="110" font-size="13" text-anchor="end">21</text>
-    <text x="52" y="146" font-size="11" letter-spacing="1" fill="#333333">YEAR CONTRIBUTIONS</text><text x="436" y="146" font-size="13" text-anchor="end">2482</text>
-    <text x="52" y="182" font-size="11" letter-spacing="1" fill="#333333">PUBLIC COMMITS</text><text x="436" y="182" font-size="13" text-anchor="end">2395</text>
-    <text x="52" y="218" font-size="11" letter-spacing="1" fill="#333333">AWS CERTIFICATIONS</text><text x="436" y="218" font-size="13" text-anchor="end">4</text>
-    <text x="52" y="254" font-size="11" letter-spacing="1" fill="#333333">PROJECTS SHIPPED</text><text x="436" y="254" font-size="13" text-anchor="end">15+</text>
+  <rect x="18" y="16" width="474" height="278" rx="14" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.2"/>
+  <rect x="508" y="16" width="474" height="278" rx="14" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.2"/>
+  <rect x="44" y="16" width="120" height="3.5" rx="1.75" fill="url(#gsAccent)"/>
+  <rect x="534" y="16" width="120" height="3.5" rx="1.75" fill="url(#gsAccent)"/>
 
-    <text x="548" y="58" font-size="15" font-weight="700" letter-spacing="2">LANGUAGES BY REPOSITORY</text>
-    <line class="rule" x1="548" y1="72" x2="948" y2="72"/>
-    <text x="548" y="105" font-size="10" fill="#333333">JAVASCRIPT</text><rect class="bar" x="660" y="94" width="270" height="12"/><rect class="fill grow" x="660" y="94" width="142" height="12"/>
-    <text x="548" y="141" font-size="10" fill="#333333">TYPESCRIPT</text><rect class="bar" x="660" y="130" width="270" height="12"/><rect class="fill grow g2" x="660" y="130" width="142" height="12"/>
-    <text x="548" y="177" font-size="10" fill="#333333">PYTHON</text><rect class="bar" x="660" y="166" width="270" height="12"/><rect class="fill grow g3" x="660" y="166" width="103" height="12"/>
-    <text x="548" y="213" font-size="10" fill="#333333">JAVA</text><rect class="bar" x="660" y="202" width="270" height="12"/><rect class="fill grow g4" x="660" y="202" width="69" height="12"/>
-    <text x="548" y="249" font-size="10" fill="#333333">GO</text><rect class="bar" x="660" y="238" width="270" height="12"/><rect class="fill grow g5" x="660" y="238" width="34" height="12"/>
+  <text class="sans" x="50" y="54" font-size="14" font-weight="700" letter-spacing="0.4" fill="#1F2328">GITHUB OVERVIEW</text>
+  <text class="mono" x="462" y="54" font-size="10.5" fill="#656D76" text-anchor="end">LIVE GRAPHQL</text>
+  <line x1="50" y1="68" x2="462" y2="68" stroke="#D0D7DE" stroke-width="1"/>
+
+  <g class="sans">
+    <rect x="50" y="88" width="196" height="84" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="66" y="114" font-size="10.5" font-weight="600" fill="#656D76" letter-spacing="0.7">YEAR CONTRIBUTIONS</text>
+    <text x="66" y="152" font-size="30" font-weight="800" fill="#1A7F37">2,483</text>
+
+    <rect x="266" y="88" width="196" height="84" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="282" y="114" font-size="10.5" font-weight="600" fill="#656D76" letter-spacing="0.7">COMMIT CONTRIBUTIONS</text>
+    <text x="282" y="152" font-size="30" font-weight="800" fill="#0969DA">2,396</text>
+
+    <rect x="50" y="188" width="128" height="80" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="66" y="213" font-size="10" font-weight="600" fill="#656D76" letter-spacing="0.7">TOTAL REPOS</text>
+    <text x="66" y="248" font-size="25" font-weight="800" fill="#1F2328">21</text>
+
+    <rect x="192" y="188" width="128" height="80" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="208" y="213" font-size="10" font-weight="600" fill="#656D76" letter-spacing="0.7">AWS CERTS</text>
+    <text x="208" y="248" font-size="25" font-weight="800" fill="#B45309">4x</text>
+
+    <rect x="334" y="188" width="128" height="80" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.9"/>
+    <text x="350" y="213" font-size="10" font-weight="600" fill="#656D76" letter-spacing="0.7">SHIPPED</text>
+    <text x="350" y="248" font-size="25" font-weight="800" fill="#1F2328">15+</text>
+  </g>
+
+  <text class="sans" x="548" y="54" font-size="14" font-weight="700" letter-spacing="0.4" fill="#1F2328">TOP LANGUAGES</text>
+  <text class="mono" x="946" y="54" font-size="10.5" fill="#656D76" text-anchor="end">BY REPO</text>
+  <line x1="548" y1="68" x2="946" y2="68" stroke="#D0D7DE" stroke-width="1"/>
+  <g class="sans">
+    <text x="548" y="112" font-size="11.5" font-weight="600" fill="#1F2328">JavaScript</text>
+    <rect x="656" y="103" width="240" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect class="grow" x="656" y="103" width="70" height="10" rx="5" fill="#B45309"/>
+    <text x="946" y="112" font-size="11.5" font-weight="700" fill="#656D76" text-anchor="end">29%</text>
+    <text x="548" y="150" font-size="11.5" font-weight="600" fill="#1F2328">TypeScript</text>
+    <rect x="656" y="141" width="240" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect class="grow g2" x="656" y="141" width="70" height="10" rx="5" fill="#0969DA"/>
+    <text x="946" y="150" font-size="11.5" font-weight="700" fill="#656D76" text-anchor="end">29%</text>
+    <text x="548" y="188" font-size="11.5" font-weight="600" fill="#1F2328">Python</text>
+    <rect x="656" y="179" width="240" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect class="grow g3" x="656" y="179" width="50" height="10" rx="5" fill="#1A7F37"/>
+    <text x="946" y="188" font-size="11.5" font-weight="700" fill="#656D76" text-anchor="end">21%</text>
+    <text x="548" y="226" font-size="11.5" font-weight="600" fill="#1F2328">Java</text>
+    <rect x="656" y="217" width="240" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect class="grow g4" x="656" y="217" width="34" height="10" rx="5" fill="#8250DF"/>
+    <text x="946" y="226" font-size="11.5" font-weight="700" fill="#656D76" text-anchor="end">14%</text>
+    <text x="548" y="264" font-size="11.5" font-weight="600" fill="#1F2328">Go</text>
+    <rect x="656" y="255" width="240" height="10" rx="5" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="0.6"/>
+    <rect class="grow g5" x="656" y="255" width="18" height="10" rx="5" fill="#BF3989"/>
+    <text x="946" y="264" font-size="11.5" font-weight="700" fill="#656D76" text-anchor="end">7%</text>
   </g>
 </svg>
