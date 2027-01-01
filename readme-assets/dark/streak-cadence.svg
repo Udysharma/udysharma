@@ -23,8 +23,8 @@
   <g class="sans">
     <rect x="50" y="82" width="196" height="90" rx="10" fill="#161B22" stroke="#30363D" stroke-width="0.9"/>
     <text x="66" y="106" font-size="10" font-weight="600" fill="#8B949E" letter-spacing="0.7">CURRENT STREAK</text>
-    <text x="66" y="140" font-size="26" font-weight="800" fill="#58A6FF">1 DAY</text>
-    <text class="mono" x="66" y="160" font-size="9.5" fill="#8B949E">2026-12-31 — 2026-12-31</text>
+    <text x="66" y="140" font-size="26" font-weight="800" fill="#58A6FF">2 DAYS</text>
+    <text class="mono" x="66" y="160" font-size="9.5" fill="#8B949E">2026-12-31 — 2027-01-01</text>
 
     <rect x="266" y="82" width="196" height="90" rx="10" fill="#161B22" stroke="#30363D" stroke-width="0.9"/>
     <text x="282" y="106" font-size="10" font-weight="600" fill="#8B949E" letter-spacing="0.7">LONGEST STREAK</text>
@@ -37,7 +37,7 @@
 
     <rect x="300" y="186" width="162" height="58" rx="10" fill="#161B22" stroke="#30363D" stroke-width="0.9"/>
     <text x="316" y="208" font-size="10" font-weight="600" fill="#8B949E" letter-spacing="0.7">DAILY AVERAGE</text>
-    <text x="316" y="232" font-size="16" font-weight="700" fill="#E6EDF3">6.77 / DAY</text>
+    <text x="316" y="232" font-size="16" font-weight="700" fill="#E6EDF3">6.76 / DAY</text>
   </g>
 
   <text class="sans" x="548" y="50" font-size="14" font-weight="700" letter-spacing="0.4" fill="#F0F6FC">WEEKDAY CADENCE</text>
@@ -58,11 +58,11 @@
     <text class="mono" x="548" y="174" font-size="10.5" font-weight="600" fill="#8B949E">THU</text>
     <rect x="594" y="165" width="280" height="10" rx="5" fill="#161B22" stroke="#30363D" stroke-width="0.6"/>
     <rect x="594" y="165" width="207" height="10" rx="5" fill="#58A6FF"/>
-    <text class="mono" x="946" y="174" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">394</text>
+    <text class="mono" x="946" y="174" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">395</text>
     <text class="mono" x="548" y="198" font-size="10.5" font-weight="600" fill="#8B949E">FRI</text>
     <rect x="594" y="189" width="280" height="10" rx="5" fill="#161B22" stroke="#30363D" stroke-width="0.6"/>
-    <rect x="594" y="189" width="204" height="10" rx="5" fill="#58A6FF"/>
-    <text class="mono" x="946" y="198" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">390</text>
+    <rect x="594" y="189" width="207" height="10" rx="5" fill="#58A6FF"/>
+    <text class="mono" x="946" y="198" font-size="10.5" font-weight="700" fill="#E6EDF3" text-anchor="end">394</text>
     <text class="mono" x="548" y="222" font-size="10.5" font-weight="600" fill="#8B949E">SAT</text>
     <rect x="594" y="213" width="280" height="10" rx="5" fill="#161B22" stroke="#30363D" stroke-width="0.6"/>
     <rect x="594" y="213" width="88" height="10" rx="5" fill="#58A6FF"/>
